@@ -103,14 +103,14 @@ python make_template.py                             # 重新生成输出模板
 
 ## 打包与发布（三平台）
 
-| 平台 | 方式 | 产物 |
+| 平台 | 云端构建（GitHub Actions） | 本地构建 |
 |---|---|---|
-| Linux | 推送 master/main 自动触发 Gitee Go 流水线（`.workflow/build.yml`）→ 制品库下载 | `output/linux/加工单生成系统` |
-| Windows | `scripts\build_windows.bat` | `output\win\加工单生成系统.exe` |
-| macOS | `bash scripts/build_mac.sh` | `output/macos/加工单生成系统` |
+| Windows | 自动：`jiagongdan-windows` | `scripts\build_windows.bat` |
+| Linux | 自动：`jiagongdan-linux` | `scripts/build_linux.sh` |
+| macOS | 自动：`jiagongdan-macos` | `bash scripts/build_mac.sh` |
 
-> PyInstaller 不支持交叉编译，Gitee 云端 Runner 只有 Linux，Windows/macOS 包需本地构建
-> 或在 Gitee Go 配置自托管 Runner（`build@agent`）。
+推送到 master/main 自动触发 `.github/workflows/build.yml`（三平台并行构建），
+到仓库 Actions 页对应运行记录的 Artifacts 下载；也可在 Actions 页手动触发（workflow_dispatch）。
 
 打包产物首次运行会在程序同级生成 `data/`（数据库，可写）与 `frontend-dist/`（页面），
 启动后自动打开浏览器访问 `http://127.0.0.1:8000`。

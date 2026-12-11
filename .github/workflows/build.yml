@@ -1,0 +1,58 @@
+name: Build Packages
+
+# 推送到 master/main 自动触发；也支持在 Actions 页面手动触发
+on:
+  push:
+    branches: [master, main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    name: 打包 (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - os: windows-latest
+            artifact: jiagongdan-windows
+            dist: output/win
+          - os: ubuntu-latest
+            artifact: jiagongdan-linux
+            dist: output/linux
+          - os: macos-latest
+            artifact: jiagongdan-macos
+            dist: output/macos
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: 构建前端 (Vite)
+        run: |
+          cd frontend
+          npm install
+          npm run build
+
+      - name: 安装后端依赖
+        run: |
+          pip install -r backend/requirements.txt pyinstaller
+
+      - name: PyInstaller 打包
+        run: |
+          cd backend
+          python -m PyInstaller --clean --noconfirm jiagongdan.spec --distpath ../${{ matrix.dist }} --workpath ../output/build
+
+      - name: 上传构建产物
+        uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.artifact }}
+          path: ${{ matrix.dist }}
+          retention-days: 30
