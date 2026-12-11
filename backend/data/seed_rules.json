@@ -1,0 +1,1566 @@
+[
+  {
+    "cell": "N2",
+    "expr": "=AI4",
+    "expr_original": "=AI4",
+    "deps": [
+      "AI4"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "X2",
+    "expr": "=AI6",
+    "expr_original": "=AI6",
+    "deps": [
+      "AI6"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D3",
+    "expr": "=AI3",
+    "expr_original": "=AI3",
+    "deps": [
+      "AI3"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "N3",
+    "expr": "=AI24",
+    "expr_original": "=AI24",
+    "deps": [
+      "AI24"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "X3",
+    "expr": "=AI23",
+    "expr_original": "=AI23",
+    "deps": [
+      "AI23"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D4",
+    "expr": "=AI5",
+    "expr_original": "=AI5",
+    "deps": [
+      "AI5"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "N4",
+    "expr": "=AI7",
+    "expr_original": "=AI7",
+    "deps": [
+      "AI7"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "X4",
+    "expr": "=AI10",
+    "expr_original": "=AI10",
+    "deps": [
+      "AI10"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "N5",
+    "expr": "=AI17",
+    "expr_original": "=AI17",
+    "deps": [
+      "AI17"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Q5",
+    "expr": "=AI18",
+    "expr_original": "=AI18",
+    "deps": [
+      "AI18"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "U5",
+    "expr": "=AI19",
+    "expr_original": "=AI19",
+    "deps": [
+      "AI19"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "X5",
+    "expr": "=AI11",
+    "expr_original": "=AI11",
+    "deps": [
+      "AI11"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "D6",
+    "expr": "=AI8",
+    "expr_original": "=AI8",
+    "deps": [
+      "AI8"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "E6",
+    "expr": "=AI13",
+    "expr_original": "=AI13",
+    "deps": [
+      "AI13"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "F6",
+    "expr": "=AI14",
+    "expr_original": "=AI14",
+    "deps": [
+      "AI14"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "H6",
+    "expr": "=AI15",
+    "expr_original": "=AI15",
+    "deps": [
+      "AI15"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "I6",
+    "expr": "=AI16",
+    "expr_original": "=AI16",
+    "deps": [
+      "AI16"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "N6",
+    "expr": "=AI20",
+    "expr_original": "=AI20",
+    "deps": [
+      "AI20"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Q6",
+    "expr": "=AI21",
+    "expr_original": "=AI21",
+    "deps": [
+      "AI21"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "U6",
+    "expr": "=AI22",
+    "expr_original": "=AI22",
+    "deps": [
+      "AI22"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "X6",
+    "expr": "=AI12",
+    "expr_original": "=AI12",
+    "deps": [
+      "AI12"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L9",
+    "expr": "=AI14",
+    "expr_original": "=AI14",
+    "deps": [
+      "AI14"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "N9",
+    "expr": "=AQ4",
+    "expr_original": "=AQ4",
+    "deps": [
+      "AQ4"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "R9",
+    "expr": "=AQ3",
+    "expr_original": "=AQ3",
+    "deps": [
+      "AQ3"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "Z9",
+    "expr": "=AI14+AX9",
+    "expr_original": "=AI14+AX9",
+    "deps": [
+      "AI14",
+      "AX9"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AC9",
+    "expr": "=AI15+AX11",
+    "expr_original": "=AI15+AX11",
+    "deps": [
+      "AI15",
+      "AX11"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "D10",
+    "expr": "=AI14",
+    "expr_original": "=AI14",
+    "deps": [
+      "AI14"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "E10",
+    "expr": "=AQ4",
+    "expr_original": "=AQ4",
+    "deps": [
+      "AQ4"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "F10",
+    "expr": "=AQ3",
+    "expr_original": "=AQ3",
+    "deps": [
+      "AQ3"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "L10",
+    "expr": "=AI15",
+    "expr_original": "=AI15",
+    "deps": [
+      "AI15"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "N10",
+    "expr": "=AQ6",
+    "expr_original": "=AQ6",
+    "deps": [
+      "AQ6"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "R10",
+    "expr": "=AQ5",
+    "expr_original": "=AQ5",
+    "deps": [
+      "AQ5"
+    ],
+    "label": "",
+    "number_format": "0.00_);[Red]\\(0.00\\)"
+  },
+  {
+    "cell": "Z10",
+    "expr": "=AI14+AX10",
+    "expr_original": "=AI14+AX10",
+    "deps": [
+      "AI14",
+      "AX10"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "AC10",
+    "expr": "=AI15+AX12",
+    "expr_original": "=AI15+AX12",
+    "deps": [
+      "AI15",
+      "AX12"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "D11",
+    "expr": "=AI15",
+    "expr_original": "=AI15",
+    "deps": [
+      "AI15"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "E11",
+    "expr": "=AQ6",
+    "expr_original": "=AQ6",
+    "deps": [
+      "AQ6"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "F11",
+    "expr": "=AQ5",
+    "expr_original": "=AQ5",
+    "deps": [
+      "AQ5"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "L11",
+    "expr": "=D12",
+    "expr_original": "=D12",
+    "deps": [
+      "D12"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "N11",
+    "expr": "=AQ8",
+    "expr_original": "=AQ8",
+    "deps": [
+      "AQ8"
+    ],
+    "label": "",
+    "number_format": "0%"
+  },
+  {
+    "cell": "R11",
+    "expr": "=AQ7",
+    "expr_original": "=AQ7",
+    "deps": [
+      "AQ7"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "D12",
+    "expr": "=IF(AI14<=1.6,0.5,IF(AI14<=2.24,0.65,IF(AI14<=3.55,0.8,1)))",
+    "expr_original": "=IF(AI14<=1.6,0.5,IF(AI14<=2.24,0.65,IF(AI14<=3.55,0.8,1)))",
+    "deps": [
+      "AI14"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "E12",
+    "expr": "=AQ8",
+    "expr_original": "=AQ8",
+    "deps": [
+      "AQ8"
+    ],
+    "label": "",
+    "number_format": "0%"
+  },
+  {
+    "cell": "F12",
+    "expr": "=AQ7",
+    "expr_original": "=AQ7",
+    "deps": [
+      "AQ7"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "X12",
+    "expr": "=BF3",
+    "expr_original": "=BF3",
+    "deps": [
+      "BF3"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "Y12",
+    "expr": "=BF5",
+    "expr_original": "=BF5",
+    "deps": [
+      "BF5"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Z12",
+    "expr": "=BF4",
+    "expr_original": "=BF4",
+    "deps": [
+      "BF4"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AA12",
+    "expr": "=BF6",
+    "expr_original": "=BF6",
+    "deps": [
+      "BF6"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AB12",
+    "expr": "=BF7",
+    "expr_original": "=BF7",
+    "deps": [
+      "BF7"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AD12",
+    "expr": "=BF8",
+    "expr_original": "=BF8",
+    "deps": [
+      "BF8"
+    ],
+    "label": "",
+    "number_format": "0_ "
+  },
+  {
+    "cell": "AE12",
+    "expr": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(2*Z12)*Z12)*X6*BC43/1000*(2/Y12))*AA12",
+    "expr_original": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(2*Z12)*Z12)*X6*HLOOKUP(X12,$BC$42:$BH$43,2,FALSE)/1000*(2/Y12))*AA12",
+    "deps": [
+      "AI14",
+      "L13",
+      "AI16",
+      "AI15",
+      "Z15",
+      "Z12",
+      "X6",
+      "BC43",
+      "Y12",
+      "AA12"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "L13",
+    "expr": "=AX3",
+    "expr_original": "=AX3",
+    "deps": [
+      "AX3"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "N13",
+    "expr": "=AX4",
+    "expr_original": "=AX4",
+    "deps": [
+      "AX4"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "Q13",
+    "expr": "=AX7",
+    "expr_original": "=AX7",
+    "deps": [
+      "AX7"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "S13",
+    "expr": "=((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34+L35*S35+L36*S36)/1000/0.13",
+    "expr_original": "=((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34+L35*S35+L36*S36)/1000/0.13",
+    "deps": [
+      "AI14",
+      "AI15",
+      "L11",
+      "L13",
+      "L34",
+      "S34",
+      "L35",
+      "S35",
+      "L36",
+      "S36"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "X13",
+    "expr": "=BF9",
+    "expr_original": "=BF9",
+    "deps": [
+      "BF9"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "Y13",
+    "expr": "=BF11",
+    "expr_original": "=BF11",
+    "deps": [
+      "BF11"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Z13",
+    "expr": "=BF10",
+    "expr_original": "=BF10",
+    "deps": [
+      "BF10"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AA13",
+    "expr": "=BF12",
+    "expr_original": "=BF12",
+    "deps": [
+      "BF12"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AB13",
+    "expr": "=BF13",
+    "expr_original": "=BF13",
+    "deps": [
+      "BF13"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AD13",
+    "expr": "=BF14",
+    "expr_original": "=BF14",
+    "deps": [
+      "BF14"
+    ],
+    "label": "",
+    "number_format": "0_ "
+  },
+  {
+    "cell": "AE13",
+    "expr": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(8*(AA13/2)*Z13)*Z13)*X6*BC43/1000*(AD13/Y13))*AA13",
+    "expr_original": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(8*(AA13/2)*Z13)*Z13)*X6*HLOOKUP(X13,$BC$42:$BH$43,2,FALSE)/1000*(AD13/Y13))*AA13",
+    "deps": [
+      "AI14",
+      "L13",
+      "AI16",
+      "AI15",
+      "Z15",
+      "AA13",
+      "Z13",
+      "X6",
+      "BC43",
+      "AD13",
+      "Y13"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "L14",
+    "expr": "=AX5",
+    "expr_original": "=AX5",
+    "deps": [
+      "AX5"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "N14",
+    "expr": "=AX6",
+    "expr_original": "=AX6",
+    "deps": [
+      "AX6"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "Q14",
+    "expr": "=AX8",
+    "expr_original": "=AX8",
+    "deps": [
+      "AX8"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "S14",
+    "expr": "=((2*(AI14+AI15)-1.7168*L11+2*3.1415926*(L13/2))*(L14/2)+3.1415926*(L14/2)^2)*1.15*(L34*S34+L35*S35+L36*S36)/1000/0.15",
+    "expr_original": "=((2*(AI14+AI15)-1.7168*L11+2*3.1415926*(L13/2))*(L14/2)+3.1415926*(L14/2)^2)*1.15*(L34*S34+L35*S35+L36*S36)/1000/0.15",
+    "deps": [
+      "AI14",
+      "AI15",
+      "L11",
+      "L13",
+      "L14",
+      "L34",
+      "S34",
+      "L35",
+      "S35",
+      "L36",
+      "S36"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "X14",
+    "expr": "=BF15",
+    "expr_original": "=BF15",
+    "deps": [
+      "BF15"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "Y14",
+    "expr": "=BF17",
+    "expr_original": "=BF17",
+    "deps": [
+      "BF17"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Z14",
+    "expr": "=BF16",
+    "expr_original": "=BF16",
+    "deps": [
+      "BF16"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AA14",
+    "expr": "=BF18",
+    "expr_original": "=BF18",
+    "deps": [
+      "BF18"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AB14",
+    "expr": "=BF19",
+    "expr_original": "=BF19",
+    "deps": [
+      "BF19"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "AD14",
+    "expr": "=BF20",
+    "expr_original": "=BF20",
+    "deps": [
+      "BF20"
+    ],
+    "label": "",
+    "number_format": "0_ "
+  },
+  {
+    "cell": "AE14",
+    "expr": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+8*(AA13+AA12+AA14)*Z14*Z14)*X6*BF43/1000*Z14)*AA14",
+    "expr_original": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+8*(AA13+AA12+AA14)*Z14*Z14)*X6*BF43/1000*Z14)*AA14",
+    "deps": [
+      "AI14",
+      "L13",
+      "AI16",
+      "AI15",
+      "Z15",
+      "AA13",
+      "AA12",
+      "AA14",
+      "Z14",
+      "X6",
+      "BF43"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "L15",
+    "expr": "=AI14+AX9",
+    "expr_original": "=AI14+AX9",
+    "deps": [
+      "AI14",
+      "AX9"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "R15",
+    "expr": "=AI15+AX11",
+    "expr_original": "=AI15+AX11",
+    "deps": [
+      "AI15",
+      "AX11"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "X15",
+    "expr": "=BF21",
+    "expr_original": "=BF21",
+    "deps": [
+      "BF21"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "Y15",
+    "expr": "=BF23",
+    "expr_original": "=BF23",
+    "deps": [
+      "BF23"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Z15",
+    "expr": "=BF22",
+    "expr_original": "=BF22",
+    "deps": [
+      "BF22"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "L16",
+    "expr": "=AI14+AX10",
+    "expr_original": "=AI14+AX10",
+    "deps": [
+      "AI14",
+      "AX10"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "R16",
+    "expr": "=AI15+AX12",
+    "expr_original": "=AI15+AX12",
+    "deps": [
+      "AI15",
+      "AX12"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "Y16",
+    "expr": "=BF24",
+    "expr_original": "=BF24",
+    "deps": [
+      "BF24"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Z17",
+    "expr": "=BF27",
+    "expr_original": "=BF27",
+    "deps": [
+      "BF27"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AA17",
+    "expr": "=BF30",
+    "expr_original": "=BF30",
+    "deps": [
+      "BF30"
+    ],
+    "label": "",
+    "number_format": "#,##0.00_ "
+  },
+  {
+    "cell": "AC17",
+    "expr": "=BF29",
+    "expr_original": "=BF29",
+    "deps": [
+      "BF29"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "Z18",
+    "expr": "=BF28",
+    "expr_original": "=BF28",
+    "deps": [
+      "BF28"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AA18",
+    "expr": "=BF32",
+    "expr_original": "=BF32",
+    "deps": [
+      "BF32"
+    ],
+    "label": "",
+    "number_format": "#,##0.00_ "
+  },
+  {
+    "cell": "AC18",
+    "expr": "=BF31",
+    "expr_original": "=BF31",
+    "deps": [
+      "BF31"
+    ],
+    "label": "",
+    "number_format": "@"
+  },
+  {
+    "cell": "D21",
+    "expr": "=AI14",
+    "expr_original": "=AI14",
+    "deps": [
+      "AI14"
+    ],
+    "label": "",
+    "number_format": "0.00_);[Red]\\(0.00\\)"
+  },
+  {
+    "cell": "E21",
+    "expr": "=AQ10",
+    "expr_original": "=AQ10",
+    "deps": [
+      "AQ10"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "G21",
+    "expr": "=AQ9",
+    "expr_original": "=AQ9",
+    "deps": [
+      "AQ9"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "N21",
+    "expr": "=AX13",
+    "expr_original": "=AX13",
+    "deps": [
+      "AX13"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AD21",
+    "expr": "=BF25",
+    "expr_original": "=BF25",
+    "deps": [
+      "BF25"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D22",
+    "expr": "=AI15",
+    "expr_original": "=AI15",
+    "deps": [
+      "AI15"
+    ],
+    "label": "",
+    "number_format": "0.00_);[Red]\\(0.00\\)"
+  },
+  {
+    "cell": "E22",
+    "expr": "=AQ12",
+    "expr_original": "=AQ12",
+    "deps": [
+      "AQ12"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "G22",
+    "expr": "=AQ11",
+    "expr_original": "=AQ11",
+    "deps": [
+      "AQ11"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "AC22",
+    "expr": "=BF26",
+    "expr_original": "=BF26",
+    "deps": [
+      "BF26"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D23",
+    "expr": "=D12",
+    "expr_original": "=D12",
+    "deps": [
+      "D12"
+    ],
+    "label": "",
+    "number_format": "0.00_);[Red]\\(0.00\\)"
+  },
+  {
+    "cell": "E23",
+    "expr": "=AQ14",
+    "expr_original": "=AQ14",
+    "deps": [
+      "AQ14"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "G23",
+    "expr": "=AQ13",
+    "expr_original": "=AQ13",
+    "deps": [
+      "AQ13"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "E24",
+    "expr": "=AQ15",
+    "expr_original": "=AQ15",
+    "deps": [
+      "AQ15"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "E25",
+    "expr": "=AQ16",
+    "expr_original": "=AQ16",
+    "deps": [
+      "AQ16"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "B27",
+    "expr": "=AG29",
+    "expr_original": "=AG29",
+    "deps": [
+      "AG29"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "J27",
+    "expr": "=AN29",
+    "expr_original": "=AN29",
+    "deps": [
+      "AN29"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "W27",
+    "expr": "=AU29",
+    "expr_original": "=AU29",
+    "deps": [
+      "AU29"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "N31",
+    "expr": "=AX14",
+    "expr_original": "=AX14",
+    "deps": [
+      "AX14"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L32",
+    "expr": "=AX15",
+    "expr_original": "=AX15",
+    "deps": [
+      "AX15"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "S32",
+    "expr": "=AX16",
+    "expr_original": "=AX16",
+    "deps": [
+      "AX16"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D34",
+    "expr": "=AP18",
+    "expr_original": "=AP18",
+    "deps": [
+      "AP18"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "G34",
+    "expr": "=AR18",
+    "expr_original": "=AR18",
+    "deps": [
+      "AR18"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L34",
+    "expr": "=AX17",
+    "expr_original": "=AX17",
+    "deps": [
+      "AX17"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "S34",
+    "expr": "=AX20",
+    "expr_original": "=AX20",
+    "deps": [
+      "AX20"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Y34",
+    "expr": "=BF34",
+    "expr_original": "=BF34",
+    "deps": [
+      "BF34"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AB34",
+    "expr": "=BG34",
+    "expr_original": "=BG34",
+    "deps": [
+      "BG34"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AD34",
+    "expr": "=BH34",
+    "expr_original": "=BH34",
+    "deps": [
+      "BH34"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D35",
+    "expr": "=AP19",
+    "expr_original": "=AP19",
+    "deps": [
+      "AP19"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "G35",
+    "expr": "=AR19",
+    "expr_original": "=AR19",
+    "deps": [
+      "AR19"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L35",
+    "expr": "=AX18",
+    "expr_original": "=AX18",
+    "deps": [
+      "AX18"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "S35",
+    "expr": "=AX21",
+    "expr_original": "=AX21",
+    "deps": [
+      "AX21"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Y35",
+    "expr": "=BF35",
+    "expr_original": "=BF35",
+    "deps": [
+      "BF35"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AB35",
+    "expr": "=BG35",
+    "expr_original": "=BG35",
+    "deps": [
+      "BG35"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AD35",
+    "expr": "=BH35",
+    "expr_original": "=BH35",
+    "deps": [
+      "BH35"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D36",
+    "expr": "=AP20",
+    "expr_original": "=AP20",
+    "deps": [
+      "AP20"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "G36",
+    "expr": "=AR20",
+    "expr_original": "=AR20",
+    "deps": [
+      "AR20"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L36",
+    "expr": "=AX19",
+    "expr_original": "=AX19",
+    "deps": [
+      "AX19"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "S36",
+    "expr": "=AX22",
+    "expr_original": "=AX22",
+    "deps": [
+      "AX22"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Y36",
+    "expr": "=BF36",
+    "expr_original": "=BF36",
+    "deps": [
+      "BF36"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AB36",
+    "expr": "=BG36",
+    "expr_original": "=BG36",
+    "deps": [
+      "BG36"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "AD36",
+    "expr": "=BH36",
+    "expr_original": "=BH36",
+    "deps": [
+      "BH36"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "B38",
+    "expr": "=AP21",
+    "expr_original": "=AP21",
+    "deps": [
+      "AP21"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "J38",
+    "expr": "=AX23",
+    "expr_original": "=AX23",
+    "deps": [
+      "AX23"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "W38",
+    "expr": "=BF37",
+    "expr_original": "=BF37",
+    "deps": [
+      "BF37"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D40",
+    "expr": "=(D21*D22-0.8584*D23^2)*0.0089*D34",
+    "expr_original": "=(D21*D22-0.8584*D23^2)*0.0089*D34",
+    "deps": [
+      "D21",
+      "D22",
+      "D23",
+      "D34"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "G40",
+    "expr": "=AR18",
+    "expr_original": "=AR18",
+    "deps": [
+      "AR18"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L40",
+    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34)/1000",
+    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34)/1000",
+    "deps": [
+      "L9",
+      "L10",
+      "L11",
+      "L34",
+      "AI14",
+      "AI15",
+      "L13",
+      "S34"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "S40",
+    "expr": "=AX20",
+    "expr_original": "=AX20",
+    "deps": [
+      "AX20"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Y40",
+    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*Y34+(AE12+AE13+AE14)/X6*Y34",
+    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*Y34+(AE12+AE13+AE14)/X6*Y34",
+    "deps": [
+      "L9",
+      "L10",
+      "L11",
+      "Y34",
+      "AE12",
+      "AE13",
+      "AE14",
+      "X6"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "AB40",
+    "expr": "=BG34",
+    "expr_original": "=BG34",
+    "deps": [
+      "BG34"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D41",
+    "expr": "=(D21*D22-0.8584*D23^2)*0.0089*D35",
+    "expr_original": "=(D21*D22-0.8584*D23^2)*0.0089*D35",
+    "deps": [
+      "D21",
+      "D22",
+      "D23",
+      "D35"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "G41",
+    "expr": "=AR19",
+    "expr_original": "=AR19",
+    "deps": [
+      "AR19"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "L41",
+    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L35*S35)/1000",
+    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L35*S35)/1000",
+    "deps": [
+      "L9",
+      "L10",
+      "L11",
+      "L34",
+      "AI14",
+      "AI15",
+      "L13",
+      "L35",
+      "S35"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "S41",
+    "expr": "=AX21",
+    "expr_original": "=AX21",
+    "deps": [
+      "AX21"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "Y41",
+    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*Y35+(AE12+AE13+AE14)/X6*Y35",
+    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*Y35+(AE12+AE13+AE14)/X6*Y35",
+    "deps": [
+      "L9",
+      "L10",
+      "L11",
+      "Y35",
+      "AE12",
+      "AE13",
+      "AE14",
+      "X6"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "AB41",
+    "expr": "=BG35",
+    "expr_original": "=BG35",
+    "deps": [
+      "BG35"
+    ],
+    "label": "",
+    "number_format": "General"
+  },
+  {
+    "cell": "D42",
+    "expr": "=D40*G40+D41*G41",
+    "expr_original": "=D40*G40+D41*G41",
+    "deps": [
+      "D40",
+      "G40",
+      "D41",
+      "G41"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "L42",
+    "expr": "=L40*S40+L41*S41",
+    "expr_original": "=L40*S40+L41*S41",
+    "deps": [
+      "L40",
+      "S40",
+      "L41",
+      "S41"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "Y42",
+    "expr": "=(D21*D22-0.8584*D23^2)*0.0089*I6*X6",
+    "expr_original": "=(D21*D22-0.8584*D23^2)*0.0089*I6*X6",
+    "deps": [
+      "D21",
+      "D22",
+      "D23",
+      "I6",
+      "X6"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  },
+  {
+    "cell": "AC42",
+    "expr": "=Y42+AE12+AE13+AE14",
+    "expr_original": "=Y42+AE12+AE13+AE14",
+    "deps": [
+      "Y42",
+      "AE12",
+      "AE13",
+      "AE14"
+    ],
+    "label": "",
+    "number_format": "0.00_ "
+  }
+]

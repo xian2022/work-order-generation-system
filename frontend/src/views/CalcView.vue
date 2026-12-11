@@ -1,0 +1,382 @@
+<template>
+  <div>
+    <h1 class="page-title">录入与计算</h1>
+    <p class="page-desc">填写数据源字段，后端按当前规则版本计算加工单。结果为业务含义展示，可导出 Excel 或保存为单据。</p>
+
+    <div class="card toolbar">
+      <el-button type="primary" @click="doCalculate" :loading="calculating">
+        <el-icon><Cpu /></el-icon> 计算
+      </el-button>
+      <el-button @click="doPreview" :disabled="!hasResult">
+        <el-icon><View /></el-icon> 预览 Excel
+      </el-button>
+      <el-button @click="doExport" :disabled="!hasResult">
+        <el-icon><Upload /></el-icon> 导出 Excel
+      </el-button>
+      <el-button @click="saveDialog = true">
+        <el-icon><Select /></el-icon> 保存单据
+      </el-button>
+      <el-divider direction="vertical" />
+      <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onImportFile">
+        <el-button><el-icon><Download /></el-icon> 导入数据源</el-button>
+      </el-upload>
+      <el-button v-if="backup" @click="undoImport" type="warning" plain>
+        <el-icon><RefreshLeft /></el-icon> 撤销导入
+      </el-button>
+      <span class="ver-tip">当前规则版本：v{{ currentVersion }}</span>
+    </div>
+
+    <!-- 数据源录入 -->
+    <div class="card block">
+      <div class="section-head">
+        <span>数据源录入</span>
+        <el-input v-model="fieldFilter" placeholder="搜索字段名称" clearable size="small" style="width: 220px" />
+      </div>
+      <el-collapse v-model="openGroups">
+        <el-collapse-item v-for="g in groupedFields" :key="g.name" :name="g.name">
+          <template #title>
+            <span class="group-title">{{ g.name }} <el-tag size="small" type="info">{{ g.fields.length }} 项</el-tag></span>
+          </template>
+          <el-row :gutter="12" class="field-grid">
+            <el-col v-for="f in g.fields" :key="f.cell" :xs="24" :sm="12" :md="8"
+                    :lg="f.multiline ? 12 : 6" :xl="f.multiline ? 8 : 4">
+              <div class="field-item" :class="{ wide: f.multiline }">
+                <div class="field-label">{{ f.label }}</div>
+                <DictSelect
+                  v-if="f.dictType"
+                  :dict-type="f.dictType"
+                  v-model="form[f.group][f.label]"
+                  :placeholder="'请输入' + f.label"
+                />
+                <el-input
+                  v-else-if="f.multiline"
+                  v-model="form[f.group][f.label]"
+                  type="textarea"
+                  :rows="3"
+                  :placeholder="'请输入' + f.label"
+                />
+                <el-input
+                  v-else
+                  v-model="form[f.group][f.label]"
+                  :placeholder="'请输入' + f.label"
+                  clearable
+                />
+              </div>
+            </el-col>
+          </el-row>
+        </el-collapse-item>
+      </el-collapse>
+    </div>
+
+    <!-- 计算结果 -->
+    <div class="card block">
+      <div class="section-head">
+        <span>计算结果</span>
+        <span>
+          <el-tag v-if="hasResult" type="success" style="margin-right: 10px">{{ resultCount }} 项</el-tag>
+          <el-input v-model="resultFilter" placeholder="筛选结果名称/数值" clearable size="small" style="width: 220px" />
+        </span>
+      </div>
+      <div v-if="!hasResult" class="empty-result">
+        <el-empty description="点击「计算」查看结果" :image-size="80" />
+      </div>
+      <div v-else>
+        <div v-for="sec in resultSections" :key="sec.name" class="result-section">
+          <div class="result-section-title">{{ sec.name }} <span class="result-count">{{ sec.items.length }} 项</span></div>
+          <el-row :gutter="12" class="field-grid">
+            <el-col v-for="item in sec.items" :key="item.cell" :xs="24" :sm="12" :md="8" :lg="6" :xl="4">
+              <div class="result-item">
+                <div class="result-label">{{ item.label }}</div>
+                <div class="result-value">
+                  {{ formatVal(item.value) }}
+                  <span v-if="item.unit" class="result-unit">{{ item.unit }}</span>
+                </div>
+              </div>
+            </el-col>
+          </el-row>
+        </div>
+      </div>
+    </div>
+
+    <!-- Excel 在线预览 -->
+    <el-dialog v-model="previewDialog" title="加工单预览" width="92%" top="2vh" class="preview-dialog">
+      <div v-if="previewLoading" class="preview-loading">正在生成预览…</div>
+      <div v-html="previewHtml" />
+    </el-dialog>
+
+    <!-- 导入预览 -->
+    <el-dialog v-model="importDialog" title="数据源导入预览" width="680px">
+      <p class="page-desc">仅导入人工输入字段（{{ importInputs.length }} 项），不读取任何计算结果。确认后将<strong>备份当前录入并覆盖</strong>。</p>
+      <el-table :data="importPreviewRows" height="320" size="small" border>
+        <el-table-column prop="group" label="分组" width="110" />
+        <el-table-column prop="label" label="字段" width="180" />
+        <el-table-column prop="value" label="导入值" min-width="220" />
+      </el-table>
+      <template #footer>
+        <el-button @click="importDialog = false">取消</el-button>
+        <el-button type="primary" @click="confirmImport">确认覆盖导入</el-button>
+      </template>
+    </el-dialog>
+
+    <!-- 保存单据 -->
+    <el-dialog v-model="saveDialog" title="保存为单据" width="480px">
+      <el-form label-width="90px" size="small">
+        <el-form-item label="客户"><el-input v-model="saveMeta.customer" /></el-form-item>
+        <el-form-item label="项目"><el-input v-model="saveMeta.project" /></el-form-item>
+        <el-form-item label="合同编号"><el-input v-model="saveMeta.contract_no" /></el-form-item>
+        <el-form-item label="产品型号"><el-input v-model="saveMeta.product_model" /></el-form-item>
+        <el-form-item label="变压器型号"><el-input v-model="saveMeta.transformer_model" /></el-form-item>
+        <el-form-item label="备注"><el-input v-model="saveMeta.note" type="textarea" /></el-form-item>
+      </el-form>
+      <template #footer>
+        <el-button @click="saveDialog = false">取消</el-button>
+        <el-button type="primary" @click="confirmSave">保存</el-button>
+      </template>
+    </el-dialog>
+  </div>
+</template>
+
+<script setup lang="ts">
+import { ref, reactive, computed, onMounted } from 'vue'
+import { ElMessage } from 'element-plus'
+import { Cpu, Download, Select, Upload, RefreshLeft, View } from '@element-plus/icons-vue'
+import api, { downloadBlob } from '../api'
+import DictSelect from '../components/DictSelect.vue'
+
+interface Field {
+  key: string; cell: string; label: string; group: string
+  dictType: string | null; value: any; numberFormat: string; multiline?: boolean
+}
+interface OutputField {
+  cell: string; key: string; label: string; section: string; unit: string; value: any
+}
+
+const fields = ref<Field[]>([])
+const form = reactive<Record<string, Record<string, any>>>({})
+const openGroups = ref<string[]>([])
+const fieldFilter = ref('')
+const resultFilter = ref('')
+
+const calculating = ref(false)
+const results = ref<Record<string, any>>({})          // cell -> value，供导出使用
+const display = ref<OutputField[]>([])
+const currentVersion = ref(1)
+const cellToField = ref<Record<string, Field>>({})
+
+const previewDialog = ref(false)
+const previewHtml = ref('')
+const previewLoading = ref(false)
+
+const backup = ref<Record<string, Record<string, any>> | null>(null)
+const importDialog = ref(false)
+const importInputs = ref<Record<string, any>>({})
+const importFile = ref<File | null>(null)
+
+const saveDialog = ref(false)
+const saveMeta = reactive({ customer: '', project: '', contract_no: '', product_model: '', transformer_model: '', note: '' })
+
+const hasResult = computed(() => Object.keys(results.value).length > 0)
+const resultCount = computed(() => display.value.length)
+
+const filteredFields = computed(() => {
+  if (!fieldFilter.value) return fields.value
+  const kw = fieldFilter.value.toLowerCase()
+  return fields.value.filter(f => f.label.toLowerCase().includes(kw) || f.group.toLowerCase().includes(kw))
+})
+
+const groupedFields = computed(() => {
+  const order: string[] = []
+  const map: Record<string, Field[]> = {}
+  for (const f of filteredFields.value) {
+    if (!map[f.group]) { map[f.group] = []; order.push(f.group) }
+    map[f.group].push(f)
+  }
+  return order.map(name => ({ name, fields: map[name] }))
+})
+
+const importPreviewRows = computed(() =>
+  Object.entries(importInputs.value).map(([cell, value]) => {
+    const f = cellToField.value[cell]
+    return { group: f?.group || '其他', label: f?.label || cell, value: String(value) }
+  })
+)
+
+const resultSections = computed(() => {
+  const order: string[] = []
+  const map: Record<string, OutputField[]> = {}
+  for (const it of display.value) {
+    if (resultFilter.value) {
+      const kw = resultFilter.value.toLowerCase()
+      if (!it.label.toLowerCase().includes(kw) && !String(it.value ?? '').toLowerCase().includes(kw)) continue
+    }
+    if (!map[it.section]) { map[it.section] = []; order.push(it.section) }
+    map[it.section].push(it)
+  }
+  return order.map(name => ({ name, items: map[name] }))
+})
+
+function formatVal(v: any) {
+  if (v === null || v === undefined || v === '') return ''
+  if (typeof v === 'number') return Number(v.toPrecision(12)).toString()
+  return String(v)
+}
+
+function fillForm(data: Record<string, any>, isCellMap = false) {
+  for (const group of Object.keys(form)) {
+    for (const k of Object.keys(form[group])) form[group][k] = ''
+  }
+  if (isCellMap) {
+    for (const [cell, val] of Object.entries(data)) {
+      const f = cellToField.value[cell]
+      if (f) form[f.group][f.label] = val
+    }
+  } else {
+    for (const [group, obj] of Object.entries(data)) {
+      if (!form[group]) form[group] = {}
+      if (obj && typeof obj === 'object') {
+        for (const [k, val] of Object.entries(obj)) form[group][k] = val
+      }
+    }
+  }
+}
+
+function snapshot(): Record<string, Record<string, any>> {
+  return JSON.parse(JSON.stringify(form))
+}
+
+onMounted(async () => {
+  const fs = await api.get('/fields')
+  fields.value = fs.data
+  const cellMap: Record<string, Field> = {}
+  for (const f of fs.data) {
+    cellMap[f.cell] = f
+    if (!form[f.group]) { form[f.group] = {}; openGroups.value.push(f.group) }
+    form[f.group][f.label] = f.value ?? ''
+  }
+  cellToField.value = cellMap
+  try {
+    const v = await api.get('/versions/current')
+    currentVersion.value = v.data.version_no
+  } catch (e) { /* ignore */ }
+
+  const loadId = sessionStorage.getItem('load_order_id')
+  if (loadId) {
+    sessionStorage.removeItem('load_order_id')
+    try {
+      const res = await api.get(`/orders/${loadId}`)
+      const data = res.data.inputs || {}
+      const firstVal = Object.values(data)[0]
+      fillForm(data, !(firstVal && typeof firstVal === 'object'))
+      saveMeta.customer = res.data.customer || ''
+      saveMeta.project = res.data.project || ''
+      ElMessage.success(`已载入单据 ${res.data.order_no}，可修改后另存`)
+    } catch (e: any) {
+      ElMessage.error(e.response?.data?.detail || e.message)
+    }
+  }
+})
+
+async function doCalculate() {
+  calculating.value = true
+  try {
+    const res = await api.post('/calculate', { inputs: form, with_trace: true })
+    results.value = res.data.values
+    display.value = res.data.display || []
+    ElMessage.success(`计算完成，共 ${res.data.count} 项`)
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  } finally {
+    calculating.value = false
+  }
+}
+
+async function doExport() {
+  try {
+    const res = await api.post('/export', { values: results.value, inputs: form, filename: '' }, { responseType: 'blob' })
+    const cd = res.headers['content-disposition'] || ''
+    const m = cd.match(/filename="?([^";]+)"?/)
+    const name = m ? decodeURIComponent(m[1]) : '加工单.xlsx'
+    downloadBlob(res.data, name)
+    ElMessage.success('已导出 Excel')
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  }
+}
+
+async function doPreview() {
+  previewDialog.value = true
+  previewLoading.value = true
+  try {
+    const res = await api.post('/preview', { values: results.value, inputs: form }, { responseType: 'text' })
+    previewHtml.value = typeof res.data === 'string' ? res.data : String(res.data)
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+    previewHtml.value = '<div class="preview-loading">预览生成失败</div>'
+  } finally {
+    previewLoading.value = false
+  }
+}
+
+async function onImportFile(uploadFile: any) {
+  importFile.value = uploadFile.raw
+  try {
+    const fd = new FormData()
+    fd.append('file', uploadFile.raw)
+    const res = await api.post('/import/parse', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
+    importInputs.value = res.data.inputs
+    importDialog.value = true
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  }
+}
+
+async function confirmImport() {
+  backup.value = snapshot()
+  fillForm(importInputs.value, true)
+  importDialog.value = false
+  await doCalculate()
+  ElMessage.success(`已覆盖导入 ${Object.keys(importInputs.value).length} 项，可撤销`)
+}
+
+function undoImport() {
+  if (!backup.value) return
+  fillForm(backup.value, false)
+  backup.value = null
+  results.value = {}
+  display.value = []
+  ElMessage.success('已撤销导入，恢复录入前数据')
+}
+
+async function confirmSave() {
+  try {
+    const res = await api.post('/orders', { inputs: snapshot(), ...saveMeta })
+    saveDialog.value = false
+    ElMessage.success(`已保存：${res.data.order_no}`)
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  }
+}
+</script>
+
+<style scoped>
+.toolbar { margin-bottom: 16px; }
+.block { margin-bottom: 16px; }
+.ver-tip { color: #8a94a6; font-size: 13px; margin-left: 12px; }
+.section-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #2b3446; margin-bottom: 14px; }
+.group-title { font-weight: 600; }
+.field-grid { margin-top: 4px; }
+.field-item { padding: 6px 0; }
+.field-label { font-size: 12px; color: #6b7280; margin-bottom: 5px; line-height: 1.3; }
+.empty-result { padding: 40px 0; }
+.result-section { margin-bottom: 18px; }
+.result-section-title { font-weight: 600; color: #2b3446; border-left: 3px solid #409eff; padding-left: 8px; margin-bottom: 8px; }
+.result-count { font-size: 12px; font-weight: 400; color: #9aa3b2; margin-left: 8px; }
+.result-item { background: #f7f8fa; border: 1px solid #eceef2; border-radius: 4px; padding: 8px 10px; }
+.result-label { font-size: 12px; color: #6b7280; margin-bottom: 4px; }
+.result-value { font-size: 14px; font-weight: 600; color: #1f6feb; word-break: break-all; }
+.result-unit { font-size: 11px; font-weight: 400; color: #9aa3b2; margin-left: 4px; }
+.preview-loading { padding: 40px; text-align: center; color: #8a94a6; }
+</style>
+<style>
+.preview-dialog .el-dialog__body { padding: 4px 10px 12px; overflow: auto; max-height: 82vh; }
+</style>

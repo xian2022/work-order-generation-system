@@ -1,0 +1,65 @@
+version: '1.0'
+name: build-package
+displayName: '加工单生成系统-打包流水线'
+# 推送到 master/main 自动触发
+triggers:
+  push:
+    branches:
+      include:
+        - master
+        - main
+stages:
+  - stage: package
+    name: package
+    displayName: '前端构建 → 后端打包 → 发布制品'
+    failFast: true
+    steps:
+      # 1. 前端构建（产物 frontend/dist 传给下游）
+      - step: build@nodejs
+        name: build_frontend
+        displayName: '前端构建（Vite → dist）'
+        nodeVersion: '16'
+        commands:
+          - npm config set registry https://registry.npmmirror.com
+          - cd frontend && npm install && npm run build
+        artifacts:
+          - name: FE_DIST
+            path:
+              - frontend/dist
+
+      # 2. 后端 PyInstaller 打包（Linux 可执行文件；产物 output/）
+      #    说明：PyInstaller 不支持交叉编译，Gitee 云端 Runner 只有 Linux，
+      #    所以这里产出 Linux 包；Windows/macOS 包见 scripts/ 本地构建脚本。
+      - step: build@python
+        name: build_backend
+        displayName: '后端打包（PyInstaller → Linux 可执行）'
+        pythonVersion: '3.9'
+        dependsOn: build_frontend
+        commands:
+          - pip3 config set global.index-url https://pypi.tuna.tsinghua.edu.cn/simple
+          - pip3 install -r backend/requirements.txt pyinstaller
+          - cd backend && python3 -m PyInstaller --clean --noconfirm jiagongdan.spec --distpath ../output/linux --workpath ../output/build
+        artifacts:
+          - name: BUILD_ARTIFACT
+            path:
+              - output/
+
+      # 3. 上传制品库（页面「制品库」里下载 jiagongdan-linux）
+      - step: publish@general_artifacts
+        name: publish_artifact
+        displayName: '上传制品'
+        dependArtifact: BUILD_ARTIFACT
+        artifactRepository: default
+        artifactName: jiagongdan-linux
+        dependsOn: build_backend
+
+# ─────────────────────────────────────────────────────────────
+# Windows / macOS 包的两种产出方式（云端 Runner 不支持，需自备）：
+#
+# 方式一：本地一键构建
+#   Windows: 双击 scripts\build_windows.bat  → output\win\加工单生成系统.exe
+#   macOS:   bash scripts/build_mac.sh       → output/macos/加工单生成系统
+#
+# 方式二：自托管 Runner（在你自己的 Windows/Mac 机器上装 gitee-runner 并注册，
+# 然后在 Gitee Go 页面新建流水线，step 用 build@agent 指向该机器组，脚本同上）。
+# ─────────────────────────────────────────────────────────────

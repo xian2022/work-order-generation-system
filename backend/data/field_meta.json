@@ -1,0 +1,1004 @@
+[
+ {
+  "key": "基本信息.客户代码",
+  "cell": "AI3",
+  "label": "客户代码",
+  "group": "基本信息",
+  "dictType": "customer",
+  "value": "山东达驰",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.内控a偏差+",
+  "cell": "AQ3",
+  "label": "内控a偏差+",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "+0.02",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.漆膜最小",
+  "cell": "AX3",
+  "label": "漆膜最小",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.09",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.最内层-纸种类",
+  "cell": "BF3",
+  "label": "最内层-纸种类",
+  "group": "换位导线",
+  "dictType": "paper_type",
+  "value": "高密度",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.合同编号",
+  "cell": "AI4",
+  "label": "合同编号",
+  "group": "基本信息",
+  "dictType": null,
+  "value": "202609108-2",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.内控a偏差-",
+  "cell": "AQ4",
+  "label": "内控a偏差-",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": -0.05,
+  "numberFormat": "0.00_ "
+ },
+ {
+  "key": "漆包工序.漆膜最大",
+  "cell": "AX4",
+  "label": "漆膜最大",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.12",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.最内层-纸厚度",
+  "cell": "BF4",
+  "label": "最内层-纸厚度",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "0.075",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.项目名称",
+  "cell": "AI5",
+  "label": "项目名称",
+  "group": "基本信息",
+  "dictType": "project",
+  "value": "国网江西上饶官上2号",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.内控b偏差+",
+  "cell": "AQ5",
+  "label": "内控b偏差+",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "+0.04",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.自粘最小",
+  "cell": "AX5",
+  "label": "自粘最小",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.03",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.最内层-纸带宽",
+  "cell": "BF5",
+  "label": "最内层-纸带宽",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 25,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.交货日期",
+  "cell": "AI6",
+  "label": "交货日期",
+  "group": "基本信息",
+  "dictType": null,
+  "value": "2026.12.09",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.内控b偏差-",
+  "cell": "AQ6",
+  "label": "内控b偏差-",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": -0.02,
+  "numberFormat": "0.00_ "
+ },
+ {
+  "key": "漆包工序.自粘最大",
+  "cell": "AX6",
+  "label": "自粘最大",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.05",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.最内层-层数",
+  "cell": "BF6",
+  "label": "最内层-层数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "1",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.变压器型号",
+  "cell": "AI7",
+  "label": "变压器型号",
+  "group": "基本信息",
+  "dictType": "transformer_model",
+  "value": "FSZ-23000/60",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.内控r角偏差+",
+  "cell": "AQ7",
+  "label": "内控r角偏差+",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "+15%",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.模具",
+  "cell": "AX7",
+  "label": "模具",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 6,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包要求.绕包方式-最内层",
+  "cell": "BF7",
+  "label": "绕包要求.绕包方式-最内层",
+  "group": "换位导线",
+  "dictType": "wrap_req",
+  "value": "重叠",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.产品型号",
+  "cell": "AI8",
+  "label": "产品型号",
+  "group": "基本信息",
+  "dictType": "product_model",
+  "value": "HZNC1-",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.内控r角偏差-",
+  "cell": "AQ8",
+  "label": "内控r角偏差-",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": -0.1,
+  "numberFormat": "0%"
+ },
+ {
+  "key": "漆包工序.自粘",
+  "cell": "AX8",
+  "label": "自粘",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 5,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包要求.宽度-最内层",
+  "cell": "BF8",
+  "label": "绕包要求.宽度-最内层",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 2,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.产品数量",
+  "cell": "AI9",
+  "label": "产品数量",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 2,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.客户a偏差+",
+  "cell": "AQ9",
+  "label": "客户a偏差+",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "+0.03",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.外形A边最小",
+  "cell": "AX9",
+  "label": "外形A边最小",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.11",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.中间层-纸种类",
+  "cell": "BF9",
+  "label": "中间层-纸种类",
+  "group": "换位导线",
+  "dictType": "paper_type",
+  "value": "高密度",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.生产编号",
+  "cell": "AI10",
+  "label": "生产编号",
+  "group": "基本信息",
+  "dictType": null,
+  "value": "HB202608094-979(2台）",
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.客户a偏差-",
+  "cell": "AQ10",
+  "label": "客户a偏差-",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": -0.04,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.外形A边最大",
+  "cell": "AX10",
+  "label": "外形A边最大",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.13",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.中间层-纸厚度",
+  "cell": "BF10",
+  "label": "中间层-纸厚度",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "0.075",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.订货重量",
+  "cell": "AI11",
+  "label": "订货重量",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 5070,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.客户b偏差+",
+  "cell": "AQ11",
+  "label": "客户b偏差+",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "+0.07",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.外形B边最小",
+  "cell": "AX11",
+  "label": "外形B边最小",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.11",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.中间层-纸带宽",
+  "cell": "BF11",
+  "label": "中间层-纸带宽",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 22,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.订货长度",
+  "cell": "AI12",
+  "label": "订货长度",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 4680,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.客户b偏差-",
+  "cell": "AQ12",
+  "label": "客户b偏差-",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": -0.04,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.外形B边最大",
+  "cell": "AX12",
+  "label": "外形B边最大",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "0.14",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.中间层-层数",
+  "cell": "BF12",
+  "label": "中间层-层数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "2",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.纸绝缘",
+  "cell": "AI13",
+  "label": "纸绝缘",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 0.6,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.客户r角偏差+",
+  "cell": "AQ13",
+  "label": "客户r角偏差+",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "+10%",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.屈服强度",
+  "cell": "AX13",
+  "label": "屈服强度",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 210,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包要求.绕包方式-中间层",
+  "cell": "BF13",
+  "label": "绕包要求.绕包方式-中间层",
+  "group": "换位导线",
+  "dictType": "wrap_req",
+  "value": "间隙",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.a边",
+  "cell": "AI14",
+  "label": "a边",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 1.45,
+  "numberFormat": "0.00_ "
+ },
+ {
+  "key": "挤压工序.客户r角偏差-",
+  "cell": "AQ14",
+  "label": "客户r角偏差-",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "-25%",
+  "numberFormat": "@"
+ },
+ {
+  "key": "漆包工序.合盘次数",
+  "cell": "AX14",
+  "label": "合盘次数",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 3,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包要求.宽度-中间层",
+  "cell": "BF14",
+  "label": "绕包要求.宽度-中间层",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 2,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.b边",
+  "cell": "AI15",
+  "label": "b边",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 6.45,
+  "numberFormat": "0.00_ "
+ },
+ {
+  "key": "挤压工序.屈服强度(≥)",
+  "cell": "AQ15",
+  "label": "屈服强度(≥)",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 250,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.首轮每盘+",
+  "cell": "AX15",
+  "label": "首轮每盘+",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 35,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.最外层-纸种类",
+  "cell": "BF15",
+  "label": "最外层-纸种类",
+  "group": "换位导线",
+  "dictType": "paper_type",
+  "value": "代尼松",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.根数",
+  "cell": "AI16",
+  "label": "根数",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 13,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.电阻率(≤)",
+  "cell": "AQ16",
+  "label": "电阻率(≤)",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 0.17241,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.次轮末盘+",
+  "cell": "AX16",
+  "label": "次轮末盘+",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 30,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.最外层-纸厚度",
+  "cell": "BF16",
+  "label": "最外层-纸厚度",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "0.08",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.分盘1长度",
+  "cell": "AI17",
+  "label": "分盘1长度",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 5210,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.分盘首轮",
+  "cell": "AX17",
+  "label": "分盘首轮",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 2375,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.最外层-纸带宽",
+  "cell": "BF17",
+  "label": "最外层-纸带宽",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 25,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.分盘1数量",
+  "cell": "AI18",
+  "label": "分盘1数量",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 3,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压首轮（米）",
+  "cell": "AP18",
+  "label": "挤压首轮（米）",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 2385,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压分盘1盘数",
+  "cell": "AR18",
+  "label": "挤压分盘1盘数",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 13,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.分盘次轮",
+  "cell": "AX18",
+  "label": "分盘次轮",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 2375,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.最外层-层数",
+  "cell": "BF18",
+  "label": "最外层-层数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "1",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.分盘1台数",
+  "cell": "AI19",
+  "label": "分盘1台数",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 1,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压次轮（米）",
+  "cell": "AP19",
+  "label": "挤压次轮（米）",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 2380,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压分盘2盘数",
+  "cell": "AR19",
+  "label": "挤压分盘2盘数",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 13,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.分盘末轮",
+  "cell": "AX19",
+  "label": "分盘末轮",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包要求.绕包方式-最外层",
+  "cell": "BF19",
+  "label": "绕包要求.绕包方式-最外层",
+  "group": "换位导线",
+  "dictType": "wrap_req",
+  "value": "重叠",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.分盘2长度",
+  "cell": "AI20",
+  "label": "分盘2长度",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 1,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压末轮（米）",
+  "cell": "AP20",
+  "label": "挤压末轮（米）",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压分盘3盘数",
+  "cell": "AR20",
+  "label": "挤压分盘3盘数",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.首轮",
+  "cell": "AX20",
+  "label": "首轮",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 13,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包要求.宽度-最外层",
+  "cell": "BF20",
+  "label": "绕包要求.宽度-最外层",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 5,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.分盘2数量",
+  "cell": "AI21",
+  "label": "分盘2数量",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 2,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.挤压盘具",
+  "cell": "AP21",
+  "label": "挤压盘具",
+  "group": "挤压工序",
+  "dictType": "reel_extrude",
+  "value": "镀锌盘外径 800外宽500中心孔",
+  "numberFormat": "0.00_ "
+ },
+ {
+  "key": "漆包工序.次轮",
+  "cell": "AX21",
+  "label": "次轮",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 13,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.衬纸-纸种类",
+  "cell": "BF21",
+  "label": "衬纸-纸种类",
+  "group": "换位导线",
+  "dictType": "paper_type",
+  "value": "电缆纸",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.分盘2台数",
+  "cell": "AI22",
+  "label": "分盘2台数",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 3,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.末轮",
+  "cell": "AX22",
+  "label": "末轮",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.衬纸-纸厚度",
+  "cell": "BF22",
+  "label": "衬纸-纸厚度",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "0.13",
+  "numberFormat": "@"
+ },
+ {
+  "key": "基本信息.图号",
+  "cell": "AI23",
+  "label": "图号",
+  "group": "基本信息",
+  "dictType": null,
+  "value": 45879,
+  "numberFormat": "General"
+ },
+ {
+  "key": "漆包工序.漆包使用盘具",
+  "cell": "AX23",
+  "label": "漆包使用盘具",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "塑料盘外径630内径315外宽300中心孔55",
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.衬纸-纸带宽",
+  "cell": "BF23",
+  "label": "衬纸-纸带宽",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 25,
+  "numberFormat": "General"
+ },
+ {
+  "key": "基本信息.执行标准",
+  "cell": "AI24",
+  "label": "执行标准",
+  "group": "基本信息",
+  "dictType": "standard",
+  "value": "GB/T 33597-2017    技术协议",
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.绕包方向",
+  "cell": "BF24",
+  "label": "绕包方向",
+  "group": "换位导线",
+  "dictType": "wrap_direction",
+  "value": "4层反向",
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.换位节距",
+  "cell": "BF25",
+  "label": "换位节距",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 102,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.屈服强度",
+  "cell": "BF26",
+  "label": "屈服强度",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 175,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.成品高度H",
+  "cell": "BF27",
+  "label": "成品高度H",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 15.8,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.成品宽度W",
+  "cell": "BF28",
+  "label": "成品宽度W",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 11.52,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.H公差+",
+  "cell": "BF29",
+  "label": "H公差+",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "+0.02",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.H公差-",
+  "cell": "BF30",
+  "label": "H公差-",
+  "group": "换位导线",
+  "dictType": null,
+  "value": -0.07,
+  "numberFormat": "#,##0.00_ "
+ },
+ {
+  "key": "换位导线.W公差+",
+  "cell": "BF31",
+  "label": "W公差+",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "+0.08",
+  "numberFormat": "@"
+ },
+ {
+  "key": "换位导线.W公差-",
+  "cell": "BF32",
+  "label": "W公差-",
+  "group": "换位导线",
+  "dictType": null,
+  "value": -0.04,
+  "numberFormat": "#,##0.00_ "
+ },
+ {
+  "key": "换位导线.分盘1（米）",
+  "cell": "BF34",
+  "label": "分盘1（米）",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 780,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘1盘数",
+  "cell": "BG34",
+  "label": "分盘1盘数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 2,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘1台数",
+  "cell": "BH34",
+  "label": "分盘1台数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 1,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘2（米）",
+  "cell": "BF35",
+  "label": "分盘2（米）",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 780,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘2盘数",
+  "cell": "BG35",
+  "label": "分盘2盘数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘2台数",
+  "cell": "BH35",
+  "label": "分盘2台数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘3（米）",
+  "cell": "BF36",
+  "label": "分盘3（米）",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘3盘数",
+  "cell": "BG36",
+  "label": "分盘3盘数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.分盘3台数",
+  "cell": "BH36",
+  "label": "分盘3台数",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 0,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.换位漆包盘具",
+  "cell": "BF37",
+  "label": "换位漆包盘具",
+  "group": "换位导线",
+  "dictType": "reel_enamel",
+  "value": "铁木盘外径 1200内径700外宽600中心孔100",
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.纸绝缘厚度-最小",
+  "cell": "X21",
+  "label": "纸绝缘厚度-最小",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 0.075,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.纸绝缘厚度-最大",
+  "cell": "Y21",
+  "label": "纸绝缘厚度-最大",
+  "group": "换位导线",
+  "dictType": null,
+  "value": null,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.塑料盘-内径",
+  "cell": "X22",
+  "label": "塑料盘-内径",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 590,
+  "numberFormat": "General"
+ },
+ {
+  "key": "换位导线.塑料盘-外径",
+  "cell": "Y22",
+  "label": "塑料盘-外径",
+  "group": "换位导线",
+  "dictType": null,
+  "value": 630,
+  "numberFormat": "General"
+ },
+ {
+  "key": "挤压工序.特殊性说明",
+  "cell": "AG29",
+  "label": "特殊性说明",
+  "group": "挤压工序",
+  "dictType": null,
+  "value": "1.首盘开机线额外增加300米",
+  "numberFormat": "General",
+  "multiline": true
+ },
+ {
+  "key": "漆包工序.特殊性说明",
+  "cell": "AN29",
+  "label": "特殊性说明",
+  "group": "漆包工序",
+  "dictType": null,
+  "value": "1.首盘开机线额外增加300米，",
+  "numberFormat": "General",
+  "multiline": true
+ },
+ {
+  "key": "换位导线.特殊性说明",
+  "cell": "AU29",
+  "label": "特殊性说明",
+  "group": "换位导线",
+  "dictType": null,
+  "value": "1、按长度生产，线盘上标签道注明实际长度和重量。\n2、每个规格单独留1.2米样品，与导线挂两段，随成品一起称北，并在\n标签和珍珠棉上注明“此盘有样品”。\n3、线头线尾去漆20cm.\n4、同一线规不同线盘之何电阻不平衡串乏1%",
+  "numberFormat": "General",
+  "multiline": true
+ }
+]

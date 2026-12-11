@@ -1,0 +1,165 @@
+"""计算与导出 API。"""
+from __future__ import annotations
+from fastapi import APIRouter, Depends, HTTPException
+from fastapi.responses import FileResponse
+from pydantic import BaseModel
+from typing import Any
+from sqlalchemy.orm import Session
+from ..database import get_db
+from ..services import calc_service, export_service, dict_service, semantic_service, formula_service
+
+router = APIRouter(prefix="/api", tags=["计算"])
+
+
+class CalcRequest(BaseModel):
+    inputs: dict[str, Any]
+    with_trace: bool = False
+
+
+@router.post("/calculate")
+def calculate(req: CalcRequest, db: Session = Depends(get_db)):
+    try:
+        values, trace = calc_service.calculate(db, req.inputs, with_trace=req.with_trace)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {
+        "values": values,
+        "display": calc_service.display_for(values),
+        "trace": trace,
+        "count": len(values),
+    }
+
+
+class ExportRequest(BaseModel):
+    inputs: dict[str, Any] = {}
+    values: dict[str, Any]
+    filename: str = ""
+
+
+@router.post("/export")
+def export_excel(req: ExportRequest):
+    try:
+        path = export_service.export_excel(req.values, req.inputs, req.filename)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return FileResponse(
+        path,
+        media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        filename=path.name,
+    )
+
+
+class PreviewRequest(BaseModel):
+    inputs: dict[str, Any] = {}
+    values: dict[str, Any]
+
+
+@router.post("/preview")
+def preview_excel(req: PreviewRequest):
+    """生成只读 HTML 预览，前端无需下载即可查看填充后的加工单。"""
+    try:
+        html_str = export_service.build_preview_html(req.values, req.inputs)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    from fastapi.responses import HTMLResponse
+    return HTMLResponse(content=html_str)
+
+
+@router.get("/fields")
+def get_fields():
+    import json
+    from ..config import DATA_DIR
+    fields = json.load(open(DATA_DIR / "field_meta.json", encoding="utf-8"))
+    return fields
+
+
+@router.get("/output-fields")
+def get_output_fields():
+    return calc_service.output_meta()
+
+
+@router.get("/dict-types")
+def get_dict_types(db: Session = Depends(get_db)):
+    result = {}
+    for dtype, label in dict_service.DICT_LABELS.items():
+        result[dtype] = label
+    return result
+
+
+# ---------------- 语义化公式编辑 ----------------
+@router.get("/formula/tree")
+def formula_tree():
+    """属性树：输入属性/输出属性/系数/固定值，叶子可插入为公式令牌。"""
+    return formula_service.build_tree()
+
+
+class FormulaParseRequest(BaseModel):
+    expr: str
+
+
+@router.post("/formula/parse")
+def formula_parse(req: FormulaParseRequest):
+    """Excel 公式 → 语义令牌序列（供编辑器载入）。"""
+    return {"tokens": formula_service.tokenize_formula(req.expr),
+            "semantic": formula_service.semantic_expr(req.expr)}
+
+
+@router.post("/formula/if-decompose")
+def formula_if_decompose(req: FormulaParseRequest):
+    """IF 链公式 → 条件→结果分支表；非 IF 返回 is_if=False。"""
+    result = formula_service.decompose_if(req.expr)
+    if result is None:
+        return {"is_if": False}
+    for b in result["branches"]:
+        b["condition_semantic"] = formula_service.semantic_expr("=" + formula_service._tokens_body(b["condition"]))
+        b["result_semantic"] = formula_service.semantic_expr("=" + formula_service._tokens_body(b["result"]))
+    result["else_semantic"] = formula_service.semantic_expr("=" + formula_service._tokens_body(result["else"]))
+    result["is_if"] = True
+    return result
+
+
+class IfComposeRequest(BaseModel):
+    branches: list[dict]
+    else_tokens: list[dict] = []
+
+
+@router.post("/formula/if-compose")
+def formula_if_compose(req: IfComposeRequest):
+    """分支表 → IF 链公式（供前端可视化编辑后回写）。"""
+    return {"expr": formula_service.compose_if(req.branches, req.else_tokens)}
+
+
+class FormulaValidateRequest(BaseModel):
+    cell: str
+    expr: str
+
+
+@router.post("/formula/validate")
+def formula_validate(req: FormulaValidateRequest, db: Session = Depends(get_db)):
+    """校验公式：语法 + 引用合法性 + 自引用 + 环检测。"""
+    return formula_service.validate(db, req.cell, req.expr)
+
+
+class FormulaTrialRequest(BaseModel):
+    cell: str
+    expr: str
+    values: dict[str, Any] = {}
+
+
+@router.post("/formula/trial")
+def formula_trial(req: FormulaTrialRequest, db: Session = Depends(get_db)):
+    """试算：临时替换目标规则求值，返回改前/改后。"""
+    return formula_service.trial(db, req.cell, req.expr, req.values)
+
+
+@router.get("/rules/object-view")
+def rules_object_view(db: Session = Depends(get_db)):
+    """对象维度规则视图：输出属性 ← 依赖属性 + 语义化计算逻辑。
+
+    支持传 version_id 查看历史版本的规则；默认取当前版本的规则。
+    """
+    import json
+    v = calc_service.get_current_version(db)
+    rules = json.loads(v.rules_json)
+    items = semantic_service.build_object_rules(rules)
+    return {"version_no": v.version_no, "rules": items}

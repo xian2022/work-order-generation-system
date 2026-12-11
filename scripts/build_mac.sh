@@ -1,0 +1,17 @@
+#!/usr/bin/env bash
+# macOS 打包：前端 dist + PyInstaller 单文件二进制（需在 macOS 本机执行）
+set -e
+cd "$(dirname "$0")/.."
+
+echo "[1/3] 构建前端..."
+(cd frontend && npm install && npm run build)
+
+echo "[2/3] 安装后端依赖与 PyInstaller..."
+cd backend
+python3 -m pip install -r requirements.txt pyinstaller
+
+echo "[3/3] PyInstaller 打包..."
+python3 -m PyInstaller --clean --noconfirm jiagongdan.spec --distpath ../output/macos --workpath ../output/build
+cd ..
+chmod +x output/macos/加工单生成系统 2>/dev/null || true
+echo "完成: output/macos/加工单生成系统"

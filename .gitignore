@@ -1,0 +1,21 @@
+# 依赖与构建产物
+node_modules/
+frontend/dist/
+output/
+build/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# 用户数据（首次运行自动生成，不入库）
+backend/data/app.db
+backend/data/output/
+
+# 环境与临时
+.DS_Store
+Thumbs.db
+*.log

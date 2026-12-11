@@ -1,0 +1,1170 @@
+[
+ {
+  "cell": "N2",
+  "label": "合同编号",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "基本信息.合同编号",
+  "key": "漆包工序.合同编号"
+ },
+ {
+  "cell": "X2",
+  "label": "交货日期",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "基本信息.交货日期",
+  "key": "换位导线.交货日期"
+ },
+ {
+  "cell": "D3",
+  "label": "客户代码",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.客户代码",
+  "key": "挤压工序.客户代码"
+ },
+ {
+  "cell": "N3",
+  "label": "执行标准",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "基本信息.执行标准",
+  "key": "漆包工序.执行标准"
+ },
+ {
+  "cell": "X3",
+  "label": "图号",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "基本信息.图号",
+  "key": "换位导线.图号"
+ },
+ {
+  "cell": "D4",
+  "label": "项目名称",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.项目名称",
+  "key": "挤压工序.项目名称"
+ },
+ {
+  "cell": "N4",
+  "label": "变压器型号",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "基本信息.变压器型号",
+  "key": "漆包工序.变压器型号"
+ },
+ {
+  "cell": "X4",
+  "label": "生产编号",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "基本信息.生产编号",
+  "key": "换位导线.生产编号"
+ },
+ {
+  "cell": "N5",
+  "label": "分盘1长度",
+  "section": "漆包工序",
+  "unit": "米",
+  "input_key": "基本信息.分盘1长度",
+  "key": "漆包工序.分盘1长度"
+ },
+ {
+  "cell": "Q5",
+  "label": "分盘1数量",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "基本信息.分盘1数量",
+  "key": "漆包工序.分盘1数量"
+ },
+ {
+  "cell": "U5",
+  "label": "分盘1台数",
+  "section": "漆包工序",
+  "unit": "台",
+  "input_key": "基本信息.分盘1台数",
+  "key": "漆包工序.分盘1台数"
+ },
+ {
+  "cell": "X5",
+  "label": "订货重量",
+  "section": "换位导线",
+  "unit": "kg",
+  "input_key": "基本信息.订货重量",
+  "key": "换位导线.订货重量"
+ },
+ {
+  "cell": "D6",
+  "label": "产品型号",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.产品型号",
+  "key": "挤压工序.产品型号"
+ },
+ {
+  "cell": "E6",
+  "label": "纸绝缘",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.纸绝缘",
+  "key": "挤压工序.纸绝缘"
+ },
+ {
+  "cell": "F6",
+  "label": "a边",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.a边",
+  "key": "挤压工序.a边"
+ },
+ {
+  "cell": "H6",
+  "label": "b边",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.b边",
+  "key": "挤压工序.b边"
+ },
+ {
+  "cell": "I6",
+  "label": "根数",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.根数",
+  "key": "挤压工序.根数"
+ },
+ {
+  "cell": "N6",
+  "label": "分盘2长度",
+  "section": "漆包工序",
+  "unit": "米",
+  "input_key": "基本信息.分盘2长度",
+  "key": "漆包工序.分盘2长度"
+ },
+ {
+  "cell": "Q6",
+  "label": "分盘2数量",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "基本信息.分盘2数量",
+  "key": "漆包工序.分盘2数量"
+ },
+ {
+  "cell": "U6",
+  "label": "分盘2台数",
+  "section": "漆包工序",
+  "unit": "台",
+  "input_key": "基本信息.分盘2台数",
+  "key": "漆包工序.分盘2台数"
+ },
+ {
+  "cell": "X6",
+  "label": "订货长度",
+  "section": "换位导线",
+  "unit": "m",
+  "input_key": "基本信息.订货长度",
+  "key": "换位导线.订货长度"
+ },
+ {
+  "cell": "L9",
+  "label": "进料a边",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "基本信息.a边",
+  "key": "漆包工序.进料a边"
+ },
+ {
+  "cell": "N9",
+  "label": "内控a偏差-",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "挤压工序.内控a偏差-",
+  "key": "漆包工序.内控a偏差-"
+ },
+ {
+  "cell": "R9",
+  "label": "内控a偏差+",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控a偏差+",
+  "key": "漆包工序.内控a偏差+"
+ },
+ {
+  "cell": "Z9",
+  "label": "进料A边最小(含客户公差)",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": null,
+  "key": "换位导线.进料A边最小(含客户公差)"
+ },
+ {
+  "cell": "AC9",
+  "label": "进料B边最小(含客户公差)",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": null,
+  "key": "换位导线.进料B边最小(含客户公差)"
+ },
+ {
+  "cell": "D10",
+  "label": "出料a边",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "基本信息.a边",
+  "key": "挤压工序.出料a边"
+ },
+ {
+  "cell": "E10",
+  "label": "内控a偏差-",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控a偏差-",
+  "key": "挤压工序.内控a偏差-"
+ },
+ {
+  "cell": "F10",
+  "label": "内控a偏差+",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控a偏差+",
+  "key": "挤压工序.内控a偏差+"
+ },
+ {
+  "cell": "L10",
+  "label": "b边",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "基本信息.b边",
+  "key": "漆包工序.b边"
+ },
+ {
+  "cell": "N10",
+  "label": "内控b偏差-",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "挤压工序.内控b偏差-",
+  "key": "漆包工序.内控b偏差-"
+ },
+ {
+  "cell": "R10",
+  "label": "内控b偏差+",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控b偏差+",
+  "key": "漆包工序.内控b偏差+"
+ },
+ {
+  "cell": "Z10",
+  "label": "进料A边最大(含客户公差)",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": null,
+  "key": "换位导线.进料A边最大(含客户公差)"
+ },
+ {
+  "cell": "AC10",
+  "label": "进料B边最大(含客户公差)",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": null,
+  "key": "换位导线.进料B边最大(含客户公差)"
+ },
+ {
+  "cell": "D11",
+  "label": "出料b边",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "基本信息.b边",
+  "key": "挤压工序.出料b边"
+ },
+ {
+  "cell": "E11",
+  "label": "内控b偏差-",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控b偏差-",
+  "key": "挤压工序.内控b偏差-"
+ },
+ {
+  "cell": "F11",
+  "label": "内控b偏差+",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控b偏差+",
+  "key": "挤压工序.内控b偏差+"
+ },
+ {
+  "cell": "L11",
+  "label": "出料r角",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": null,
+  "key": "漆包工序.出料r角"
+ },
+ {
+  "cell": "N11",
+  "label": "内控r角偏差-",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "挤压工序.内控r角偏差-",
+  "key": "漆包工序.内控r角偏差-"
+ },
+ {
+  "cell": "R11",
+  "label": "内控r角偏差+",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控r角偏差+",
+  "key": "漆包工序.内控r角偏差+"
+ },
+ {
+  "cell": "D12",
+  "label": "出料r角",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": null,
+  "key": "挤压工序.出料r角"
+ },
+ {
+  "cell": "E12",
+  "label": "内控r角偏差-",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.内控r角偏差-",
+  "key": "挤压工序.内控r角偏差-"
+ },
+ {
+  "cell": "F12",
+  "label": "内控r角偏差+",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.内控r角偏差+",
+  "key": "挤压工序.内控r角偏差+"
+ },
+ {
+  "cell": "X12",
+  "label": "最内层-纸种类",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最内层-纸种类",
+  "key": "换位导线.最内层-纸种类"
+ },
+ {
+  "cell": "Y12",
+  "label": "最内层-纸带宽",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最内层-纸带宽",
+  "key": "换位导线.最内层-纸带宽"
+ },
+ {
+  "cell": "Z12",
+  "label": "最内层-纸厚度",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最内层-纸厚度",
+  "key": "换位导线.最内层-纸厚度"
+ },
+ {
+  "cell": "AA12",
+  "label": "最内层-层数",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最内层-层数",
+  "key": "换位导线.最内层-层数"
+ },
+ {
+  "cell": "AB12",
+  "label": "绕包要求.绕包方式-最内层",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包要求.绕包方式-最内层",
+  "key": "换位导线.绕包要求.绕包方式-最内层"
+ },
+ {
+  "cell": "AD12",
+  "label": "绕包要求.宽度-最内层",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包要求.宽度-最内层",
+  "key": "换位导线.绕包要求.宽度-最内层"
+ },
+ {
+  "cell": "AE12",
+  "label": "最内层绝缘耗用",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": null,
+  "key": "换位导线.最内层绝缘耗用"
+ },
+ {
+  "cell": "L13",
+  "label": "漆膜最小",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.漆膜最小",
+  "key": "漆包工序.漆膜最小"
+ },
+ {
+  "cell": "N13",
+  "label": "漆膜最大",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.漆膜最大",
+  "key": "漆包工序.漆膜最大"
+ },
+ {
+  "cell": "Q13",
+  "label": "模具",
+  "section": "漆包工序",
+  "unit": "kg",
+  "input_key": "漆包工序.模具",
+  "key": "漆包工序.模具"
+ },
+ {
+  "cell": "S13",
+  "label": "缩醛层耗用",
+  "section": "漆包工序",
+  "unit": "kg",
+  "input_key": null,
+  "key": "漆包工序.缩醛层耗用"
+ },
+ {
+  "cell": "X13",
+  "label": "中间层-纸种类",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.中间层-纸种类",
+  "key": "换位导线.中间层-纸种类"
+ },
+ {
+  "cell": "Y13",
+  "label": "中间层-纸带宽",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.中间层-纸带宽",
+  "key": "换位导线.中间层-纸带宽"
+ },
+ {
+  "cell": "Z13",
+  "label": "中间层-纸厚度",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.中间层-纸厚度",
+  "key": "换位导线.中间层-纸厚度"
+ },
+ {
+  "cell": "AA13",
+  "label": "中间层-层数",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.中间层-层数",
+  "key": "换位导线.中间层-层数"
+ },
+ {
+  "cell": "AB13",
+  "label": "绕包要求.绕包方式-中间层",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包要求.绕包方式-中间层",
+  "key": "换位导线.绕包要求.绕包方式-中间层"
+ },
+ {
+  "cell": "AD13",
+  "label": "绕包要求.宽度-中间层",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包要求.宽度-中间层",
+  "key": "换位导线.绕包要求.宽度-中间层"
+ },
+ {
+  "cell": "AE13",
+  "label": "中间层绝缘耗用",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": null,
+  "key": "换位导线.中间层绝缘耗用"
+ },
+ {
+  "cell": "L14",
+  "label": "自粘最小",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.自粘最小",
+  "key": "漆包工序.自粘最小"
+ },
+ {
+  "cell": "N14",
+  "label": "自粘最大",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.自粘最大",
+  "key": "漆包工序.自粘最大"
+ },
+ {
+  "cell": "Q14",
+  "label": "自粘",
+  "section": "漆包工序",
+  "unit": "kg",
+  "input_key": "漆包工序.自粘",
+  "key": "漆包工序.自粘"
+ },
+ {
+  "cell": "S14",
+  "label": "自粘漆耗用",
+  "section": "漆包工序",
+  "unit": "kg",
+  "input_key": null,
+  "key": "漆包工序.自粘漆耗用"
+ },
+ {
+  "cell": "X14",
+  "label": "最外层-纸种类",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最外层-纸种类",
+  "key": "换位导线.最外层-纸种类"
+ },
+ {
+  "cell": "Y14",
+  "label": "最外层-纸带宽",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最外层-纸带宽",
+  "key": "换位导线.最外层-纸带宽"
+ },
+ {
+  "cell": "Z14",
+  "label": "最外层-纸厚度",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最外层-纸厚度",
+  "key": "换位导线.最外层-纸厚度"
+ },
+ {
+  "cell": "AA14",
+  "label": "最外层-层数",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.最外层-层数",
+  "key": "换位导线.最外层-层数"
+ },
+ {
+  "cell": "AB14",
+  "label": "绕包要求.绕包方式-最外层",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包要求.绕包方式-最外层",
+  "key": "换位导线.绕包要求.绕包方式-最外层"
+ },
+ {
+  "cell": "AD14",
+  "label": "绕包要求.宽度-最外层",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包要求.宽度-最外层",
+  "key": "换位导线.绕包要求.宽度-最外层"
+ },
+ {
+  "cell": "AE14",
+  "label": "最外层绝缘耗用",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": null,
+  "key": "换位导线.最外层绝缘耗用"
+ },
+ {
+  "cell": "L15",
+  "label": "外形A边最小(含客户公差)",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": null,
+  "key": "漆包工序.外形A边最小(含客户公差)"
+ },
+ {
+  "cell": "R15",
+  "label": "外形B边最小(含客户公差)",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": null,
+  "key": "漆包工序.外形B边最小(含客户公差)"
+ },
+ {
+  "cell": "X15",
+  "label": "衬纸-纸种类",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": "换位导线.衬纸-纸种类",
+  "key": "换位导线.衬纸-纸种类"
+ },
+ {
+  "cell": "Y15",
+  "label": "衬纸-纸带宽",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": "换位导线.衬纸-纸带宽",
+  "key": "换位导线.衬纸-纸带宽"
+ },
+ {
+  "cell": "Z15",
+  "label": "衬纸-纸厚度",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": "换位导线.衬纸-纸厚度",
+  "key": "换位导线.衬纸-纸厚度"
+ },
+ {
+  "cell": "L16",
+  "label": "外形A边最大(含客户公差)",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": null,
+  "key": "漆包工序.外形A边最大(含客户公差)"
+ },
+ {
+  "cell": "R16",
+  "label": "外形B边最大(含客户公差)",
+  "section": "漆包工序",
+  "unit": "mm",
+  "input_key": null,
+  "key": "漆包工序.外形B边最大(含客户公差)"
+ },
+ {
+  "cell": "Y16",
+  "label": "绕包方向",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.绕包方向",
+  "key": "换位导线.绕包方向"
+ },
+ {
+  "cell": "Z17",
+  "label": "成品高度H",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.成品高度H",
+  "key": "换位导线.成品高度H"
+ },
+ {
+  "cell": "AA17",
+  "label": "H公差-",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.H公差-",
+  "key": "换位导线.H公差-"
+ },
+ {
+  "cell": "AC17",
+  "label": "H公差+",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": "换位导线.H公差+",
+  "key": "换位导线.H公差+"
+ },
+ {
+  "cell": "Z18",
+  "label": "成品宽度W",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.成品宽度W",
+  "key": "换位导线.成品宽度W"
+ },
+ {
+  "cell": "AA18",
+  "label": "W公差-",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.W公差-",
+  "key": "换位导线.W公差-"
+ },
+ {
+  "cell": "AC18",
+  "label": "W公差+",
+  "section": "换位导线",
+  "unit": "mm",
+  "input_key": "换位导线.W公差+",
+  "key": "换位导线.W公差+"
+ },
+ {
+  "cell": "D21",
+  "label": "a边",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.a边",
+  "key": "挤压工序.a边(2)"
+ },
+ {
+  "cell": "E21",
+  "label": "客户a偏差-",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.客户a偏差-",
+  "key": "挤压工序.客户a偏差-"
+ },
+ {
+  "cell": "G21",
+  "label": "客户a偏差+",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.客户a偏差+",
+  "key": "挤压工序.客户a偏差+"
+ },
+ {
+  "cell": "N21",
+  "label": "屈服强度",
+  "section": "漆包工序",
+  "unit": "N/mm2",
+  "input_key": "漆包工序.屈服强度",
+  "key": "漆包工序.屈服强度"
+ },
+ {
+  "cell": "AD21",
+  "label": "换位节距",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.换位节距",
+  "key": "换位导线.换位节距"
+ },
+ {
+  "cell": "D22",
+  "label": "b边",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "基本信息.b边",
+  "key": "挤压工序.b边(2)"
+ },
+ {
+  "cell": "E22",
+  "label": "客户b偏差-",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.客户b偏差-",
+  "key": "挤压工序.客户b偏差-"
+ },
+ {
+  "cell": "G22",
+  "label": "客户b偏差+",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.客户b偏差+",
+  "key": "挤压工序.客户b偏差+"
+ },
+ {
+  "cell": "AC22",
+  "label": "屈服强度",
+  "section": "换位导线",
+  "unit": "N/mm2",
+  "input_key": "换位导线.屈服强度",
+  "key": "换位导线.屈服强度"
+ },
+ {
+  "cell": "D23",
+  "label": "出料r角",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": null,
+  "key": "挤压工序.出料r角(2)"
+ },
+ {
+  "cell": "E23",
+  "label": "客户r角偏差-",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.客户r角偏差-",
+  "key": "挤压工序.客户r角偏差-"
+ },
+ {
+  "cell": "G23",
+  "label": "客户r角偏差+",
+  "section": "挤压工序",
+  "unit": "mm",
+  "input_key": "挤压工序.客户r角偏差+",
+  "key": "挤压工序.客户r角偏差+"
+ },
+ {
+  "cell": "E24",
+  "label": "屈服强度(≥)",
+  "section": "挤压工序",
+  "unit": "N/mm2",
+  "input_key": "挤压工序.屈服强度(≥)",
+  "key": "挤压工序.屈服强度(≥)"
+ },
+ {
+  "cell": "E25",
+  "label": "电阻率(≤)",
+  "section": "挤压工序",
+  "unit": "Ω.mm2/m",
+  "input_key": "挤压工序.电阻率(≤)",
+  "key": "挤压工序.电阻率(≤)"
+ },
+ {
+  "cell": "B27",
+  "label": "特殊性说明",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": null,
+  "key": "挤压工序.特殊性说明"
+ },
+ {
+  "cell": "J27",
+  "label": "特殊性说明",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": null,
+  "key": "漆包工序.特殊性说明"
+ },
+ {
+  "cell": "W27",
+  "label": "特殊性说明",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": null,
+  "key": "换位导线.特殊性说明"
+ },
+ {
+  "cell": "N31",
+  "label": "合盘次数",
+  "section": "漆包工序",
+  "unit": "次",
+  "input_key": "漆包工序.合盘次数",
+  "key": "漆包工序.合盘次数"
+ },
+ {
+  "cell": "L32",
+  "label": "首轮每盘+",
+  "section": "漆包工序",
+  "unit": "米",
+  "input_key": "漆包工序.首轮每盘+",
+  "key": "漆包工序.首轮每盘+"
+ },
+ {
+  "cell": "S32",
+  "label": "次轮末盘+",
+  "section": "漆包工序",
+  "unit": "米",
+  "input_key": "漆包工序.次轮末盘+",
+  "key": "漆包工序.次轮末盘+"
+ },
+ {
+  "cell": "D34",
+  "label": "挤压首轮（米）",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.挤压首轮（米）",
+  "key": "挤压工序.挤压首轮（米）"
+ },
+ {
+  "cell": "G34",
+  "label": "挤压分盘1盘数",
+  "section": "挤压工序",
+  "unit": "盘",
+  "input_key": "挤压工序.挤压分盘1盘数",
+  "key": "挤压工序.挤压分盘1盘数"
+ },
+ {
+  "cell": "L34",
+  "label": "分盘首轮",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.分盘首轮",
+  "key": "漆包工序.分盘首轮"
+ },
+ {
+  "cell": "S34",
+  "label": "首轮",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "漆包工序.首轮",
+  "key": "漆包工序.首轮"
+ },
+ {
+  "cell": "Y34",
+  "label": "分盘1（米）",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.分盘1（米）",
+  "key": "换位导线.分盘1（米）"
+ },
+ {
+  "cell": "AB34",
+  "label": "分盘1盘数",
+  "section": "换位导线",
+  "unit": "盘",
+  "input_key": "换位导线.分盘1盘数",
+  "key": "换位导线.分盘1盘数"
+ },
+ {
+  "cell": "AD34",
+  "label": "分盘1台数",
+  "section": "换位导线",
+  "unit": "台",
+  "input_key": "换位导线.分盘1台数",
+  "key": "换位导线.分盘1台数"
+ },
+ {
+  "cell": "D35",
+  "label": "挤压次轮（米）",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.挤压次轮（米）",
+  "key": "挤压工序.挤压次轮（米）"
+ },
+ {
+  "cell": "G35",
+  "label": "挤压分盘2盘数",
+  "section": "挤压工序",
+  "unit": "盘",
+  "input_key": "挤压工序.挤压分盘2盘数",
+  "key": "挤压工序.挤压分盘2盘数"
+ },
+ {
+  "cell": "L35",
+  "label": "分盘次轮",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.分盘次轮",
+  "key": "漆包工序.分盘次轮"
+ },
+ {
+  "cell": "S35",
+  "label": "次轮",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "漆包工序.次轮",
+  "key": "漆包工序.次轮"
+ },
+ {
+  "cell": "Y35",
+  "label": "分盘2（米）",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.分盘2（米）",
+  "key": "换位导线.分盘2（米）"
+ },
+ {
+  "cell": "AB35",
+  "label": "分盘2盘数",
+  "section": "换位导线",
+  "unit": "盘",
+  "input_key": "换位导线.分盘2盘数",
+  "key": "换位导线.分盘2盘数"
+ },
+ {
+  "cell": "AD35",
+  "label": "分盘2台数",
+  "section": "换位导线",
+  "unit": "台",
+  "input_key": "换位导线.分盘2台数",
+  "key": "换位导线.分盘2台数"
+ },
+ {
+  "cell": "D36",
+  "label": "挤压末轮（米）",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.挤压末轮（米）",
+  "key": "挤压工序.挤压末轮（米）"
+ },
+ {
+  "cell": "G36",
+  "label": "挤压分盘3盘数",
+  "section": "挤压工序",
+  "unit": "盘",
+  "input_key": "挤压工序.挤压分盘3盘数",
+  "key": "挤压工序.挤压分盘3盘数"
+ },
+ {
+  "cell": "L36",
+  "label": "分盘末轮",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.分盘末轮",
+  "key": "漆包工序.分盘末轮"
+ },
+ {
+  "cell": "S36",
+  "label": "末轮",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "漆包工序.末轮",
+  "key": "漆包工序.末轮"
+ },
+ {
+  "cell": "Y36",
+  "label": "分盘3（米）",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.分盘3（米）",
+  "key": "换位导线.分盘3（米）"
+ },
+ {
+  "cell": "AB36",
+  "label": "分盘3盘数",
+  "section": "换位导线",
+  "unit": "盘",
+  "input_key": "换位导线.分盘3盘数",
+  "key": "换位导线.分盘3盘数"
+ },
+ {
+  "cell": "AD36",
+  "label": "分盘3台数",
+  "section": "换位导线",
+  "unit": "台",
+  "input_key": "换位导线.分盘3台数",
+  "key": "换位导线.分盘3台数"
+ },
+ {
+  "cell": "B38",
+  "label": "挤压盘具",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": "挤压工序.挤压盘具",
+  "key": "挤压工序.挤压盘具"
+ },
+ {
+  "cell": "J38",
+  "label": "漆包使用盘具",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": "漆包工序.漆包使用盘具",
+  "key": "漆包工序.漆包使用盘具"
+ },
+ {
+  "cell": "W38",
+  "label": "换位漆包盘具",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": "换位导线.换位漆包盘具",
+  "key": "换位导线.换位漆包盘具"
+ },
+ {
+  "cell": "D40",
+  "label": "首轴理论重量",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": null,
+  "key": "挤压工序.首轴理论重量"
+ },
+ {
+  "cell": "G40",
+  "label": "挤压分盘1盘数",
+  "section": "挤压工序",
+  "unit": "盘",
+  "input_key": "挤压工序.挤压分盘1盘数",
+  "key": "挤压工序.挤压分盘1盘数(2)"
+ },
+ {
+  "cell": "L40",
+  "label": "首轴理论重量",
+  "section": "漆包工序",
+  "unit": "kg",
+  "input_key": null,
+  "key": "漆包工序.首轴理论重量"
+ },
+ {
+  "cell": "S40",
+  "label": "首轮",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "漆包工序.首轮",
+  "key": "漆包工序.首轮(2)"
+ },
+ {
+  "cell": "Y40",
+  "label": "分盘1理论重量",
+  "section": "换位导线",
+  "unit": "kg",
+  "input_key": null,
+  "key": "换位导线.分盘1理论重量"
+ },
+ {
+  "cell": "AB40",
+  "label": "分盘1盘数",
+  "section": "换位导线",
+  "unit": "盘",
+  "input_key": "换位导线.分盘1盘数",
+  "key": "换位导线.分盘1盘数(2)"
+ },
+ {
+  "cell": "D41",
+  "label": "分轴理论重量",
+  "section": "挤压工序",
+  "unit": "",
+  "input_key": null,
+  "key": "挤压工序.分轴理论重量"
+ },
+ {
+  "cell": "G41",
+  "label": "挤压分盘2盘数",
+  "section": "挤压工序",
+  "unit": "盘",
+  "input_key": "挤压工序.挤压分盘2盘数",
+  "key": "挤压工序.挤压分盘2盘数(2)"
+ },
+ {
+  "cell": "L41",
+  "label": "分轴理论重量",
+  "section": "漆包工序",
+  "unit": "kg",
+  "input_key": null,
+  "key": "漆包工序.分轴理论重量"
+ },
+ {
+  "cell": "S41",
+  "label": "次轮",
+  "section": "漆包工序",
+  "unit": "盘",
+  "input_key": "漆包工序.次轮",
+  "key": "漆包工序.次轮(2)"
+ },
+ {
+  "cell": "Y41",
+  "label": "分盘2理论重量",
+  "section": "换位导线",
+  "unit": "kg",
+  "input_key": null,
+  "key": "换位导线.分盘2理论重量"
+ },
+ {
+  "cell": "AB41",
+  "label": "分盘2盘数",
+  "section": "换位导线",
+  "unit": "盘",
+  "input_key": "换位导线.分盘2盘数",
+  "key": "换位导线.分盘2盘数(2)"
+ },
+ {
+  "cell": "D42",
+  "label": "理论总量",
+  "section": "挤压工序",
+  "unit": "kg",
+  "input_key": null,
+  "key": "挤压工序.理论总量"
+ },
+ {
+  "cell": "L42",
+  "label": "理论总重",
+  "section": "漆包工序",
+  "unit": "",
+  "input_key": null,
+  "key": "漆包工序.理论总重"
+ },
+ {
+  "cell": "Y42",
+  "label": "铜净重",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": null,
+  "key": "换位导线.铜净重"
+ },
+ {
+  "cell": "AC42",
+  "label": "总重量",
+  "section": "换位导线",
+  "unit": "",
+  "input_key": null,
+  "key": "换位导线.总重量"
+ }
+]
