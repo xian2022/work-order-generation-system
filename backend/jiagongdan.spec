@@ -1,24 +1,23 @@
 # -*- mode: python ; coding: utf-8 -*-
-"""PyInstaller 打包配置：加工单生成系统（单文件后端 + 前端静态资源）。
+"""PyInstaller 打包配置：加工单生成系统（单文件桌面程序）。
 
 打包前需先构建前端：cd frontend && npm install && npm run build
-产物：dist/加工单生成系统-server（或 .exe），同目录附带 frontend-dist/ 与启动脚本。
+产物：单文件可执行程序，双击启动桌面窗口（pywebview 内嵌页面）。
 """
-import shutil
 from pathlib import Path
+from PyInstaller.utils.hooks import collect_all
 
 ROOT = Path(SPECPATH).parent              # jiagongdan/
 BACKEND = ROOT / "backend"
-DIST_OUT = ROOT / "output" / "package"
 
 datas = []
-# 随包资源：元数据 JSON + 输出模板 → 运行时释放到 exe 同级
+# 随包资源：元数据 JSON + 输出模板 → 运行时释放到 _MEIPASS，首次运行复制到 exe 同级 data/
 for f in BACKEND.glob("data/*.json"):
     datas.append((str(f), "app_resources"))
 tpl = BACKEND / "templates" / "加工单输出模板.xlsx"
 if tpl.exists():
     datas.append((str(tpl), "app_resources"))
-# 前端构建产物 → frontend-dist/（与 exe 同级）
+# 前端构建产物 → _MEIPASS/frontend-dist
 fe_dist = ROOT / "frontend" / "dist"
 if not fe_dist.exists():
     raise SystemExit("请先构建前端: cd frontend && npm run build")
@@ -37,12 +36,27 @@ hiddenimports = [
     "app.services.order_service", "app.services.rule_service",
     "app.services.semantic_service", "app.services.formula_service",
     "app.engine.lexer", "app.engine.parser", "app.engine.ast_nodes", "app.engine.evaluator",
+    # pywebview 桌面窗口（Windows 走 WebView2）
+    "webview.platforms.edgechromium", "webview.platforms.winforms",
+    "clr_loader", "pythonnet",
 ]
+
+binaries = []
+# pywebview / pythonnet 的数据文件与动态库整体收集（未安装的平台自动跳过）
+for mod in ("webview", "clr_loader", "pythonnet"):
+    try:
+        d, b, h = collect_all(mod)
+    except Exception:
+        continue
+    datas += d
+    binaries += b
+    hiddenimports += h
 
 a = Analysis(
     ["run.py"],
     pathex=[str(BACKEND)],
     datas=datas,
+    binaries=binaries,
     hiddenimports=hiddenimports,
     hookspath=[],
     runtime_hooks=[],
@@ -57,6 +71,6 @@ exe = EXE(
     a.binaries,
     a.datas,
     name="加工单生成系统",
-    console=True,
+    console=False,          # 桌面程序：无黑色 cmd 窗口
     disable_windowed_traceback=False,
 )

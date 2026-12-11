@@ -28,12 +28,15 @@ jobs:
           - os: windows-latest
             artifact: jiagongdan-windows
             dist: output/win
+            gui_deps: pywebview
           - os: ubuntu-latest
             artifact: jiagongdan-linux
             dist: output/linux
+            gui_deps: ''          # Linux GUI 依赖系统 GTK，云端跳过（运行时兜底开浏览器）
           - os: macos-latest
             artifact: jiagongdan-macos
             dist: output/macos
+            gui_deps: pywebview
 
     steps:
       - uses: actions/checkout@v4
@@ -54,7 +57,7 @@ jobs:
 
       - name: 安装后端依赖
         run: |
-          pip install -r backend/requirements.txt pyinstaller
+          pip install -r backend/requirements.txt pyinstaller ${{ matrix.gui_deps }}
 
       - name: PyInstaller 打包
         run: |

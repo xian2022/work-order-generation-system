@@ -38,6 +38,6 @@ SOURCE_XLSX = Path(r"D:\xwechat_files\wxid_wzt28p636i4721_f42f\msg\file\2026-12\
 EXCEL_OUTPUT_DIR = DATA_DIR / "output"
 EXCEL_OUTPUT_DIR.mkdir(exist_ok=True)
 
-# 前端静态目录：开发时为空（走 vite），打包时随包释放到 exe 同级
-FRONTEND_DIST = (Path(sys.executable).parent / "frontend-dist") if getattr(sys, "frozen", False) \
+# 前端静态目录：开发时为空（走 vite），打包时随包释放到 _MEIPASS/frontend-dist
+FRONTEND_DIST = (BUNDLE_DIR / "frontend-dist") if getattr(sys, "frozen", False) \
     else Path(__file__).resolve().parent.parent.parent / "frontend" / "dist"
