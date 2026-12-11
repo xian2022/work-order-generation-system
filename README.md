@@ -112,5 +112,7 @@ python make_template.py                             # 重新生成输出模板
 推送到 master/main 自动触发 `.github/workflows/build.yml`（三平台并行构建），
 到仓库 Actions 页对应运行记录的 Artifacts 下载；也可在 Actions 页手动触发（workflow_dispatch）。
 
-打包产物首次运行会在程序同级生成 `data/`（数据库，可写）与 `frontend-dist/`（页面），
-启动后自动打开浏览器访问 `http://127.0.0.1:8000`。
+打包产物为**单文件桌面程序**：双击启动即弹出软件窗口（pywebview 内嵌页面），
+无需浏览器、无黑色 cmd 窗口、无需安装 Python/Node。
+首次运行会在 exe 同级生成 `data/`（数据库）、`templates/`（模板）与 `run.log`（启动日志）；
+启动异常会写入 `error.log`，反馈问题时请附上这两个日志。
