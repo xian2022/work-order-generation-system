@@ -8,7 +8,8 @@
     "value": 20260809,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.交货日期",
@@ -19,7 +20,8 @@
     "value": "2026.12.15",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.客户代码",
@@ -30,7 +32,8 @@
     "value": "浙江江山变压器股份有限公司",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.项目名称",
@@ -41,7 +44,8 @@
     "value": "俄罗斯",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.执行标准",
@@ -52,7 +56,8 @@
     "value": "技术协议",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.产品图号",
@@ -63,7 +68,8 @@
     "value": "DHWER-152",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.变压器型号",
@@ -74,7 +80,8 @@
     "value": "KHSG-5000/158",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.生产编号",
@@ -85,7 +92,8 @@
     "value": "SCSHUO",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订单信息"
+    "subgroup": "订单信息",
+    "valueType": "text"
   },
   {
     "key": "基本信息.订货重量",
@@ -96,7 +104,8 @@
     "value": 2976,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订货数量"
+    "subgroup": "订货数量",
+    "valueType": "number"
   },
   {
     "key": "基本信息.订货长度",
@@ -107,7 +116,8 @@
     "value": 1617,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "订货数量"
+    "subgroup": "订货数量",
+    "valueType": "number"
   },
   {
     "key": "基本信息.型号",
@@ -118,7 +128,8 @@
     "value": "HWNC-",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "导体规格"
+    "subgroup": "导体规格",
+    "valueType": "text"
   },
   {
     "key": "基本信息.纸绝缘",
@@ -129,7 +140,8 @@
     "value": 0.6,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "导体规格"
+    "subgroup": "导体规格",
+    "valueType": "number"
   },
   {
     "key": "基本信息.导体a",
@@ -140,7 +152,8 @@
     "value": 1.63,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "导体规格"
+    "subgroup": "导体规格",
+    "valueType": "number"
   },
   {
     "key": "基本信息.导体b",
@@ -151,7 +164,8 @@
     "value": 6.75,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "导体规格"
+    "subgroup": "导体规格",
+    "valueType": "number"
   },
   {
     "key": "基本信息.根数",
@@ -162,7 +176,8 @@
     "value": 33,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "导体规格"
+    "subgroup": "导体规格",
+    "valueType": "number"
   },
   {
     "key": "基本信息.分盘1-长度",
@@ -173,7 +188,8 @@
     "value": 539,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘1"
+    "subgroup": "分盘1",
+    "valueType": "number"
   },
   {
     "key": "基本信息.分盘1-盘数",
@@ -184,7 +200,8 @@
     "value": 3,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘1"
+    "subgroup": "分盘1",
+    "valueType": "number"
   },
   {
     "key": "基本信息.分盘1-台数",
@@ -195,7 +212,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘1"
+    "subgroup": "分盘1",
+    "valueType": "number"
   },
   {
     "key": "基本信息.分盘2-长度",
@@ -206,7 +224,8 @@
     "value": 1245,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘2"
+    "subgroup": "分盘2",
+    "valueType": "number"
   },
   {
     "key": "基本信息.分盘2-盘数",
@@ -217,7 +236,8 @@
     "value": 2,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘2"
+    "subgroup": "分盘2",
+    "valueType": "number"
   },
   {
     "key": "基本信息.分盘2-台数",
@@ -228,7 +248,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘2"
+    "subgroup": "分盘2",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.内控-导体a偏差-",
@@ -239,7 +260,8 @@
     "value": "-0.025",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "内控公差"
+    "subgroup": "内控公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.内控-导体a偏差+",
@@ -250,7 +272,8 @@
     "value": "+0.00",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "内控公差"
+    "subgroup": "内控公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.内控-导体b偏差-",
@@ -261,7 +284,8 @@
     "value": "-0.025",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "内控公差"
+    "subgroup": "内控公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.内控-导体b偏差+",
@@ -272,7 +296,8 @@
     "value": "+0.025",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "内控公差"
+    "subgroup": "内控公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.内控-导体r角偏差-",
@@ -283,7 +308,8 @@
     "value": -0.15,
     "numberFormat": "0%",
     "multiline": false,
-    "subgroup": "内控公差"
+    "subgroup": "内控公差",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.内控-导体r角偏差+",
@@ -294,7 +320,8 @@
     "value": "+25%",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "内控公差"
+    "subgroup": "内控公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.客户-导体a偏差-",
@@ -305,7 +332,8 @@
     "value": "-0.03",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "客户公差"
+    "subgroup": "客户公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.客户-导体a偏差+",
@@ -316,7 +344,8 @@
     "value": "+0.03",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "客户公差"
+    "subgroup": "客户公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.客户-导体b偏差-",
@@ -327,7 +356,8 @@
     "value": "-0.03",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "客户公差"
+    "subgroup": "客户公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.客户-导体b偏差+",
@@ -338,7 +368,8 @@
     "value": "+0.03",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "客户公差"
+    "subgroup": "客户公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.客户-导体r角偏差-",
@@ -349,7 +380,8 @@
     "value": -0.15,
     "numberFormat": "0%",
     "multiline": false,
-    "subgroup": "客户公差"
+    "subgroup": "客户公差",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.客户-导体r角偏差+",
@@ -360,7 +392,8 @@
     "value": "+25%",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "客户公差"
+    "subgroup": "客户公差",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.挤压首轮长度",
@@ -371,7 +404,8 @@
     "value": 1662,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "首轮"
+    "subgroup": "首轮",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.挤压首轮盘数",
@@ -382,7 +416,8 @@
     "value": 33,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "首轮"
+    "subgroup": "首轮",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.挤压次轮长度",
@@ -393,7 +428,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "次轮"
+    "subgroup": "次轮",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.挤压次轮盘数",
@@ -404,7 +440,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "次轮"
+    "subgroup": "次轮",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.挤压末轮长度",
@@ -415,7 +452,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "末轮"
+    "subgroup": "末轮",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.挤压末轮盘数",
@@ -426,7 +464,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "末轮"
+    "subgroup": "末轮",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.屈服强度符号",
@@ -437,7 +476,8 @@
     "value": "≥",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.屈服强度",
@@ -448,7 +488,8 @@
     "value": 230,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.电阻率符号",
@@ -459,7 +500,8 @@
     "value": "≤",
     "numberFormat": "0.00_ ",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.电阻率",
@@ -470,7 +512,8 @@
     "value": 0.1724,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.伸长率符号",
@@ -481,7 +524,8 @@
     "value": "≥",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.伸长率",
@@ -492,7 +536,8 @@
     "value": 25,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "挤压工序.挤压盘具",
@@ -503,7 +548,8 @@
     "value": "序号29 镀锌盘外径800内径/外宽500 中心孔/",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "盘具"
+    "subgroup": "盘具",
+    "valueType": "text"
   },
   {
     "key": "挤压工序.特殊性说明",
@@ -514,7 +560,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": true,
-    "subgroup": "特殊性说明"
+    "subgroup": "特殊性说明",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.缩醛漆膜最小",
@@ -525,7 +572,8 @@
     "value": 0.1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "缩醛漆膜"
+    "subgroup": "缩醛漆膜",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.缩醛漆膜最大",
@@ -536,7 +584,8 @@
     "value": 0.12,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "缩醛漆膜"
+    "subgroup": "缩醛漆膜",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.缩醛模具道数",
@@ -547,7 +596,8 @@
     "value": 10,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "缩醛漆膜"
+    "subgroup": "缩醛漆膜",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.自粘漆膜最小",
@@ -558,7 +608,8 @@
     "value": 0.03,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "自粘漆膜"
+    "subgroup": "自粘漆膜",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.自粘漆膜最大",
@@ -569,7 +620,8 @@
     "value": 0.05,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "自粘漆膜"
+    "subgroup": "自粘漆膜",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.自粘模具道数",
@@ -580,7 +632,8 @@
     "value": 3,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "自粘漆膜"
+    "subgroup": "自粘漆膜",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.外形A最小",
@@ -591,7 +644,8 @@
     "value": "0.05",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "外形尺寸"
+    "subgroup": "外形尺寸",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.外形A最大",
@@ -602,7 +656,8 @@
     "value": "0.07",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "外形尺寸"
+    "subgroup": "外形尺寸",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.外形B最小",
@@ -613,7 +668,8 @@
     "value": "0.08",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "外形尺寸"
+    "subgroup": "外形尺寸",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.外形B最大",
@@ -624,7 +680,8 @@
     "value": "0.13",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "外形尺寸"
+    "subgroup": "外形尺寸",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.屈服强度符号",
@@ -635,7 +692,8 @@
     "value": "≥",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.屈服强度",
@@ -646,7 +704,8 @@
     "value": 270,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.电阻率符号",
@@ -657,7 +716,8 @@
     "value": "≤",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.电阻率",
@@ -668,7 +728,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.伸长率符号",
@@ -679,7 +740,8 @@
     "value": "≥",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.伸长率",
@@ -690,7 +752,8 @@
     "value": 0.25,
     "numberFormat": "0%",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.合盘次数",
@@ -701,7 +764,8 @@
     "value": 3,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "合盘参数"
+    "subgroup": "合盘参数",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.首轮每盘+",
@@ -712,7 +776,8 @@
     "value": 30,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "合盘参数"
+    "subgroup": "合盘参数",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.次轮每盘+",
@@ -723,7 +788,8 @@
     "value": "25",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "合盘参数"
+    "subgroup": "合盘参数",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.首轮长度",
@@ -734,7 +800,8 @@
     "value": 1652,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "首轮"
+    "subgroup": "首轮",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.首轮盘数",
@@ -745,7 +812,8 @@
     "value": 33,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "首轮"
+    "subgroup": "首轮",
+    "valueType": "number"
   },
   {
     "key": "漆包工序.次轮长度",
@@ -756,7 +824,8 @@
     "value": "长度 ",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "次轮"
+    "subgroup": "次轮",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.次轮盘数",
@@ -767,7 +836,8 @@
     "value": "盘数",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "次轮"
+    "subgroup": "次轮",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.末轮长度",
@@ -778,7 +848,8 @@
     "value": "长度 ",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "末轮"
+    "subgroup": "末轮",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.末轮盘数",
@@ -789,7 +860,8 @@
     "value": "盘数",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "末轮"
+    "subgroup": "末轮",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.漆包盘具",
@@ -800,7 +872,8 @@
     "value": "序号1  塑料盘 外径500/内径250/中心孔55 ",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "盘具"
+    "subgroup": "盘具",
+    "valueType": "text"
   },
   {
     "key": "漆包工序.特殊性说明",
@@ -811,7 +884,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": true,
-    "subgroup": "特殊性说明"
+    "subgroup": "特殊性说明",
+    "valueType": "text"
   },
   {
     "key": "换位导线.最内层-纸种类",
@@ -822,7 +896,8 @@
     "value": "高密度",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最内层"
+    "subgroup": "最内层",
+    "valueType": "text"
   },
   {
     "key": "换位导线.最内层-纸厚度",
@@ -833,7 +908,8 @@
     "value": 0.075,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最内层"
+    "subgroup": "最内层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最内层-用纸宽度",
@@ -844,7 +920,8 @@
     "value": 26,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最内层"
+    "subgroup": "最内层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最内层-层数",
@@ -855,7 +932,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最内层"
+    "subgroup": "最内层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最内层-绕包方式",
@@ -866,7 +944,8 @@
     "value": "重叠",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "最内层"
+    "subgroup": "最内层",
+    "valueType": "text"
   },
   {
     "key": "换位导线.最内层-绕包宽度",
@@ -877,7 +956,8 @@
     "value": 2,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最内层"
+    "subgroup": "最内层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层-纸种类",
@@ -888,7 +968,8 @@
     "value": "高密度",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层"
+    "subgroup": "中间层",
+    "valueType": "text"
   },
   {
     "key": "换位导线.中间层-纸厚度",
@@ -899,7 +980,8 @@
     "value": 0.075,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层"
+    "subgroup": "中间层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层-用纸宽度",
@@ -910,7 +992,8 @@
     "value": 24,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层"
+    "subgroup": "中间层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层-层数",
@@ -921,7 +1004,8 @@
     "value": 0,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层"
+    "subgroup": "中间层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层-绕包方式",
@@ -932,7 +1016,8 @@
     "value": "间隙",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "中间层"
+    "subgroup": "中间层",
+    "valueType": "text"
   },
   {
     "key": "换位导线.中间层-绕包宽度",
@@ -943,7 +1028,8 @@
     "value": 2,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层"
+    "subgroup": "中间层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层2-纸种类",
@@ -954,7 +1040,8 @@
     "value": "耐热纸",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层2"
+    "subgroup": "中间层2",
+    "valueType": "text"
   },
   {
     "key": "换位导线.中间层2-纸厚度",
@@ -965,7 +1052,8 @@
     "value": 0.075,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层2"
+    "subgroup": "中间层2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层2-用纸宽度",
@@ -976,7 +1064,8 @@
     "value": 24,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层2"
+    "subgroup": "中间层2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层2-层数",
@@ -987,7 +1076,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层2"
+    "subgroup": "中间层2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间层2-绕包方式",
@@ -998,7 +1088,8 @@
     "value": "间隙",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "中间层2"
+    "subgroup": "中间层2",
+    "valueType": "text"
   },
   {
     "key": "换位导线.中间层2-绕包宽度",
@@ -1009,7 +1100,8 @@
     "value": 2,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间层2"
+    "subgroup": "中间层2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最外层-纸种类",
@@ -1020,7 +1112,8 @@
     "value": "代尼松",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最外层"
+    "subgroup": "最外层",
+    "valueType": "text"
   },
   {
     "key": "换位导线.最外层-纸厚度",
@@ -1031,7 +1124,8 @@
     "value": 0.075,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最外层"
+    "subgroup": "最外层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最外层-用纸宽度",
@@ -1042,7 +1136,8 @@
     "value": 26,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最外层"
+    "subgroup": "最外层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最外层-层数",
@@ -1053,7 +1148,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最外层"
+    "subgroup": "最外层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.最外层-绕包方式",
@@ -1064,7 +1160,8 @@
     "value": "重叠",
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "最外层"
+    "subgroup": "最外层",
+    "valueType": "text"
   },
   {
     "key": "换位导线.最外层-绕包宽度",
@@ -1075,7 +1172,8 @@
     "value": 2,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "最外层"
+    "subgroup": "最外层",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间衬纸-纸种类",
@@ -1086,7 +1184,8 @@
     "value": "耐热纸",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间衬纸"
+    "subgroup": "中间衬纸",
+    "valueType": "text"
   },
   {
     "key": "换位导线.中间衬纸-纸厚度",
@@ -1097,7 +1196,8 @@
     "value": 0.13,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间衬纸"
+    "subgroup": "中间衬纸",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间衬纸-用纸宽度",
@@ -1108,7 +1208,8 @@
     "value": 22,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间衬纸"
+    "subgroup": "中间衬纸",
+    "valueType": "number"
   },
   {
     "key": "换位导线.中间衬纸-层数",
@@ -1119,7 +1220,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "中间衬纸"
+    "subgroup": "中间衬纸",
+    "valueType": "number"
   },
   {
     "key": "换位导线.绕包方向",
@@ -1130,7 +1232,8 @@
     "value": "同向",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "绕包方向"
+    "subgroup": "绕包方向",
+    "valueType": "text"
   },
   {
     "key": "换位导线.成品高度H",
@@ -1141,7 +1244,8 @@
     "value": 15.62,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "成品尺寸"
+    "subgroup": "成品尺寸",
+    "valueType": "number"
   },
   {
     "key": "换位导线.成品宽度W",
@@ -1152,7 +1256,8 @@
     "value": 11.37,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "成品尺寸"
+    "subgroup": "成品尺寸",
+    "valueType": "number"
   },
   {
     "key": "换位导线.换位节距",
@@ -1163,7 +1268,8 @@
     "value": 52.25,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "成品尺寸"
+    "subgroup": "成品尺寸",
+    "valueType": "number"
   },
   {
     "key": "换位导线.高度偏差-",
@@ -1174,7 +1280,8 @@
     "value": -0.1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "尺寸偏差"
+    "subgroup": "尺寸偏差",
+    "valueType": "number"
   },
   {
     "key": "换位导线.高度偏差+",
@@ -1185,7 +1292,8 @@
     "value": 0.05,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "尺寸偏差"
+    "subgroup": "尺寸偏差",
+    "valueType": "number"
   },
   {
     "key": "换位导线.宽度偏差-",
@@ -1196,7 +1304,8 @@
     "value": -0.2,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "尺寸偏差"
+    "subgroup": "尺寸偏差",
+    "valueType": "number"
   },
   {
     "key": "换位导线.宽度偏差+",
@@ -1207,7 +1316,8 @@
     "value": 0.03,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "尺寸偏差"
+    "subgroup": "尺寸偏差",
+    "valueType": "number"
   },
   {
     "key": "换位导线.纸绝缘厚度",
@@ -1218,7 +1328,8 @@
     "value": 0.6,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "纸绝缘"
+    "subgroup": "纸绝缘",
+    "valueType": "number"
   },
   {
     "key": "换位导线.纸绝缘偏差-",
@@ -1229,7 +1340,8 @@
     "value": -0.07,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "纸绝缘"
+    "subgroup": "纸绝缘",
+    "valueType": "number"
   },
   {
     "key": "换位导线.纸绝缘偏差+",
@@ -1240,7 +1352,8 @@
     "value": 0.15,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "纸绝缘"
+    "subgroup": "纸绝缘",
+    "valueType": "number"
   },
   {
     "key": "换位导线.屈服强度",
@@ -1251,7 +1364,8 @@
     "value": 245,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "换位导线.电阻率",
@@ -1262,7 +1376,8 @@
     "value": 0.1724,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "换位导线.伸长率",
@@ -1273,7 +1388,8 @@
     "value": 40,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "性能指标"
+    "subgroup": "性能指标",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘1长度",
@@ -1284,7 +1400,8 @@
     "value": 539,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘1"
+    "subgroup": "分盘1",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘1盘数",
@@ -1295,7 +1412,8 @@
     "value": 3,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘1"
+    "subgroup": "分盘1",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘1台数",
@@ -1306,7 +1424,8 @@
     "value": 1,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘1"
+    "subgroup": "分盘1",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘2长度",
@@ -1317,7 +1436,8 @@
     "value": null,
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "分盘2"
+    "subgroup": "分盘2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘2盘数",
@@ -1328,7 +1448,8 @@
     "value": null,
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "分盘2"
+    "subgroup": "分盘2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘2台数",
@@ -1339,7 +1460,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘2"
+    "subgroup": "分盘2",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘3长度",
@@ -1350,7 +1472,8 @@
     "value": null,
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "分盘3"
+    "subgroup": "分盘3",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘3盘数",
@@ -1361,7 +1484,8 @@
     "value": null,
     "numberFormat": "@",
     "multiline": false,
-    "subgroup": "分盘3"
+    "subgroup": "分盘3",
+    "valueType": "number"
   },
   {
     "key": "换位导线.分盘3台数",
@@ -1372,7 +1496,8 @@
     "value": null,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "分盘3"
+    "subgroup": "分盘3",
+    "valueType": "number"
   },
   {
     "key": "换位导线.内径",
@@ -1383,7 +1508,8 @@
     "value": 500,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "盘具"
+    "subgroup": "盘具",
+    "valueType": "number"
   },
   {
     "key": "换位导线.外径",
@@ -1394,7 +1520,8 @@
     "value": 600,
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "盘具"
+    "subgroup": "盘具",
+    "valueType": "number"
   },
   {
     "key": "换位导线.换位导线盘具",
@@ -1405,7 +1532,8 @@
     "value": "序号21  铁木盘 外径1400/内径800/外宽600/中心孔100 ",
     "numberFormat": "General",
     "multiline": false,
-    "subgroup": "盘具"
+    "subgroup": "盘具",
+    "valueType": "text"
   },
   {
     "key": "换位导线.特殊性说明",
@@ -1416,6 +1544,7 @@
     "value": "1、生产以长度为准，重量仅供参考。\n2、重量不能超订单数量千分之五。电缆盘注明工作号。\n3、按工艺要求选用盘具.\n4、线盘标签不可用手写，全部机打。\n5、珍珠棉上写工作号，\n6、在电缆纸内层放置线绳方便去除保护纸，收尾脱漆100mm.",
     "numberFormat": "General",
     "multiline": true,
-    "subgroup": "特殊性说明"
+    "subgroup": "特殊性说明",
+    "valueType": "text"
   }
 ]

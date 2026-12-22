@@ -297,6 +297,41 @@ def main():
             "numberFormat": c.number_format,
             "multiline": multiline,
         })
+
+    # 字段值类型：number / text
+    # 1) 编号类一律放宽为 text（可能带后缀，如 202609108-2）
+    # 2) 业务上确定为数值、但源表恰好为空的字段显式指定
+    # 3) 源表该格有值 → 按实际值类型；4) 空值 → 参照其它分组同名标签；5) 兜底 text
+    FREE_TEXT_LABELS = {"合同编号", "生产编号", "产品图号", "变压器型号", "型号"}
+    NUMBER_OVERRIDE = {
+        "挤压次轮长度", "挤压次轮盘数", "挤压末轮长度", "挤压末轮盘数",
+        "电阻率", "分盘2长度", "分盘2盘数", "分盘2台数",
+        "分盘3长度", "分盘3盘数", "分盘3台数",
+    }
+    _label_types: dict[str, set[str]] = {}
+    for f in field_meta:
+        v = f["value"]
+        if isinstance(v, bool):
+            t = "text"
+        elif isinstance(v, (int, float)):
+            t = "number"
+        elif isinstance(v, str):
+            t = "text"
+        else:
+            continue
+        if f["label"] in FREE_TEXT_LABELS:
+            t = "text"
+        f["valueType"] = t
+        _label_types.setdefault(f["label"], set()).add(t)
+    for f in field_meta:
+        if "valueType" in f:
+            continue
+        if f["label"] in NUMBER_OVERRIDE:
+            f["valueType"] = "number"
+            continue
+        cands = _label_types.get(f["label"], set())
+        f["valueType"] = "number" if cands == {"number"} else "text"
+
     grouped = []
     for group, sub_order in _sub_orders.items():
         grp = [f for f in field_meta if f["group"] == group]

@@ -35,6 +35,7 @@ hiddenimports = [
     "app.services.dict_service",
     "app.services.order_service", "app.services.rule_service", "app.services.rule_import_service",
     "app.services.excel_template_validator", "app.services.import_service",
+    "app.services.input_validation",
     "app.services.semantic_service", "app.services.formula_service",
     "app.engine.lexer", "app.engine.parser", "app.engine.ast_nodes", "app.engine.evaluator",
     # pywebview 桌面窗口（Windows 走 WebView2）+ 另存为对话框（pythonnet 加载 WinForms）

@@ -6,7 +6,9 @@ from pydantic import BaseModel
 from typing import Any
 from sqlalchemy.orm import Session
 from ..database import get_db
-from ..services import calc_service, export_service, dict_service, semantic_service, formula_service
+from ..services import (calc_service, export_service, dict_service, semantic_service,
+                       formula_service, input_validation)
+from fastapi.responses import JSONResponse
 
 router = APIRouter(prefix="/api", tags=["计算"])
 
@@ -18,6 +20,16 @@ class CalcRequest(BaseModel):
 
 @router.post("/calculate")
 def calculate(req: CalcRequest, db: Session = Depends(get_db)):
+    # 表单格式校验（数值字段不能是字母等），不通过直接拒绝计算
+    errors = input_validation.validate_inputs(req.inputs)
+    if errors:
+        return JSONResponse(
+            status_code=422,
+            content={
+                "detail": f"有 {len(errors)} 个字段格式不正确，请修正后再计算",
+                "errors": errors,
+            },
+        )
     try:
         values, trace = calc_service.calculate(db, req.inputs, with_trace=req.with_trace)
     except Exception as e:
@@ -28,6 +40,17 @@ def calculate(req: CalcRequest, db: Session = Depends(get_db)):
         "trace": trace,
         "count": len(values),
     }
+
+
+class ValidateInputsRequest(BaseModel):
+    inputs: dict[str, Any] = {}
+
+
+@router.post("/validate-inputs")
+def validate_inputs(req: ValidateInputsRequest):
+    """只做格式校验，不计算（前端可单独调用）。"""
+    errors = input_validation.validate_inputs(req.inputs)
+    return {"ok": not errors, "count": len(errors), "errors": errors}
 
 
 class ExportRequest(BaseModel):

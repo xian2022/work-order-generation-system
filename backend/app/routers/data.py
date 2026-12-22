@@ -8,7 +8,7 @@ from typing import Optional, Any
 from sqlalchemy.orm import Session
 from pathlib import Path
 from ..database import get_db
-from ..services import dict_service, order_service, import_service, rule_service, calc_service, formula_service, rule_import_service, excel_template_validator
+from ..services import dict_service, order_service, import_service, rule_service, calc_service, formula_service, rule_import_service, excel_template_validator, input_validation
 from ..config import DATA_DIR
 from ..models import RuleVersion, DictItem
 
@@ -189,6 +189,16 @@ async def parse_import(file: UploadFile = File(...)):
         tmp.unlink(missing_ok=True)
     total = len(import_service.editable_cells() or {})
     msg = "" if inputs else "模板校验通过，但人工输入区全为空，没有可导入的数据。"
+    # 数值字段格式校验：不允许把字母等内容导进数值格
+    errors = input_validation.validate_cells(inputs)
+    if errors:
+        detail = "\n".join(f"· {e['group']}/{e['label']}（{e['cell']}）：{e['value']}" for e in errors[:20])
+        if len(errors) > 20:
+            detail += f"\n… 另有 {len(errors) - 20} 处"
+        raise HTTPException(
+            status_code=400,
+            detail=f"导入失败：有 {len(errors)} 个数值字段格式不正确，请修正后重传\n{detail}",
+        )
     return {"filename": file.filename, "inputs": inputs, "count": len(inputs),
             "total": total, "message": msg, "warnings": check["warnings"]}
 

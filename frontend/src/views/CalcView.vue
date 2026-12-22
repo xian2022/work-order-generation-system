@@ -51,7 +51,7 @@
             <el-row :gutter="12" class="field-grid">
               <el-col v-for="f in sub.fields" :key="f.cell" :xs="24" :sm="12" :md="8"
                       :lg="f.multiline ? 12 : 6" :xl="f.multiline ? 8 : 4">
-                <div class="field-item" :class="{ wide: f.multiline }">
+                <div class="field-item" :class="{ wide: f.multiline }" :data-field-cell="f.cell">
                   <div class="field-label">{{ f.label }}</div>
                   <DictSelect
                     v-if="f.dictType"
@@ -69,9 +69,12 @@
                   <el-input
                     v-else
                     v-model="form[f.group][f.label]"
-                    :placeholder="'请输入' + f.label"
+                    :placeholder="(f.valueType === 'number' ? '请输入数值：' : '请输入') + f.label"
+                    :error="!!fieldErrors[f.key]"
                     clearable
+                    @input="onFieldInput(f)"
                   />
+                  <div v-if="fieldErrors[f.key]" class="field-error">{{ fieldErrors[f.key] }}</div>
                 </div>
               </el-col>
             </el-row>
@@ -168,11 +171,13 @@ import { Cpu, Document, Download, Select, Upload, RefreshLeft, View } from '@ele
 import api, { downloadBlob } from '../api'
 import { saveWithDialog } from '../utils/save'
 import { blobToBase64, stampedName } from '../utils/desktop'
+import { checkFieldValue, sanitizeNumber } from '../utils/validation'
 import DictSelect from '../components/DictSelect.vue'
 
 interface Field {
   key: string; cell: string; label: string; group: string; subgroup?: string
   dictType: string | null; value: any; numberFormat: string; multiline?: boolean
+  valueType?: string
 }
 interface OutputField {
   cell: string; key: string; label: string; section: string; unit: string; value: any
@@ -180,6 +185,7 @@ interface OutputField {
 
 const fields = ref<Field[]>([])
 const form = reactive<Record<string, Record<string, any>>>({})
+const fieldErrors = reactive<Record<string, string>>({})   // key -> 错误提示
 const openGroups = ref<string[]>([])
 const fieldFilter = ref('')
 const resultFilter = ref('')
@@ -319,6 +325,12 @@ onMounted(async () => {
 })
 
 async function doCalculate() {
+  const errs = validateForm()
+  if (errs.length) {
+    ElMessage.warning(`有 ${errs.length} 个字段格式不正确，例如：${errs[0]}`)
+    focusFirstError()
+    return
+  }
   calculating.value = true
   try {
     const res = await api.post('/calculate', { inputs: form, with_trace: true })
@@ -326,10 +338,67 @@ async function doCalculate() {
     display.value = res.data.display || []
     ElMessage.success(`计算完成，共 ${res.data.count} 项`)
   } catch (e: any) {
-    ElMessage.error(e.response?.data?.detail || e.message)
+    const detail = e.response?.data?.detail
+    const errs2 = e.response?.data?.errors
+    if (Array.isArray(errs2) && errs2.length) {
+      applyServerErrors(errs2)
+      ElMessage.warning(`${detail}，例如：${errs2[0].message}`)
+    } else {
+      ElMessage.error(detail || e.message)
+    }
   } finally {
     calculating.value = false
   }
+}
+
+/** 数值字段输入：过滤掉字母等非法字符并给出提示（3 秒内不重复提示） */
+const warnAt = new Map<string, number>()
+function onFieldInput(f: Field) {
+  if (f.valueType !== 'number' || f.dictType) return
+  const raw = form[f.group]?.[f.label]
+  const cleaned = sanitizeNumber(raw)
+  if (cleaned !== String(raw ?? '')) {
+    form[f.group][f.label] = cleaned
+    const now = Date.now()
+    if (now - (warnAt.get(f.key) || 0) > 3000) {
+      warnAt.set(f.key, now)
+      ElMessage.warning(`「${f.label}」只能输入数字，已自动过滤非法字符`)
+    }
+  }
+  const msg = checkFieldValue(f, form[f.group]?.[f.label])
+  if (msg) fieldErrors[f.key] = msg
+  else delete fieldErrors[f.key]
+}
+
+/** 校验全部录入字段，返回错误清单 */
+function validateForm(): string[] {
+  const errs: string[] = []
+  for (const f of fields.value) {
+    const msg = checkFieldValue(f, form[f.group]?.[f.label])
+    if (msg) {
+      fieldErrors[f.key] = msg
+      errs.push(`「${f.label}」${msg.replace(/^「[^」]*」/, '')}`)
+    } else if (fieldErrors[f.key]) {
+      delete fieldErrors[f.key]
+    }
+  }
+  return errs
+}
+
+/** 把后端返回的错误写回字段上 */
+function applyServerErrors(errors: any[]) {
+  for (const e of errors) {
+    const f = fields.value.find(x => x.key === e.key || x.cell === e.cell)
+    if (f) fieldErrors[f.key] = e.message
+  }
+}
+
+/** 滚动定位到第一个出错的字段 */
+function focusFirstError() {
+  const first = fields.value.find(f => fieldErrors[f.key])
+  if (!first) return
+  const el = document.querySelector(`[data-field-cell="${first.cell}"]`)
+  el?.scrollIntoView({ behavior: 'smooth', block: 'center' })
 }
 
 async function doExport() {
@@ -405,7 +474,7 @@ async function onImportFile(uploadFile: any) {
   } catch (e: any) {
     const detail = e.response?.data?.detail || e.message
     if (typeof detail === 'string' && detail.includes('\n')) {
-      ElMessageBox.alert(detail, 'Excel 格式校验未通过', {
+      ElMessageBox.alert(detail, '导入校验未通过', {
         confirmButtonText: '知道了',
         customStyle: { whiteSpace: 'pre-wrap' },
       })
@@ -458,6 +527,7 @@ async function confirmSave() {
 .field-grid { margin-top: 4px; }
 .field-item { padding: 6px 0; }
 .field-label { font-size: 12px; color: #6b7280; margin-bottom: 5px; line-height: 1.3; }
+.field-error { font-size: 12px; color: #f56c6c; margin-top: 4px; line-height: 1.3; }
 .empty-result { padding: 40px 0; }
 .result-section { margin-bottom: 18px; }
 .result-section-title { font-weight: 600; color: #2b3446; border-left: 3px solid #409eff; padding-left: 8px; margin-bottom: 8px; }
