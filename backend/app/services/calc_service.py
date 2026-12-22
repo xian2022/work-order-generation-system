@@ -101,18 +101,29 @@ def calculate(db: Session, inputs: dict, with_trace: bool = False):
     return result.values, trace
 
 
+BASELINE = "2026-12-22-225"   # 规则基准标识：变化时自动创建新版本，保留用户字典与历史单据
+
+
 def init_database(db: Session):
-    """幂等初始化：写入种子规则版本（若为空）。"""
-    if db.query(RuleVersion).count() > 0:
+    """幂等初始化：首次或规则基准变更时写入新的当前规则版本。"""
+    marker = db.query(Meta).filter(Meta.key == "rule_baseline").first()
+    if marker and marker.value == BASELINE and db.query(RuleVersion).filter(RuleVersion.is_current == True).count() > 0:
         return
     rules_raw, coeffs = load_seed_data()
+    max_no = db.query(RuleVersion).order_by(RuleVersion.version_no.desc()).first()
+    no = (max_no.version_no + 1) if max_no else 1
+    db.query(RuleVersion).update({RuleVersion.is_current: False})
     v = RuleVersion(
-        version_no=1,
-        note="初始种子版本（从新表 146 条公式提取，HLOOKUP 固化 BC43）",
+        version_no=no,
+        note=f"新公式单基准（{len(rules_raw)} 条公式，支持 IFERROR/VLOOKUP/区域求值）",
         rules_json=json.dumps(rules_raw, ensure_ascii=False),
         coeff_json=json.dumps(coeffs, ensure_ascii=False),
         is_current=True,
     )
     db.add(v)
+    if marker:
+        marker.value = BASELINE
+    else:
+        db.add(Meta(key="rule_baseline", value=BASELINE))
     db.commit()
     return v

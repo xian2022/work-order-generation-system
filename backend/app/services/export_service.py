@@ -14,8 +14,18 @@ from openpyxl.utils import get_column_letter, column_index_from_string
 from ..config import OUTPUT_TEMPLATE, EXCEL_OUTPUT_DIR
 from typing import Optional
 
-# A:AE = 列 1..31。直填字段位于该区域内，人工录入后直接写入对应格。
-MAX_OUTPUT_COL = 31
+# 新导出模板输出区 B1:AG49（列 2..33，行 1..49）；辅助计算列 AH 以后不写入导出文件
+MIN_OUTPUT_COL = 2
+MAX_OUTPUT_COL = 33
+MAX_OUTPUT_ROW = 49
+
+
+def _in_output_area(cell: str) -> bool:
+    m = re.fullmatch(r"([A-Z]{1,3})(\d+)", cell)
+    if not m:
+        return False
+    col = column_index_from_string(m.group(1))
+    return MIN_OUTPUT_COL <= col <= MAX_OUTPUT_COL and int(m.group(2)) <= MAX_OUTPUT_ROW
 
 
 def _normalize_inputs(inputs: Optional[dict]) -> dict[str, object]:
@@ -46,9 +56,11 @@ def _fill_workbook(values: dict, inputs: Optional[dict]):
             if isinstance(c.value, str) and c.value.startswith("="):
                 c.value = None
 
-    # 2) 写入计算结果（规则产生的 146 格）
+    # 2) 写入计算结果（只写输出区 B1:AG49；辅助计算格不进导出文件）
     written = 0
     for cell, val in values.items():
+        if not _in_output_area(cell):
+            continue
         try:
             c = ws[cell]
         except Exception:
@@ -58,12 +70,10 @@ def _fill_workbook(values: dict, inputs: Optional[dict]):
         c.value = val
         written += 1
 
-    # 3) 写入 A:AE 的人工直填字段（X21/Y21/X22/Y22 等）。
-    #    只写列号 <= 31 的格，避免把 AG:BI 输入区意外写进输出。
+    # 3) 写入输出区内的人工直填字段（若有）。
     direct_written = []
     for cell, val in _normalize_inputs(inputs).items():
-        m = re.fullmatch(r"([A-Z]{1,3})\d+", cell)
-        if not m or column_index_from_string(m.group(1)) > MAX_OUTPUT_COL:
+        if not _in_output_area(cell):
             continue
         try:
             c = ws[cell]
@@ -131,7 +141,7 @@ def build_preview_html(values: dict, inputs: Optional[dict] = None) -> str:
 
     # 列宽
     colgroup = []
-    for c in range(1, max_col + 1):
+    for c in range(MIN_OUTPUT_COL, max_col + 1):
         L = get_column_letter(c)
         dim = ws.column_dimensions.get(L)
         width = dim.width if dim and dim.width else 8.4
@@ -172,7 +182,7 @@ def build_preview_html(values: dict, inputs: Optional[dict] = None) -> str:
         rh = ws.row_dimensions[r].height
         row_style = f'height:{rh * 1.32:.0f}px' if rh else ""
         tds = []
-        for c in range(1, max_col + 1):
+        for c in range(MIN_OUTPUT_COL, max_col + 1):
             addr = f"{get_column_letter(c)}{r}"
             if addr in top_left and addr not in merges:
                 # 合并区内非左上角从属格由 rowspan/colspan 覆盖，跳过

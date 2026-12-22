@@ -12,7 +12,8 @@ from __future__ import annotations
 from .lexer import tokenize, Token, TokenType
 from .ast_nodes import Node, Number, String, Bool, Cell, Range, Unary, Binary, Func, walk
 
-_ALLOWED_FUNCS = {"IF", "HLOOKUP", "VLOOKUP", "TRUE", "FALSE", "ABS", "ROUND", "MAX", "MIN", "SUM"}
+_ALLOWED_FUNCS = {"IF", "IFERROR", "HLOOKUP", "VLOOKUP", "TRUE", "FALSE",
+                  "ABS", "ROUND", "MAX", "MIN", "SUM"}
 
 
 class ParseError(ValueError):
@@ -135,8 +136,45 @@ def parse(formula: str) -> Node:
     return Parser(tokenize(formula)).parse()
 
 
+def _col_num(letters: str) -> int:
+    n = 0
+    for ch in letters:
+        n = n * 26 + (ord(ch.upper()) - ord("A") + 1)
+    return n
+
+
+def _col_letters(n: int) -> str:
+    s = ""
+    while n > 0:
+        n, r = divmod(n - 1, 26)
+        s = chr(ord("A") + r) + s
+    return s
+
+
+def _split_ref(ref: str) -> tuple[int, int]:
+    import re
+    m = re.fullmatch(r"([A-Z]+)(\d+)", ref.upper())
+    if not m:
+        raise ValueError(f"非法单元格地址: {ref}")
+    return _col_num(m.group(1)), int(m.group(2))
+
+
+def range_cells(start: str, end: str) -> list[str]:
+    """展开区域引用为全部单元格地址（按行优先）。"""
+    c1, r1 = _split_ref(start)
+    c2, r2 = _split_ref(end)
+    if c1 > c2:
+        c1, c2 = c2, c1
+    if r1 > r2:
+        r1, r2 = r2, r1
+    if (c2 - c1 + 1) * (r2 - r1 + 1) > 10000:
+        raise ValueError(f"区域过大: {start}:{end}")
+    return [f"{_col_letters(c)}{r}" for r in range(r1, r2 + 1)
+            for c in range(c1, c2 + 1)]
+
+
 def extract_refs(node: Node) -> list[str]:
-    """提取 AST 中所有单元格引用（去重，保持出现顺序）。"""
+    """提取 AST 中所有单元格引用（含区域展开，去重，保持出现顺序）。"""
     seen: set[str] = set()
     out: list[str] = []
     for n in walk(node):
@@ -144,8 +182,7 @@ def extract_refs(node: Node) -> list[str]:
             seen.add(n.ref)
             out.append(n.ref)
         elif isinstance(n, Range):
-            # 区域按起止加入
-            for ref in (n.start, n.end):
+            for ref in range_cells(n.start, n.end):
                 if ref not in seen:
                     seen.add(ref)
                     out.append(ref)

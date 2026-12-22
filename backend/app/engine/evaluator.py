@@ -11,7 +11,7 @@ from dataclasses import dataclass, field
 from typing import Any
 from collections import defaultdict, deque
 
-from .parser import parse, extract_refs
+from .parser import parse, extract_refs, range_cells
 from .ast_nodes import Node, Number, String, Bool, Cell, Range, Unary, Binary, Func
 
 
@@ -122,6 +122,10 @@ class _Evaluator:
         return order
 
     # ---------- AST 求值 ----------
+    def _range_values(self, rng: Range) -> list[Any]:
+        """按行优先返回区域中每个单元格的值。"""
+        return [self._ref_value(addr) for addr in range_cells(rng.start, rng.end)]
+
     def _eval(self, node: Node) -> Any:
         if isinstance(node, Number):
             return node.value
@@ -205,6 +209,13 @@ class _Evaluator:
             if truthy:
                 return self._eval(args[1])
             return self._eval(args[2]) if len(args) == 3 else False
+        if name == "IFERROR":
+            if len(args) != 2:
+                raise EvalError("IFERROR 参数数量应为 2")
+            try:
+                return self._eval(args[0])
+            except (EvalError, ValueError, ZeroDivisionError):
+                return self._eval(args[1])
         if name in ("TRUE", "FALSE"):
             return name == "TRUE"
         if name == "ABS":
@@ -218,33 +229,73 @@ class _Evaluator:
         if name == "MIN":
             return min(self._num(self._eval(a)) for a in args)
         if name == "SUM":
-            return sum(self._num(self._eval(a)) for a in args)
+            total = 0.0
+            for a in args:
+                vals = self._range_values(a) if isinstance(a, Range) else [self._eval(a)]
+                for v in vals:
+                    if isinstance(v, bool):
+                        continue
+                    if isinstance(v, (int, float)):
+                        total += float(v)
+                    elif isinstance(v, str) and v.strip():
+                        try:
+                            total += float(v)
+                        except ValueError:
+                            pass
+            return total
         if name in ("HLOOKUP", "VLOOKUP"):
             return self._lookup(node)
         raise EvalError(f"未实现的函数: {name}")
 
+    @staticmethod
+    def _keys_equal(a: Any, b: Any) -> bool:
+        na = "" if a is None else (0 if a == "" else a)
+        nb = "" if b is None else (0 if b == "" else b)
+        if isinstance(na, str) or isinstance(nb, str):
+            return str(na).strip().upper() == str(nb).strip().upper()
+        try:
+            return float(na) == float(nb)
+        except (TypeError, ValueError):
+            return str(na) == str(nb)
+
     def _lookup(self, node: Func) -> Any:
-        """HLOOKUP(key, range, row_index, [FALSE])
-        本系统简化：区域参数只用于确认是系数表；实际查 ctx.coeff_table。
-        VLOOKUP 同理按首列匹配。
-        """
-        if len(node.args) < 2:
-            raise EvalError(f"{node.name} 至少需要 2 个参数")
+        """VLOOKUP(key, range, col_index, [FALSE])：按区域首列精确/近似匹配。"""
+        if node.name == "HLOOKUP":
+            # 兼容旧版 HLOOKUP 系数表（HLOOKUP 第一参数在首行）
+            if len(node.args) < 2:
+                raise EvalError("HLOOKUP 至少需要 2 个参数")
+            key = str(self._eval(node.args[0])).strip()
+            if key not in self.ctx.coeff_table:
+                raise EvalError(f"HLOOKUP 找不到键 {key!r}")
+            return self.ctx.coeff_table[key]
+        if len(node.args) < 3:
+            raise EvalError("VLOOKUP 至少需要 3 个参数")
         key = self._eval(node.args[0])
-        # 第二参数是 Range，取不到值也没关系；只做合法性校验
         rng = node.args[1]
         if not isinstance(rng, Range):
-            raise EvalError(f"{node.name} 第二参数应为区域引用")
-        table = self.ctx.coeff_table
-        k = str(key).strip()
-        if k not in table:
-            raise EvalError(f"{node.name} 找不到键 {k!r}（系数表键: {list(table)}）")
-        # 第三参数为行号（1=名称行，2=系数行），本系统只有系数行
-        if len(node.args) >= 3:
-            row_idx = int(self._num(self._eval(node.args[2])))
-            if row_idx == 1:
-                return k  # 名称行返回键本身
-        return table[k]
+            raise EvalError("VLOOKUP 第二参数应为区域引用")
+        col_idx = int(self._num(self._eval(node.args[2])))
+        if col_idx < 1:
+            raise EvalError("VLOOKUP 列序号必须从 1 开始")
+        exact = True
+        if len(node.args) >= 4:
+            approx = self._eval(node.args[3])
+            exact = not (bool(approx) if isinstance(approx, bool) else self._num(approx) != 0)
+        from .parser import _split_ref, _col_letters
+        c1, r1 = _split_ref(rng.start)
+        c2, r2 = _split_ref(rng.end)
+        if c1 > c2:
+            c1, c2 = c2, c1
+        if r1 > r2:
+            r1, r2 = r2, r1
+        width = c2 - c1 + 1
+        if col_idx > width:
+            raise EvalError(f"VLOOKUP 列序号 {col_idx} 超出区域宽度 {width}")
+        for r in range(r1, r2 + 1):
+            first = self._ref_value(f"{_col_letters(c1)}{r}")
+            if self._keys_equal(first, key):
+                return self._ref_value(f"{_col_letters(c1 + col_idx - 1)}{r}")
+        raise EvalError(f"VLOOKUP 找不到键 {key!r}（区域 {rng.start}:{rng.end}）")
 
 
 def evaluate_all(ctx: EvalContext) -> EvalResult:

@@ -9,16 +9,16 @@ from typing import Optional
 
 # 字典类型 → 数据验证所在单元格（新表）
 DV_TARGETS = {
-    "customer": ["AI3"],
-    "project": ["AI5"],
-    "product_model": ["AI8"],
-    "transformer_model": ["AI7"],
-    "paper_type": ["BF3", "BF9", "BF15", "BF21"],
-    "wrap_req": ["BF7", "BF13", "BF19"],
-    "wrap_direction": ["BF24"],
-    "standard": ["AI24"],
-    "reel_extrude": ["AP21"],
-    "reel_enamel": ["BF37"],
+    "customer": ["AK5"],
+    "project": ["AK6"],
+    "product_model": ["AK14"],
+    "transformer_model": ["AK9"],
+    "paper_type": ["BD4", "BD5", "BD6", "BD7", "BD8"],
+    "wrap_req": ["BH4", "BH5", "BH6", "BH7"],
+    "wrap_direction": ["BD9"],
+    "standard": ["AK7"],
+    "reel_extrude": ["AK31"],
+    "reel_enamel": ["AT17"],
 }
 
 DICT_LABELS = {

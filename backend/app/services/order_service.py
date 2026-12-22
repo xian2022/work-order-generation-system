@@ -34,11 +34,11 @@ def save_order(db: Session, inputs: dict, *, order_no: str = "", customer: str =
         db.add(order)
 
     order.order_no = order_no or _next_order_no(db)
-    order.customer = customer or str(inputs.get("AI3", ""))
-    order.project = project or str(inputs.get("AI5", ""))
-    order.contract_no = contract_no or str(inputs.get("AI4", ""))
-    order.product_model = product_model or str(inputs.get("AI8", ""))
-    order.transformer_model = transformer_model or str(inputs.get("AI7", ""))
+    order.customer = customer or str(inputs.get("AK5", ""))
+    order.project = project or str(inputs.get("AK6", ""))
+    order.contract_no = contract_no or str(inputs.get("AK3", ""))
+    order.product_model = product_model or str(inputs.get("AK14", ""))
+    order.transformer_model = transformer_model or str(inputs.get("AK9", ""))
     order.input_data = json.dumps(inputs, ensure_ascii=False)
     order.output_data = json.dumps(values, ensure_ascii=False)
     order.rule_version_id = v.id

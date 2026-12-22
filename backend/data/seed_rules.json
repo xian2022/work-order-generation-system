@@ -1,1566 +1,2019 @@
 [
-  {
-    "cell": "N2",
-    "expr": "=AI4",
-    "expr_original": "=AI4",
-    "deps": [
-      "AI4"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "X2",
-    "expr": "=AI6",
-    "expr_original": "=AI6",
-    "deps": [
-      "AI6"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D3",
-    "expr": "=AI3",
-    "expr_original": "=AI3",
-    "deps": [
-      "AI3"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "N3",
-    "expr": "=AI24",
-    "expr_original": "=AI24",
-    "deps": [
-      "AI24"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "X3",
-    "expr": "=AI23",
-    "expr_original": "=AI23",
-    "deps": [
-      "AI23"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D4",
-    "expr": "=AI5",
-    "expr_original": "=AI5",
-    "deps": [
-      "AI5"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "N4",
-    "expr": "=AI7",
-    "expr_original": "=AI7",
-    "deps": [
-      "AI7"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "X4",
-    "expr": "=AI10",
-    "expr_original": "=AI10",
-    "deps": [
-      "AI10"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "N5",
-    "expr": "=AI17",
-    "expr_original": "=AI17",
-    "deps": [
-      "AI17"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Q5",
-    "expr": "=AI18",
-    "expr_original": "=AI18",
-    "deps": [
-      "AI18"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "U5",
-    "expr": "=AI19",
-    "expr_original": "=AI19",
-    "deps": [
-      "AI19"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "X5",
-    "expr": "=AI11",
-    "expr_original": "=AI11",
-    "deps": [
-      "AI11"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "D6",
-    "expr": "=AI8",
-    "expr_original": "=AI8",
-    "deps": [
-      "AI8"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "E6",
-    "expr": "=AI13",
-    "expr_original": "=AI13",
-    "deps": [
-      "AI13"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "F6",
-    "expr": "=AI14",
-    "expr_original": "=AI14",
-    "deps": [
-      "AI14"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "H6",
-    "expr": "=AI15",
-    "expr_original": "=AI15",
-    "deps": [
-      "AI15"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "I6",
-    "expr": "=AI16",
-    "expr_original": "=AI16",
-    "deps": [
-      "AI16"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "N6",
-    "expr": "=AI20",
-    "expr_original": "=AI20",
-    "deps": [
-      "AI20"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Q6",
-    "expr": "=AI21",
-    "expr_original": "=AI21",
-    "deps": [
-      "AI21"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "U6",
-    "expr": "=AI22",
-    "expr_original": "=AI22",
-    "deps": [
-      "AI22"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "X6",
-    "expr": "=AI12",
-    "expr_original": "=AI12",
-    "deps": [
-      "AI12"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L9",
-    "expr": "=AI14",
-    "expr_original": "=AI14",
-    "deps": [
-      "AI14"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "N9",
-    "expr": "=AQ4",
-    "expr_original": "=AQ4",
-    "deps": [
-      "AQ4"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "R9",
-    "expr": "=AQ3",
-    "expr_original": "=AQ3",
-    "deps": [
-      "AQ3"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "Z9",
-    "expr": "=AI14+AX9",
-    "expr_original": "=AI14+AX9",
-    "deps": [
-      "AI14",
-      "AX9"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AC9",
-    "expr": "=AI15+AX11",
-    "expr_original": "=AI15+AX11",
-    "deps": [
-      "AI15",
-      "AX11"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "D10",
-    "expr": "=AI14",
-    "expr_original": "=AI14",
-    "deps": [
-      "AI14"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "E10",
-    "expr": "=AQ4",
-    "expr_original": "=AQ4",
-    "deps": [
-      "AQ4"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "F10",
-    "expr": "=AQ3",
-    "expr_original": "=AQ3",
-    "deps": [
-      "AQ3"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "L10",
-    "expr": "=AI15",
-    "expr_original": "=AI15",
-    "deps": [
-      "AI15"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "N10",
-    "expr": "=AQ6",
-    "expr_original": "=AQ6",
-    "deps": [
-      "AQ6"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "R10",
-    "expr": "=AQ5",
-    "expr_original": "=AQ5",
-    "deps": [
-      "AQ5"
-    ],
-    "label": "",
-    "number_format": "0.00_);[Red]\\(0.00\\)"
-  },
-  {
-    "cell": "Z10",
-    "expr": "=AI14+AX10",
-    "expr_original": "=AI14+AX10",
-    "deps": [
-      "AI14",
-      "AX10"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "AC10",
-    "expr": "=AI15+AX12",
-    "expr_original": "=AI15+AX12",
-    "deps": [
-      "AI15",
-      "AX12"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "D11",
-    "expr": "=AI15",
-    "expr_original": "=AI15",
-    "deps": [
-      "AI15"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "E11",
-    "expr": "=AQ6",
-    "expr_original": "=AQ6",
-    "deps": [
-      "AQ6"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "F11",
-    "expr": "=AQ5",
-    "expr_original": "=AQ5",
-    "deps": [
-      "AQ5"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "L11",
-    "expr": "=D12",
-    "expr_original": "=D12",
-    "deps": [
-      "D12"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "N11",
-    "expr": "=AQ8",
-    "expr_original": "=AQ8",
-    "deps": [
-      "AQ8"
-    ],
-    "label": "",
-    "number_format": "0%"
-  },
-  {
-    "cell": "R11",
-    "expr": "=AQ7",
-    "expr_original": "=AQ7",
-    "deps": [
-      "AQ7"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "D12",
-    "expr": "=IF(AI14<=1.6,0.5,IF(AI14<=2.24,0.65,IF(AI14<=3.55,0.8,1)))",
-    "expr_original": "=IF(AI14<=1.6,0.5,IF(AI14<=2.24,0.65,IF(AI14<=3.55,0.8,1)))",
-    "deps": [
-      "AI14"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "E12",
-    "expr": "=AQ8",
-    "expr_original": "=AQ8",
-    "deps": [
-      "AQ8"
-    ],
-    "label": "",
-    "number_format": "0%"
-  },
-  {
-    "cell": "F12",
-    "expr": "=AQ7",
-    "expr_original": "=AQ7",
-    "deps": [
-      "AQ7"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "X12",
-    "expr": "=BF3",
-    "expr_original": "=BF3",
-    "deps": [
-      "BF3"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "Y12",
-    "expr": "=BF5",
-    "expr_original": "=BF5",
-    "deps": [
-      "BF5"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Z12",
-    "expr": "=BF4",
-    "expr_original": "=BF4",
-    "deps": [
-      "BF4"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AA12",
-    "expr": "=BF6",
-    "expr_original": "=BF6",
-    "deps": [
-      "BF6"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AB12",
-    "expr": "=BF7",
-    "expr_original": "=BF7",
-    "deps": [
-      "BF7"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AD12",
-    "expr": "=BF8",
-    "expr_original": "=BF8",
-    "deps": [
-      "BF8"
-    ],
-    "label": "",
-    "number_format": "0_ "
-  },
-  {
-    "cell": "AE12",
-    "expr": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(2*Z12)*Z12)*X6*BC43/1000*(2/Y12))*AA12",
-    "expr_original": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(2*Z12)*Z12)*X6*HLOOKUP(X12,$BC$42:$BH$43,2,FALSE)/1000*(2/Y12))*AA12",
-    "deps": [
-      "AI14",
-      "L13",
-      "AI16",
-      "AI15",
-      "Z15",
-      "Z12",
-      "X6",
-      "BC43",
-      "Y12",
-      "AA12"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "L13",
-    "expr": "=AX3",
-    "expr_original": "=AX3",
-    "deps": [
-      "AX3"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "N13",
-    "expr": "=AX4",
-    "expr_original": "=AX4",
-    "deps": [
-      "AX4"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "Q13",
-    "expr": "=AX7",
-    "expr_original": "=AX7",
-    "deps": [
-      "AX7"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "S13",
-    "expr": "=((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34+L35*S35+L36*S36)/1000/0.13",
-    "expr_original": "=((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34+L35*S35+L36*S36)/1000/0.13",
-    "deps": [
-      "AI14",
-      "AI15",
-      "L11",
-      "L13",
-      "L34",
-      "S34",
-      "L35",
-      "S35",
-      "L36",
-      "S36"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "X13",
-    "expr": "=BF9",
-    "expr_original": "=BF9",
-    "deps": [
-      "BF9"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "Y13",
-    "expr": "=BF11",
-    "expr_original": "=BF11",
-    "deps": [
-      "BF11"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Z13",
-    "expr": "=BF10",
-    "expr_original": "=BF10",
-    "deps": [
-      "BF10"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AA13",
-    "expr": "=BF12",
-    "expr_original": "=BF12",
-    "deps": [
-      "BF12"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AB13",
-    "expr": "=BF13",
-    "expr_original": "=BF13",
-    "deps": [
-      "BF13"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AD13",
-    "expr": "=BF14",
-    "expr_original": "=BF14",
-    "deps": [
-      "BF14"
-    ],
-    "label": "",
-    "number_format": "0_ "
-  },
-  {
-    "cell": "AE13",
-    "expr": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(8*(AA13/2)*Z13)*Z13)*X6*BC43/1000*(AD13/Y13))*AA13",
-    "expr_original": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+(8*(AA13/2)*Z13)*Z13)*X6*HLOOKUP(X13,$BC$42:$BH$43,2,FALSE)/1000*(AD13/Y13))*AA13",
-    "deps": [
-      "AI14",
-      "L13",
-      "AI16",
-      "AI15",
-      "Z15",
-      "AA13",
-      "Z13",
-      "X6",
-      "BC43",
-      "AD13",
-      "Y13"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "L14",
-    "expr": "=AX5",
-    "expr_original": "=AX5",
-    "deps": [
-      "AX5"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "N14",
-    "expr": "=AX6",
-    "expr_original": "=AX6",
-    "deps": [
-      "AX6"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "Q14",
-    "expr": "=AX8",
-    "expr_original": "=AX8",
-    "deps": [
-      "AX8"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "S14",
-    "expr": "=((2*(AI14+AI15)-1.7168*L11+2*3.1415926*(L13/2))*(L14/2)+3.1415926*(L14/2)^2)*1.15*(L34*S34+L35*S35+L36*S36)/1000/0.15",
-    "expr_original": "=((2*(AI14+AI15)-1.7168*L11+2*3.1415926*(L13/2))*(L14/2)+3.1415926*(L14/2)^2)*1.15*(L34*S34+L35*S35+L36*S36)/1000/0.15",
-    "deps": [
-      "AI14",
-      "AI15",
-      "L11",
-      "L13",
-      "L14",
-      "L34",
-      "S34",
-      "L35",
-      "S35",
-      "L36",
-      "S36"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "X14",
-    "expr": "=BF15",
-    "expr_original": "=BF15",
-    "deps": [
-      "BF15"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "Y14",
-    "expr": "=BF17",
-    "expr_original": "=BF17",
-    "deps": [
-      "BF17"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Z14",
-    "expr": "=BF16",
-    "expr_original": "=BF16",
-    "deps": [
-      "BF16"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AA14",
-    "expr": "=BF18",
-    "expr_original": "=BF18",
-    "deps": [
-      "BF18"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AB14",
-    "expr": "=BF19",
-    "expr_original": "=BF19",
-    "deps": [
-      "BF19"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "AD14",
-    "expr": "=BF20",
-    "expr_original": "=BF20",
-    "deps": [
-      "BF20"
-    ],
-    "label": "",
-    "number_format": "0_ "
-  },
-  {
-    "cell": "AE14",
-    "expr": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+8*(AA13+AA12+AA14)*Z14*Z14)*X6*BF43/1000*Z14)*AA14",
-    "expr_original": "=(((((AI14+L13)*((AI16+1)/2)+((AI15+L13)*2+Z15))*2)+8*(AA13+AA12+AA14)*Z14*Z14)*X6*BF43/1000*Z14)*AA14",
-    "deps": [
-      "AI14",
-      "L13",
-      "AI16",
-      "AI15",
-      "Z15",
-      "AA13",
-      "AA12",
-      "AA14",
-      "Z14",
-      "X6",
-      "BF43"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "L15",
-    "expr": "=AI14+AX9",
-    "expr_original": "=AI14+AX9",
-    "deps": [
-      "AI14",
-      "AX9"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "R15",
-    "expr": "=AI15+AX11",
-    "expr_original": "=AI15+AX11",
-    "deps": [
-      "AI15",
-      "AX11"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "X15",
-    "expr": "=BF21",
-    "expr_original": "=BF21",
-    "deps": [
-      "BF21"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "Y15",
-    "expr": "=BF23",
-    "expr_original": "=BF23",
-    "deps": [
-      "BF23"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Z15",
-    "expr": "=BF22",
-    "expr_original": "=BF22",
-    "deps": [
-      "BF22"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "L16",
-    "expr": "=AI14+AX10",
-    "expr_original": "=AI14+AX10",
-    "deps": [
-      "AI14",
-      "AX10"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "R16",
-    "expr": "=AI15+AX12",
-    "expr_original": "=AI15+AX12",
-    "deps": [
-      "AI15",
-      "AX12"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "Y16",
-    "expr": "=BF24",
-    "expr_original": "=BF24",
-    "deps": [
-      "BF24"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Z17",
-    "expr": "=BF27",
-    "expr_original": "=BF27",
-    "deps": [
-      "BF27"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AA17",
-    "expr": "=BF30",
-    "expr_original": "=BF30",
-    "deps": [
-      "BF30"
-    ],
-    "label": "",
-    "number_format": "#,##0.00_ "
-  },
-  {
-    "cell": "AC17",
-    "expr": "=BF29",
-    "expr_original": "=BF29",
-    "deps": [
-      "BF29"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "Z18",
-    "expr": "=BF28",
-    "expr_original": "=BF28",
-    "deps": [
-      "BF28"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AA18",
-    "expr": "=BF32",
-    "expr_original": "=BF32",
-    "deps": [
-      "BF32"
-    ],
-    "label": "",
-    "number_format": "#,##0.00_ "
-  },
-  {
-    "cell": "AC18",
-    "expr": "=BF31",
-    "expr_original": "=BF31",
-    "deps": [
-      "BF31"
-    ],
-    "label": "",
-    "number_format": "@"
-  },
-  {
-    "cell": "D21",
-    "expr": "=AI14",
-    "expr_original": "=AI14",
-    "deps": [
-      "AI14"
-    ],
-    "label": "",
-    "number_format": "0.00_);[Red]\\(0.00\\)"
-  },
-  {
-    "cell": "E21",
-    "expr": "=AQ10",
-    "expr_original": "=AQ10",
-    "deps": [
-      "AQ10"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "G21",
-    "expr": "=AQ9",
-    "expr_original": "=AQ9",
-    "deps": [
-      "AQ9"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "N21",
-    "expr": "=AX13",
-    "expr_original": "=AX13",
-    "deps": [
-      "AX13"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AD21",
-    "expr": "=BF25",
-    "expr_original": "=BF25",
-    "deps": [
-      "BF25"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D22",
-    "expr": "=AI15",
-    "expr_original": "=AI15",
-    "deps": [
-      "AI15"
-    ],
-    "label": "",
-    "number_format": "0.00_);[Red]\\(0.00\\)"
-  },
-  {
-    "cell": "E22",
-    "expr": "=AQ12",
-    "expr_original": "=AQ12",
-    "deps": [
-      "AQ12"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "G22",
-    "expr": "=AQ11",
-    "expr_original": "=AQ11",
-    "deps": [
-      "AQ11"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "AC22",
-    "expr": "=BF26",
-    "expr_original": "=BF26",
-    "deps": [
-      "BF26"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D23",
-    "expr": "=D12",
-    "expr_original": "=D12",
-    "deps": [
-      "D12"
-    ],
-    "label": "",
-    "number_format": "0.00_);[Red]\\(0.00\\)"
-  },
-  {
-    "cell": "E23",
-    "expr": "=AQ14",
-    "expr_original": "=AQ14",
-    "deps": [
-      "AQ14"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "G23",
-    "expr": "=AQ13",
-    "expr_original": "=AQ13",
-    "deps": [
-      "AQ13"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "E24",
-    "expr": "=AQ15",
-    "expr_original": "=AQ15",
-    "deps": [
-      "AQ15"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "E25",
-    "expr": "=AQ16",
-    "expr_original": "=AQ16",
-    "deps": [
-      "AQ16"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "B27",
-    "expr": "=AG29",
-    "expr_original": "=AG29",
-    "deps": [
-      "AG29"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "J27",
-    "expr": "=AN29",
-    "expr_original": "=AN29",
-    "deps": [
-      "AN29"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "W27",
-    "expr": "=AU29",
-    "expr_original": "=AU29",
-    "deps": [
-      "AU29"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "N31",
-    "expr": "=AX14",
-    "expr_original": "=AX14",
-    "deps": [
-      "AX14"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L32",
-    "expr": "=AX15",
-    "expr_original": "=AX15",
-    "deps": [
-      "AX15"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "S32",
-    "expr": "=AX16",
-    "expr_original": "=AX16",
-    "deps": [
-      "AX16"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D34",
-    "expr": "=AP18",
-    "expr_original": "=AP18",
-    "deps": [
-      "AP18"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "G34",
-    "expr": "=AR18",
-    "expr_original": "=AR18",
-    "deps": [
-      "AR18"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L34",
-    "expr": "=AX17",
-    "expr_original": "=AX17",
-    "deps": [
-      "AX17"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "S34",
-    "expr": "=AX20",
-    "expr_original": "=AX20",
-    "deps": [
-      "AX20"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Y34",
-    "expr": "=BF34",
-    "expr_original": "=BF34",
-    "deps": [
-      "BF34"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AB34",
-    "expr": "=BG34",
-    "expr_original": "=BG34",
-    "deps": [
-      "BG34"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AD34",
-    "expr": "=BH34",
-    "expr_original": "=BH34",
-    "deps": [
-      "BH34"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D35",
-    "expr": "=AP19",
-    "expr_original": "=AP19",
-    "deps": [
-      "AP19"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "G35",
-    "expr": "=AR19",
-    "expr_original": "=AR19",
-    "deps": [
-      "AR19"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L35",
-    "expr": "=AX18",
-    "expr_original": "=AX18",
-    "deps": [
-      "AX18"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "S35",
-    "expr": "=AX21",
-    "expr_original": "=AX21",
-    "deps": [
-      "AX21"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Y35",
-    "expr": "=BF35",
-    "expr_original": "=BF35",
-    "deps": [
-      "BF35"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AB35",
-    "expr": "=BG35",
-    "expr_original": "=BG35",
-    "deps": [
-      "BG35"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AD35",
-    "expr": "=BH35",
-    "expr_original": "=BH35",
-    "deps": [
-      "BH35"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D36",
-    "expr": "=AP20",
-    "expr_original": "=AP20",
-    "deps": [
-      "AP20"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "G36",
-    "expr": "=AR20",
-    "expr_original": "=AR20",
-    "deps": [
-      "AR20"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L36",
-    "expr": "=AX19",
-    "expr_original": "=AX19",
-    "deps": [
-      "AX19"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "S36",
-    "expr": "=AX22",
-    "expr_original": "=AX22",
-    "deps": [
-      "AX22"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Y36",
-    "expr": "=BF36",
-    "expr_original": "=BF36",
-    "deps": [
-      "BF36"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AB36",
-    "expr": "=BG36",
-    "expr_original": "=BG36",
-    "deps": [
-      "BG36"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "AD36",
-    "expr": "=BH36",
-    "expr_original": "=BH36",
-    "deps": [
-      "BH36"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "B38",
-    "expr": "=AP21",
-    "expr_original": "=AP21",
-    "deps": [
-      "AP21"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "J38",
-    "expr": "=AX23",
-    "expr_original": "=AX23",
-    "deps": [
-      "AX23"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "W38",
-    "expr": "=BF37",
-    "expr_original": "=BF37",
-    "deps": [
-      "BF37"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D40",
-    "expr": "=(D21*D22-0.8584*D23^2)*0.0089*D34",
-    "expr_original": "=(D21*D22-0.8584*D23^2)*0.0089*D34",
-    "deps": [
-      "D21",
-      "D22",
-      "D23",
-      "D34"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "G40",
-    "expr": "=AR18",
-    "expr_original": "=AR18",
-    "deps": [
-      "AR18"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L40",
-    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34)/1000",
-    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L34*S34)/1000",
-    "deps": [
-      "L9",
-      "L10",
-      "L11",
-      "L34",
-      "AI14",
-      "AI15",
-      "L13",
-      "S34"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "S40",
-    "expr": "=AX20",
-    "expr_original": "=AX20",
-    "deps": [
-      "AX20"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Y40",
-    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*Y34+(AE12+AE13+AE14)/X6*Y34",
-    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*Y34+(AE12+AE13+AE14)/X6*Y34",
-    "deps": [
-      "L9",
-      "L10",
-      "L11",
-      "Y34",
-      "AE12",
-      "AE13",
-      "AE14",
-      "X6"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "AB40",
-    "expr": "=BG34",
-    "expr_original": "=BG34",
-    "deps": [
-      "BG34"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D41",
-    "expr": "=(D21*D22-0.8584*D23^2)*0.0089*D35",
-    "expr_original": "=(D21*D22-0.8584*D23^2)*0.0089*D35",
-    "deps": [
-      "D21",
-      "D22",
-      "D23",
-      "D35"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "G41",
-    "expr": "=AR19",
-    "expr_original": "=AR19",
-    "deps": [
-      "AR19"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "L41",
-    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L35*S35)/1000",
-    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*L34+((2*(AI14+AI15)-1.7168*L11)*(L13/2)+3.1415926*(L13/2)^2)*1.24*(L35*S35)/1000",
-    "deps": [
-      "L9",
-      "L10",
-      "L11",
-      "L34",
-      "AI14",
-      "AI15",
-      "L13",
-      "L35",
-      "S35"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "S41",
-    "expr": "=AX21",
-    "expr_original": "=AX21",
-    "deps": [
-      "AX21"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "Y41",
-    "expr": "=(L9*L10-0.8584*L11^2)*0.0089*Y35+(AE12+AE13+AE14)/X6*Y35",
-    "expr_original": "=(L9*L10-0.8584*L11^2)*0.0089*Y35+(AE12+AE13+AE14)/X6*Y35",
-    "deps": [
-      "L9",
-      "L10",
-      "L11",
-      "Y35",
-      "AE12",
-      "AE13",
-      "AE14",
-      "X6"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "AB41",
-    "expr": "=BG35",
-    "expr_original": "=BG35",
-    "deps": [
-      "BG35"
-    ],
-    "label": "",
-    "number_format": "General"
-  },
-  {
-    "cell": "D42",
-    "expr": "=D40*G40+D41*G41",
-    "expr_original": "=D40*G40+D41*G41",
-    "deps": [
-      "D40",
-      "G40",
-      "D41",
-      "G41"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "L42",
-    "expr": "=L40*S40+L41*S41",
-    "expr_original": "=L40*S40+L41*S41",
-    "deps": [
-      "L40",
-      "S40",
-      "L41",
-      "S41"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "Y42",
-    "expr": "=(D21*D22-0.8584*D23^2)*0.0089*I6*X6",
-    "expr_original": "=(D21*D22-0.8584*D23^2)*0.0089*I6*X6",
-    "deps": [
-      "D21",
-      "D22",
-      "D23",
-      "I6",
-      "X6"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  },
-  {
-    "cell": "AC42",
-    "expr": "=Y42+AE12+AE13+AE14",
-    "expr_original": "=Y42+AE12+AE13+AE14",
-    "deps": [
-      "Y42",
-      "AE12",
-      "AE13",
-      "AE14"
-    ],
-    "label": "",
-    "number_format": "0.00_ "
-  }
+ {
+  "cell": "L2",
+  "expr": "=AK3",
+  "deps": [
+   "AK3"
+  ],
+  "label": "合同编号"
+ },
+ {
+  "cell": "X2",
+  "expr": "=AK4",
+  "deps": [
+   "AK4"
+  ],
+  "label": "交货日期"
+ },
+ {
+  "cell": "D3",
+  "expr": "=AK5",
+  "deps": [
+   "AK5"
+  ],
+  "label": "客户代码"
+ },
+ {
+  "cell": "L3",
+  "expr": "=AK7",
+  "deps": [
+   "AK7"
+  ],
+  "label": "执行标准"
+ },
+ {
+  "cell": "X3",
+  "expr": "=AK8",
+  "deps": [
+   "AK8"
+  ],
+  "label": "产品图号"
+ },
+ {
+  "cell": "D4",
+  "expr": "=AK6",
+  "deps": [
+   "AK6"
+  ],
+  "label": "项目名称"
+ },
+ {
+  "cell": "L4",
+  "expr": "=AK9",
+  "deps": [
+   "AK9"
+  ],
+  "label": "变压器型号"
+ },
+ {
+  "cell": "X4",
+  "expr": "=AK10",
+  "deps": [
+   "AK10"
+  ],
+  "label": "生产编号"
+ },
+ {
+  "cell": "N5",
+  "expr": "=AK17",
+  "deps": [
+   "AK17"
+  ],
+  "label": "分盘1"
+ },
+ {
+  "cell": "R5",
+  "expr": "=AL17",
+  "deps": [
+   "AL17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "U5",
+  "expr": "=AM17",
+  "deps": [
+   "AM17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "X5",
+  "expr": "=AK11",
+  "deps": [
+   "AK11"
+  ],
+  "label": "订单重量"
+ },
+ {
+  "cell": "D6",
+  "expr": "=AK14",
+  "deps": [
+   "AK14"
+  ],
+  "label": "型号"
+ },
+ {
+  "cell": "E6",
+  "expr": "=AL14",
+  "deps": [
+   "AL14"
+  ],
+  "label": "E6"
+ },
+ {
+  "cell": "F6",
+  "expr": "=AM14",
+  "deps": [
+   "AM14"
+  ],
+  "label": "规格"
+ },
+ {
+  "cell": "H6",
+  "expr": "=AN14",
+  "deps": [
+   "AN14"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "I6",
+  "expr": "=AO14",
+  "deps": [
+   "AO14"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "N6",
+  "expr": "=AN17",
+  "deps": [
+   "AN17"
+  ],
+  "label": "分盘2"
+ },
+ {
+  "cell": "R6",
+  "expr": "=AO17",
+  "deps": [
+   "AO17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "U6",
+  "expr": "=AP17",
+  "deps": [
+   "AP17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "X6",
+  "expr": "=AK12",
+  "deps": [
+   "AK12"
+  ],
+  "label": "订单长度"
+ },
+ {
+  "cell": "L9",
+  "expr": "=D10",
+  "deps": [
+   "D10"
+  ],
+  "label": "导体a"
+ },
+ {
+  "cell": "N9",
+  "expr": "=E10",
+  "deps": [
+   "E10"
+  ],
+  "label": "导体a"
+ },
+ {
+  "cell": "R9",
+  "expr": "=H10",
+  "deps": [
+   "H10"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "D10",
+  "expr": "=AM14",
+  "deps": [
+   "AM14"
+  ],
+  "label": "导体a"
+ },
+ {
+  "cell": "E10",
+  "expr": "=AK22",
+  "deps": [
+   "AK22"
+  ],
+  "label": "导体a"
+ },
+ {
+  "cell": "H10",
+  "expr": "=AL22",
+  "deps": [
+   "AL22"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "L10",
+  "expr": "=D11",
+  "deps": [
+   "D11"
+  ],
+  "label": "导体b"
+ },
+ {
+  "cell": "N10",
+  "expr": "=E11",
+  "deps": [
+   "E11"
+  ],
+  "label": "导体b"
+ },
+ {
+  "cell": "R10",
+  "expr": "=H11",
+  "deps": [
+   "H11"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "D11",
+  "expr": "=AN14",
+  "deps": [
+   "AN14"
+  ],
+  "label": "导体b"
+ },
+ {
+  "cell": "E11",
+  "expr": "=AM22",
+  "deps": [
+   "AM22"
+  ],
+  "label": "导体b"
+ },
+ {
+  "cell": "H11",
+  "expr": "=AN22",
+  "deps": [
+   "AN22"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "L11",
+  "expr": "=D12",
+  "deps": [
+   "D12"
+  ],
+  "label": "圆角r"
+ },
+ {
+  "cell": "N11",
+  "expr": "=E12",
+  "deps": [
+   "E12"
+  ],
+  "label": "圆角r"
+ },
+ {
+  "cell": "R11",
+  "expr": "=H12",
+  "deps": [
+   "H12"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "D12",
+  "expr": "=IF(F6<=1.6,0.5,IF(F6<=2.24,0.65,IF(F6<=3.55,0.8,1)))",
+  "deps": [
+   "F6"
+  ],
+  "label": "圆角r"
+ },
+ {
+  "cell": "E12",
+  "expr": "=AO22",
+  "deps": [
+   "AO22"
+  ],
+  "label": "圆角r"
+ },
+ {
+  "cell": "H12",
+  "expr": "=AP22",
+  "deps": [
+   "AP22"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "X12",
+  "expr": "=BD4",
+  "deps": [
+   "BD4"
+  ],
+  "label": "最内层"
+ },
+ {
+  "cell": "Z12",
+  "expr": "=BF4",
+  "deps": [
+   "BF4"
+  ],
+  "label": "最内层"
+ },
+ {
+  "cell": "AA12",
+  "expr": "=BE4",
+  "deps": [
+   "BE4"
+  ],
+  "label": "最内层"
+ },
+ {
+  "cell": "AC12",
+  "expr": "=BG4",
+  "deps": [
+   "BG4"
+  ],
+  "label": "最内层"
+ },
+ {
+  "cell": "AD12",
+  "expr": "=BH4",
+  "deps": [
+   "BH4"
+  ],
+  "label": "最内层"
+ },
+ {
+  "cell": "AF12",
+  "expr": "=BI4",
+  "deps": [
+   "BI4"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "AG12",
+  "expr": "=BJ44",
+  "deps": [
+   "BJ44"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "X13",
+  "expr": "=BD5",
+  "deps": [
+   "BD5"
+  ],
+  "label": "中间层"
+ },
+ {
+  "cell": "Z13",
+  "expr": "=BF5",
+  "deps": [
+   "BF5"
+  ],
+  "label": "中间层"
+ },
+ {
+  "cell": "AA13",
+  "expr": "=BE5",
+  "deps": [
+   "BE5"
+  ],
+  "label": "中间层"
+ },
+ {
+  "cell": "AC13",
+  "expr": "=BG5",
+  "deps": [
+   "BG5"
+  ],
+  "label": "中间层"
+ },
+ {
+  "cell": "AD13",
+  "expr": "=BH5",
+  "deps": [
+   "BH5"
+  ],
+  "label": "中间层"
+ },
+ {
+  "cell": "AF13",
+  "expr": "=BI5",
+  "deps": [
+   "BI5"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "AG13",
+  "expr": "=BJ45",
+  "deps": [
+   "BJ45"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "L14",
+  "expr": "=AT4",
+  "deps": [
+   "AT4"
+  ],
+  "label": "缩醛层"
+ },
+ {
+  "cell": "N14",
+  "expr": "=AU4",
+  "deps": [
+   "AU4"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "Q14",
+  "expr": "=AV4",
+  "deps": [
+   "AV4"
+  ],
+  "label": "模具"
+ },
+ {
+  "cell": "S14",
+  "expr": "=AO46*R47*AR46/1000/AT46",
+  "deps": [
+   "AO46",
+   "R47",
+   "AR46",
+   "AT46"
+  ],
+  "label": "模具"
+ },
+ {
+  "cell": "X14",
+  "expr": "=BD6",
+  "deps": [
+   "BD6"
+  ],
+  "label": "kg"
+ },
+ {
+  "cell": "Z14",
+  "expr": "=BF6",
+  "deps": [
+   "BF6"
+  ],
+  "label": "kg"
+ },
+ {
+  "cell": "AA14",
+  "expr": "=BE6",
+  "deps": [
+   "BE6"
+  ],
+  "label": "kg"
+ },
+ {
+  "cell": "AC14",
+  "expr": "=BG6",
+  "deps": [
+   "BG6"
+  ],
+  "label": "kg"
+ },
+ {
+  "cell": "AD14",
+  "expr": "=BH6",
+  "deps": [
+   "BH6"
+  ],
+  "label": "kg"
+ },
+ {
+  "cell": "AF14",
+  "expr": "=BI6",
+  "deps": [
+   "BI6"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "AG14",
+  "expr": "=BJ46",
+  "deps": [
+   "BJ46"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "L15",
+  "expr": "=AW4",
+  "deps": [
+   "AW4"
+  ],
+  "label": "自粘漆"
+ },
+ {
+  "cell": "N15",
+  "expr": "=AX4",
+  "deps": [
+   "AX4"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "Q15",
+  "expr": "=AY4",
+  "deps": [
+   "AY4"
+  ],
+  "label": "模具"
+ },
+ {
+  "cell": "S15",
+  "expr": "=AP46*R47*AU46/1000/AV46",
+  "deps": [
+   "AP46",
+   "R47",
+   "AU46",
+   "AV46"
+  ],
+  "label": "模具"
+ },
+ {
+  "cell": "X15",
+  "expr": "=BD7",
+  "deps": [
+   "BD7"
+  ],
+  "label": "最外层"
+ },
+ {
+  "cell": "Z15",
+  "expr": "=BF7",
+  "deps": [
+   "BF7"
+  ],
+  "label": "最外层"
+ },
+ {
+  "cell": "AA15",
+  "expr": "=BE7",
+  "deps": [
+   "BE7"
+  ],
+  "label": "最外层"
+ },
+ {
+  "cell": "AC15",
+  "expr": "=BG7",
+  "deps": [
+   "BG7"
+  ],
+  "label": "最外层"
+ },
+ {
+  "cell": "AD15",
+  "expr": "=BH7",
+  "deps": [
+   "BH7"
+  ],
+  "label": "最外层"
+ },
+ {
+  "cell": "AF15",
+  "expr": "=BI7",
+  "deps": [
+   "BI7"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "AG15",
+  "expr": "=BJ47",
+  "deps": [
+   "BJ47"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "X16",
+  "expr": "=BD8",
+  "deps": [
+   "BD8"
+  ],
+  "label": "列间衬纸"
+ },
+ {
+  "cell": "Z16",
+  "expr": "=BF8",
+  "deps": [
+   "BF8"
+  ],
+  "label": "列间衬纸"
+ },
+ {
+  "cell": "AA16",
+  "expr": "=BE8",
+  "deps": [
+   "BE8"
+  ],
+  "label": "列间衬纸"
+ },
+ {
+  "cell": "AG16",
+  "expr": "=BJ48",
+  "deps": [
+   "BJ48"
+  ],
+  "label": "两列间"
+ },
+ {
+  "cell": "L17",
+  "expr": "=L9+AT6",
+  "deps": [
+   "L9",
+   "AT6"
+  ],
+  "label": "A最小"
+ },
+ {
+  "cell": "R17",
+  "expr": "=L10+AV6",
+  "deps": [
+   "L10",
+   "AV6"
+  ],
+  "label": "B最小"
+ },
+ {
+  "cell": "X17",
+  "expr": "=BD9",
+  "deps": [
+   "BD9"
+  ],
+  "label": "绕包方向"
+ },
+ {
+  "cell": "AG17",
+  "expr": "=SUM(AG12:AG16)",
+  "deps": [
+   "AG12",
+   "AG13",
+   "AG14",
+   "AG15",
+   "AG16"
+  ],
+  "label": "用纸重量合计"
+ },
+ {
+  "cell": "L18",
+  "expr": "=L9+AU6",
+  "deps": [
+   "L9",
+   "AU6"
+  ],
+  "label": "A最大"
+ },
+ {
+  "cell": "R18",
+  "expr": "=L10+AW6",
+  "deps": [
+   "L10",
+   "AW6"
+  ],
+  "label": "B最大"
+ },
+ {
+  "cell": "Z18",
+  "expr": "=BD11",
+  "deps": [
+   "BD11"
+  ],
+  "label": "高度(mm)"
+ },
+ {
+  "cell": "AC18",
+  "expr": "=BD12",
+  "deps": [
+   "BD12"
+  ],
+  "label": "高度(mm)"
+ },
+ {
+  "cell": "AE18",
+  "expr": "=BD13",
+  "deps": [
+   "BD13"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "Z19",
+  "expr": "=BE11",
+  "deps": [
+   "BE11"
+  ],
+  "label": "宽度(mm)"
+ },
+ {
+  "cell": "AC19",
+  "expr": "=BE12",
+  "deps": [
+   "BE12"
+  ],
+  "label": "宽度(mm)"
+ },
+ {
+  "cell": "AE19",
+  "expr": "=BE13",
+  "deps": [
+   "BE13"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "AU21",
+  "expr": "=L38*S38+L39*S39+L40*S40",
+  "deps": [
+   "L38",
+   "S38",
+   "L39",
+   "S39",
+   "L40",
+   "S40"
+  ],
+  "label": "漆包线总长度"
+ },
+ {
+  "cell": "D24",
+  "expr": "=D10",
+  "deps": [
+   "D10"
+  ],
+  "label": "导体a"
+ },
+ {
+  "cell": "E24",
+  "expr": "=AK24",
+  "deps": [
+   "AK24"
+  ],
+  "label": "导体a"
+ },
+ {
+  "cell": "G24",
+  "expr": "=AL24",
+  "deps": [
+   "AL24"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "P24",
+  "expr": "=AU8",
+  "deps": [
+   "AU8"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "X24",
+  "expr": "=BF13",
+  "deps": [
+   "BF13"
+  ],
+  "label": "纸绝缘 mm"
+ },
+ {
+  "cell": "Z24",
+  "expr": "=BG13",
+  "deps": [
+   "BG13"
+  ],
+  "label": "纸绝缘 mm"
+ },
+ {
+  "cell": "AB24",
+  "expr": "=BI13",
+  "deps": [
+   "BI13"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "AF24",
+  "expr": "=BF11",
+  "deps": [
+   "BF11"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "D25",
+  "expr": "=D11",
+  "deps": [
+   "D11"
+  ],
+  "label": "导体b"
+ },
+ {
+  "cell": "E25",
+  "expr": "=AM24",
+  "deps": [
+   "AM24"
+  ],
+  "label": "导体b"
+ },
+ {
+  "cell": "G25",
+  "expr": "=AN24",
+  "deps": [
+   "AN24"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "P25",
+  "expr": "=AW8",
+  "deps": [
+   "AW8"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "X25",
+  "expr": "=BH14",
+  "deps": [
+   "BH14"
+  ],
+  "label": "内/外径"
+ },
+ {
+  "cell": "AB25",
+  "expr": "=BH15",
+  "deps": [
+   "BH15"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "AF25",
+  "expr": "=BD15",
+  "deps": [
+   "BD15"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "D26",
+  "expr": "=D12",
+  "deps": [
+   "D12"
+  ],
+  "label": "圆角r"
+ },
+ {
+  "cell": "E26",
+  "expr": "=AO24",
+  "deps": [
+   "AO24"
+  ],
+  "label": "圆角r"
+ },
+ {
+  "cell": "G26",
+  "expr": "=AP24",
+  "deps": [
+   "AP24"
+  ],
+  "label": "~"
+ },
+ {
+  "cell": "P26",
+  "expr": "=AY8",
+  "deps": [
+   "AY8"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "E27",
+  "expr": "=AL30",
+  "deps": [
+   "AL30"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "E28",
+  "expr": "=AN30",
+  "deps": [
+   "AN30"
+  ],
+  "label": "≤"
+ },
+ {
+  "cell": "E29",
+  "expr": "=AP30",
+  "deps": [
+   "AP30"
+  ],
+  "label": "≥"
+ },
+ {
+  "cell": "B31",
+  "expr": "=AI36",
+  "deps": [
+   "AI36"
+  ],
+  "label": "特殊性"
+ },
+ {
+  "cell": "J31",
+  "expr": "=AR24",
+  "deps": [
+   "AR24"
+  ],
+  "label": "特殊性"
+ },
+ {
+  "cell": "W31",
+  "expr": "=BB24",
+  "deps": [
+   "BB24"
+  ],
+  "label": "特殊性"
+ },
+ {
+  "cell": "N35",
+  "expr": "=AT10",
+  "deps": [
+   "AT10"
+  ],
+  "label": "合盘次数"
+ },
+ {
+  "cell": "L36",
+  "expr": "=AV10",
+  "deps": [
+   "AV10"
+  ],
+  "label": "首轮每盘 +"
+ },
+ {
+  "cell": "R36",
+  "expr": "=AX10",
+  "deps": [
+   "AX10"
+  ],
+  "label": "次轮每盘+"
+ },
+ {
+  "cell": "BF36",
+  "expr": "=IFERROR(VLOOKUP(BD4,BD36:BE41, 2, FALSE), \"\")",
+  "deps": [
+   "BD4",
+   "BD36",
+   "BE36",
+   "BD37",
+   "BE37",
+   "BD38",
+   "BE38",
+   "BD39",
+   "BE39",
+   "BD40",
+   "BE40",
+   "BD41",
+   "BE41"
+  ],
+  "label": "BF36"
+ },
+ {
+  "cell": "BF37",
+  "expr": "=IFERROR(VLOOKUP(BD5,BD36:BE41, 2, FALSE), \"\")",
+  "deps": [
+   "BD5",
+   "BD36",
+   "BE36",
+   "BD37",
+   "BE37",
+   "BD38",
+   "BE38",
+   "BD39",
+   "BE39",
+   "BD40",
+   "BE40",
+   "BD41",
+   "BE41"
+  ],
+  "label": "BF37"
+ },
+ {
+  "cell": "D38",
+  "expr": "=AK26",
+  "deps": [
+   "AK26"
+  ],
+  "label": "首轮长度（m）"
+ },
+ {
+  "cell": "G38",
+  "expr": "=AN26",
+  "deps": [
+   "AN26"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "L38",
+  "expr": "=AU12",
+  "deps": [
+   "AU12"
+  ],
+  "label": "首轮长度（m）"
+ },
+ {
+  "cell": "S38",
+  "expr": "=AU13",
+  "deps": [
+   "AU13"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "Z38",
+  "expr": "=BD17",
+  "deps": [
+   "BD17"
+  ],
+  "label": "分盘1长度(m）"
+ },
+ {
+  "cell": "AD38",
+  "expr": "=BE17",
+  "deps": [
+   "BE17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "AF38",
+  "expr": "=BE18",
+  "deps": [
+   "BE18"
+  ],
+  "label": "盘"
+ },
+ {
+  "cell": "BF38",
+  "expr": "=IFERROR(VLOOKUP(BD6,BD36:BE41, 2, FALSE), \"\")",
+  "deps": [
+   "BD6",
+   "BD36",
+   "BE36",
+   "BD37",
+   "BE37",
+   "BD38",
+   "BE38",
+   "BD39",
+   "BE39",
+   "BD40",
+   "BE40",
+   "BD41",
+   "BE41"
+  ],
+  "label": "BF38"
+ },
+ {
+  "cell": "BH38",
+  "expr": "=(AM14+0.16)*(AO14+1)/2",
+  "deps": [
+   "AM14",
+   "AO14"
+  ],
+  "label": "线芯高度H"
+ },
+ {
+  "cell": "BI38",
+  "expr": "=(AN14+0.16)*2+AA16",
+  "deps": [
+   "AN14",
+   "AA16"
+  ],
+  "label": "线芯宽度W"
+ },
+ {
+  "cell": "BJ38",
+  "expr": "=(BH38+BI38)*2",
+  "deps": [
+   "BH38",
+   "BI38"
+  ],
+  "label": "线芯周长L"
+ },
+ {
+  "cell": "D39",
+  "expr": "=AK27",
+  "deps": [
+   "AK27"
+  ],
+  "label": "次轮长度（m）"
+ },
+ {
+  "cell": "G39",
+  "expr": "=AN27",
+  "deps": [
+   "AN27"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "L39",
+  "expr": "=AW12",
+  "deps": [
+   "AW12"
+  ],
+  "label": "次轮长度（m）"
+ },
+ {
+  "cell": "S39",
+  "expr": "=AW13",
+  "deps": [
+   "AW13"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "Z39",
+  "expr": "=BF17",
+  "deps": [
+   "BF17"
+  ],
+  "label": "分盘2长度(m）"
+ },
+ {
+  "cell": "AD39",
+  "expr": "=BG17",
+  "deps": [
+   "BG17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "AF39",
+  "expr": "=BG18",
+  "deps": [
+   "BG18"
+  ],
+  "label": "盘"
+ },
+ {
+  "cell": "BF39",
+  "expr": "=IFERROR(VLOOKUP(BD7, BD36:BE41, 2, FALSE), \"\")",
+  "deps": [
+   "BD7",
+   "BD36",
+   "BE36",
+   "BD37",
+   "BE37",
+   "BD38",
+   "BE38",
+   "BD39",
+   "BE39",
+   "BD40",
+   "BE40",
+   "BD41",
+   "BE41"
+  ],
+  "label": "BF39"
+ },
+ {
+  "cell": "D40",
+  "expr": "=AK28",
+  "deps": [
+   "AK28"
+  ],
+  "label": "末轮长度（m）"
+ },
+ {
+  "cell": "G40",
+  "expr": "=-AN28",
+  "deps": [
+   "AN28"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "L40",
+  "expr": "=AY12",
+  "deps": [
+   "AY12"
+  ],
+  "label": "末轮长度（m）"
+ },
+ {
+  "cell": "S40",
+  "expr": "=AY13",
+  "deps": [
+   "AY13"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "Z40",
+  "expr": "=BH17",
+  "deps": [
+   "BH17"
+  ],
+  "label": "分盘3长度(m）"
+ },
+ {
+  "cell": "AD40",
+  "expr": "=BI17",
+  "deps": [
+   "BI17"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "AF40",
+  "expr": "=BI18",
+  "deps": [
+   "BI18"
+  ],
+  "label": "盘"
+ },
+ {
+  "cell": "BF40",
+  "expr": "=IFERROR(VLOOKUP(BD8, BD36:BE41, 2, FALSE), \"\")",
+  "deps": [
+   "BD8",
+   "BD36",
+   "BE36",
+   "BD37",
+   "BE37",
+   "BD38",
+   "BE38",
+   "BD39",
+   "BE39",
+   "BD40",
+   "BE40",
+   "BD41",
+   "BE41"
+  ],
+  "label": "BF40"
+ },
+ {
+  "cell": "BF41",
+  "expr": "=IFERROR(VLOOKUP(X16, BD36:BE41, 2, FALSE), \"\")",
+  "deps": [
+   "X16",
+   "BD36",
+   "BE36",
+   "BD37",
+   "BE37",
+   "BD38",
+   "BE38",
+   "BD39",
+   "BE39",
+   "BD40",
+   "BE40",
+   "BD41",
+   "BE41"
+  ],
+  "label": "BF41"
+ },
+ {
+  "cell": "B42",
+  "expr": "=AK31",
+  "deps": [
+   "AK31"
+  ],
+  "label": "包装"
+ },
+ {
+  "cell": "J42",
+  "expr": "=AT17",
+  "deps": [
+   "AT17"
+  ],
+  "label": "包装"
+ },
+ {
+  "cell": "W42",
+  "expr": "=BD19",
+  "deps": [
+   "BD19"
+  ],
+  "label": "包装"
+ },
+ {
+  "cell": "D44",
+  "expr": "=(D24*D25-0.8584*D26^2)*AU39*D38",
+  "deps": [
+   "D24",
+   "D25",
+   "D26",
+   "AU39",
+   "D38"
+  ],
+  "label": "首轮理论重（kg）"
+ },
+ {
+  "cell": "G44",
+  "expr": "=G38",
+  "deps": [
+   "G38"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "M44",
+  "expr": "=AO46*L38/1000+AK46*AU39*L38",
+  "deps": [
+   "AO46",
+   "L38",
+   "AK46",
+   "AU39"
+  ],
+  "label": "首轮理论重量（kg）"
+ },
+ {
+  "cell": "S44",
+  "expr": "=AU13",
+  "deps": [
+   "AU13"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "Y44",
+  "expr": "=(AK46*Z38*I6*AU39)+(AO46*Z38*AR46*I6/1000)+(AG17/X6*Z38/1000)",
+  "deps": [
+   "AK46",
+   "Z38",
+   "I6",
+   "AU39",
+   "AO46",
+   "AR46",
+   "AG17",
+   "X6"
+  ],
+  "label": "分盘1理论重量(kg)"
+ },
+ {
+  "cell": "AC44",
+  "expr": "=AD38",
+  "deps": [
+   "AD38"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "AF44",
+  "expr": "=AF38",
+  "deps": [
+   "AF38"
+  ],
+  "label": "盘"
+ },
+ {
+  "cell": "BC44",
+  "expr": "=BE4",
+  "deps": [
+   "BE4"
+  ],
+  "label": "BC44"
+ },
+ {
+  "cell": "BD44",
+  "expr": "=BD4",
+  "deps": [
+   "BD4"
+  ],
+  "label": "BD44"
+ },
+ {
+  "cell": "BE44",
+  "expr": "=BG4",
+  "deps": [
+   "BG4"
+  ],
+  "label": "BE44"
+ },
+ {
+  "cell": "BF44",
+  "expr": "=BF4",
+  "deps": [
+   "BF4"
+  ],
+  "label": "BF44"
+ },
+ {
+  "cell": "BG44",
+  "expr": "=BI4",
+  "deps": [
+   "BI4"
+  ],
+  "label": "BG44"
+ },
+ {
+  "cell": "BH44",
+  "expr": "=BH4",
+  "deps": [
+   "BH4"
+  ],
+  "label": "BH44"
+ },
+ {
+  "cell": "BI44",
+  "expr": "=IFERROR(IF(BH44=\"重叠\",ROUND(BF44/(BF44-BG44),4),IF(BH44=\"间隙\",ROUND(BF44/(BF44+BG44),4),\"\")),\"\")",
+  "deps": [
+   "BH44",
+   "BF44",
+   "BG44"
+  ],
+  "label": "BI44"
+ },
+ {
+  "cell": "BJ44",
+  "expr": "=(BJ38+2*BC44)*BC44*BF37*AK12/1000*BI44*BE44",
+  "deps": [
+   "BJ38",
+   "BC44",
+   "BF37",
+   "AK12",
+   "BI44",
+   "BE44"
+  ],
+  "label": "BJ44"
+ },
+ {
+  "cell": "D45",
+  "expr": "=(D24*D25-0.8584*D26^2)*AU39*D39",
+  "deps": [
+   "D24",
+   "D25",
+   "D26",
+   "AU39",
+   "D39"
+  ],
+  "label": "次轮理论重（kg）"
+ },
+ {
+  "cell": "G45",
+  "expr": "=G39",
+  "deps": [
+   "G39"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "M45",
+  "expr": "=AO46*L39/1000+AK46*AU39*L39",
+  "deps": [
+   "AO46",
+   "L39",
+   "AK46",
+   "AU39"
+  ],
+  "label": "次轮理论重量（kg）"
+ },
+ {
+  "cell": "S45",
+  "expr": "=S39",
+  "deps": [
+   "S39"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "Y45",
+  "expr": "=(AK46*Z39*I6*AU39)+(AO46*Z39*AR46*I6/1000)+(AG17/X6*Z39/1000)",
+  "deps": [
+   "AK46",
+   "Z39",
+   "I6",
+   "AU39",
+   "AO46",
+   "AR46",
+   "AG17",
+   "X6"
+  ],
+  "label": "分盘2理论重量(kg)"
+ },
+ {
+  "cell": "AC45",
+  "expr": "=AD39",
+  "deps": [
+   "AD39"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "AF45",
+  "expr": "=AF39",
+  "deps": [
+   "AF39"
+  ],
+  "label": "盘"
+ },
+ {
+  "cell": "BC45",
+  "expr": "=BE5",
+  "deps": [
+   "BE5"
+  ],
+  "label": "BC45"
+ },
+ {
+  "cell": "BD45",
+  "expr": "=BD5",
+  "deps": [
+   "BD5"
+  ],
+  "label": "BD45"
+ },
+ {
+  "cell": "BE45",
+  "expr": "=BG5",
+  "deps": [
+   "BG5"
+  ],
+  "label": "BE45"
+ },
+ {
+  "cell": "BF45",
+  "expr": "=BF5",
+  "deps": [
+   "BF5"
+  ],
+  "label": "BF45"
+ },
+ {
+  "cell": "BG45",
+  "expr": "=BI5",
+  "deps": [
+   "BI5"
+  ],
+  "label": "BG45"
+ },
+ {
+  "cell": "BH45",
+  "expr": "=BH5",
+  "deps": [
+   "BH5"
+  ],
+  "label": "BH45"
+ },
+ {
+  "cell": "BI45",
+  "expr": "=IFERROR(IF(BH45=\"重叠\",ROUND(BF45/(BF45-BG45),4),IF(BH45=\"间隙\",ROUND(BF45/(BF45+BG45),4),\"\")),\"\")",
+  "deps": [
+   "BH45",
+   "BF45",
+   "BG45"
+  ],
+  "label": "BI45"
+ },
+ {
+  "cell": "BJ45",
+  "expr": "=(BJ38+8*BC45)*BC45*BF38*AK12/1000*BI45*BE45",
+  "deps": [
+   "BJ38",
+   "BC45",
+   "BF38",
+   "AK12",
+   "BI45",
+   "BE45"
+  ],
+  "label": "BJ45"
+ },
+ {
+  "cell": "D46",
+  "expr": "=(D24*D25-0.8584*D26^2)*AU39*D40",
+  "deps": [
+   "D24",
+   "D25",
+   "D26",
+   "AU39",
+   "D40"
+  ],
+  "label": "末轮理论重（kg）"
+ },
+ {
+  "cell": "G46",
+  "expr": "=AN28",
+  "deps": [
+   "AN28"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "M46",
+  "expr": "=AO46*L40/1000+AK46*AU39*L40",
+  "deps": [
+   "AO46",
+   "L40",
+   "AK46",
+   "AU39"
+  ],
+  "label": "末轮理论重量（kg）"
+ },
+ {
+  "cell": "S46",
+  "expr": "=S40",
+  "deps": [
+   "S40"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "Y46",
+  "expr": "=(AK46*Z40*I6*AU39)+(AO46*Z40*AR46*I6/1000)+(AG17/X6*Z40/1000)",
+  "deps": [
+   "AK46",
+   "Z40",
+   "I6",
+   "AU39",
+   "AO46",
+   "AR46",
+   "AG17",
+   "X6"
+  ],
+  "label": "分盘3理论重量(kg)"
+ },
+ {
+  "cell": "AC46",
+  "expr": "=AD40",
+  "deps": [
+   "AD40"
+  ],
+  "label": "×"
+ },
+ {
+  "cell": "AF46",
+  "expr": "=AF40",
+  "deps": [
+   "AF40"
+  ],
+  "label": "盘"
+ },
+ {
+  "cell": "AI46",
+  "expr": "=IF(AM14<=1.6,0.2146,IF(AM14<=2.24,0.3627,IF(AB42<=3.55,0.5494,0.8584)))",
+  "deps": [
+   "AM14",
+   "AB42"
+  ],
+  "label": "r角截面积"
+ },
+ {
+  "cell": "AK46",
+  "expr": "=AM14*AN14-AI46",
+  "deps": [
+   "AM14",
+   "AN14",
+   "AI46"
+  ],
+  "label": "导体截面积"
+ },
+ {
+  "cell": "AL46",
+  "expr": "=2*(AM14+AN14)-(8-2*3.1415926)*D26",
+  "deps": [
+   "AM14",
+   "AN14",
+   "D26"
+  ],
+  "label": "导体周长"
+ },
+ {
+  "cell": "AM46",
+  "expr": "=IF(AM14<=1.6,0.5,IF(AM14<=2.24,0.65,IF(F6<=3.55,0.8,1)))",
+  "deps": [
+   "AM14",
+   "F6"
+  ],
+  "label": "r角系数"
+ },
+ {
+  "cell": "AO46",
+  "expr": "=(2*3.1416*AT4*0.5+AL46)*AT4",
+  "deps": [
+   "AT4",
+   "AL46"
+  ],
+  "label": "漆膜截面积"
+ },
+ {
+  "cell": "AP46",
+  "expr": "=(AL46+0.6283+2*3.1416*AW4*0.5)*AW4",
+  "deps": [
+   "AL46",
+   "AW4"
+  ],
+  "label": "自粘截面积"
+ },
+ {
+  "cell": "BC46",
+  "expr": "=BE6",
+  "deps": [
+   "BE6"
+  ],
+  "label": "BC46"
+ },
+ {
+  "cell": "BD46",
+  "expr": "=BD6",
+  "deps": [
+   "BD6"
+  ],
+  "label": "BD46"
+ },
+ {
+  "cell": "BE46",
+  "expr": "=BG6",
+  "deps": [
+   "BG6"
+  ],
+  "label": "BE46"
+ },
+ {
+  "cell": "BF46",
+  "expr": "=BF6",
+  "deps": [
+   "BF6"
+  ],
+  "label": "BF46"
+ },
+ {
+  "cell": "BG46",
+  "expr": "=BI6",
+  "deps": [
+   "BI6"
+  ],
+  "label": "BG46"
+ },
+ {
+  "cell": "BH46",
+  "expr": "=BH6",
+  "deps": [
+   "BH6"
+  ],
+  "label": "BH46"
+ },
+ {
+  "cell": "BI46",
+  "expr": "=IFERROR(IF(BH46=\"重叠\",ROUND(BF46/(BF46-BG46),4),IF(BH46=\"间隙\",ROUND(BF46/(BF46+BG46),4),\"\")),\"\")",
+  "deps": [
+   "BH46",
+   "BF46",
+   "BG46"
+  ],
+  "label": "BI46"
+ },
+ {
+  "cell": "BJ46",
+  "expr": "=(BJ38+8*BC46*(BE44+BE45+BE46))*BC46*BF38*AK12/1000*BI46*BE46",
+  "deps": [
+   "BJ38",
+   "BC46",
+   "BE44",
+   "BE45",
+   "BE46",
+   "BF38",
+   "AK12",
+   "BI46"
+  ],
+  "label": "BJ46"
+ },
+ {
+  "cell": "D47",
+  "expr": "=D44*G44+D45*G45+D46*G46",
+  "deps": [
+   "D44",
+   "G44",
+   "D45",
+   "G45",
+   "D46",
+   "G46"
+  ],
+  "label": "理论总重量（kg)"
+ },
+ {
+  "cell": "H47",
+  "expr": "=D38*G38+D39*G39+D40*G40",
+  "deps": [
+   "D38",
+   "G38",
+   "D39",
+   "G39",
+   "D40",
+   "G40"
+  ],
+  "label": "总长度(m)"
+ },
+ {
+  "cell": "M47",
+  "expr": "=M44*S44+M45*S45+M46*S46",
+  "deps": [
+   "M44",
+   "S44",
+   "M45",
+   "S45",
+   "M46",
+   "S46"
+  ],
+  "label": "理论总重量（kg）"
+ },
+ {
+  "cell": "R47",
+  "expr": "=L38*S38+L39*S39+L40*S40",
+  "deps": [
+   "L38",
+   "S38",
+   "L39",
+   "S39",
+   "L40",
+   "S40"
+  ],
+  "label": "总长度(m)"
+ },
+ {
+  "cell": "Y47",
+  "expr": "=AK46*X6*I6*AU39",
+  "deps": [
+   "AK46",
+   "X6",
+   "I6",
+   "AU39"
+  ],
+  "label": "铜净重（kg）"
+ },
+ {
+  "cell": "AC47",
+  "expr": "=(Y44*AC44*AF44)+(Y45*AC45*AF45)+(Y46*AC46*AF46)",
+  "deps": [
+   "Y44",
+   "AC44",
+   "AF44",
+   "Y45",
+   "AC45",
+   "AF45",
+   "Y46",
+   "AC46",
+   "AF46"
+  ],
+  "label": "总重量（kg）"
+ },
+ {
+  "cell": "AG47",
+  "expr": "=Z38*AD38*AF38",
+  "deps": [
+   "Z38",
+   "AD38",
+   "AF38"
+  ],
+  "label": "总长度m"
+ },
+ {
+  "cell": "BC47",
+  "expr": "=BE7",
+  "deps": [
+   "BE7"
+  ],
+  "label": "BC47"
+ },
+ {
+  "cell": "BD47",
+  "expr": "=BD7",
+  "deps": [
+   "BD7"
+  ],
+  "label": "BD47"
+ },
+ {
+  "cell": "BE47",
+  "expr": "=BG7",
+  "deps": [
+   "BG7"
+  ],
+  "label": "BE47"
+ },
+ {
+  "cell": "BF47",
+  "expr": "=BF7",
+  "deps": [
+   "BF7"
+  ],
+  "label": "BF47"
+ },
+ {
+  "cell": "BG47",
+  "expr": "=BI7",
+  "deps": [
+   "BI7"
+  ],
+  "label": "BG47"
+ },
+ {
+  "cell": "BH47",
+  "expr": "=BH7",
+  "deps": [
+   "BH7"
+  ],
+  "label": "BH47"
+ },
+ {
+  "cell": "BI47",
+  "expr": "=IFERROR(IF(BH47=\"重叠\",ROUND(BF47/(BF47-BG47),4),IF(BH47=\"间隙\",ROUND(BF47/(BF47+BG47),4),\"\")),\"\")",
+  "deps": [
+   "BH47",
+   "BF47",
+   "BG47"
+  ],
+  "label": "BI47"
+ },
+ {
+  "cell": "BJ47",
+  "expr": "=(BJ38+8*BC47*(BE44+BE45+BE46+BE47))*BC47*BF39*AK12/1000*BI47*BE47",
+  "deps": [
+   "BJ38",
+   "BC47",
+   "BE44",
+   "BE45",
+   "BE46",
+   "BE47",
+   "BF39",
+   "AK12",
+   "BI47"
+  ],
+  "label": "BJ47"
+ },
+ {
+  "cell": "BC48",
+  "expr": "=BE8",
+  "deps": [
+   "BE8"
+  ],
+  "label": "BC48"
+ },
+ {
+  "cell": "BD48",
+  "expr": "=BD8",
+  "deps": [
+   "BD8"
+  ],
+  "label": "BD48"
+ },
+ {
+  "cell": "BE48",
+  "expr": "=BG8",
+  "deps": [
+   "BG8"
+  ],
+  "label": "BE48"
+ },
+ {
+  "cell": "BF48",
+  "expr": "=BF8",
+  "deps": [
+   "BF8"
+  ],
+  "label": "BF48"
+ },
+ {
+  "cell": "BJ48",
+  "expr": "=BC48*BF48*AK12*BF38/1000",
+  "deps": [
+   "BC48",
+   "BF48",
+   "AK12",
+   "BF38"
+  ],
+  "label": "BJ48"
+ },
+ {
+  "cell": "BJ49",
+  "expr": "=SUM(BJ44:BJ48)",
+  "deps": [
+   "BJ44",
+   "BJ45",
+   "BJ46",
+   "BJ47",
+   "BJ48"
+  ],
+  "label": "BJ49"
+ }
 ]

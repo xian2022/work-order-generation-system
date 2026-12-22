@@ -1,4 +1,4 @@
-"""数据源导入服务：只读 AG:BI 人工输入列，按 excel_cell 映射。"""
+"""数据源导入服务：只读 AI:BR 人工输入列，按 excel_cell 映射。"""
 from __future__ import annotations
 import json
 from functools import lru_cache
@@ -17,8 +17,8 @@ def editable_cells() -> Optional[set[str]]:
 
 
 def parse_input_xlsx(xlsx_path: str | Path, sheet: str = "加工单") -> dict:
-    """解析历史 xlsx 的输入区（AG:BI，列号>=33），返回 {cell: value}。
-    绝不读取 A:AE 的任何公式或缓存值。
+    """解析历史 xlsx 的输入区（AI:BR），返回 {cell: value}。
+    绝不读取输出区 B:AG 的任何公式或缓存值。
     """
     p = Path(xlsx_path)
     if not p.exists():
@@ -31,7 +31,7 @@ def parse_input_xlsx(xlsx_path: str | Path, sheet: str = "加工单") -> dict:
     allowed = editable_cells()
     for row in ws.iter_rows():
         for c in row:
-            if c.column >= 33 and c.value is not None:
+            if c.column >= 35 and c.value is not None:
                 # 只取真实的人工输入格，跳过固定标签/标题/单位/系数
                 if allowed is not None and c.coordinate not in allowed:
                     continue

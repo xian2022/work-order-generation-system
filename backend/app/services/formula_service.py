@@ -15,7 +15,7 @@ from sqlalchemy.orm import Session
 
 from ..config import DATA_DIR
 from ..engine.lexer import tokenize, TokenType
-from ..engine.parser import parse, extract_refs, ParseError
+from ..engine.parser import parse, extract_refs, ParseError, _col_letters
 from ..engine.evaluator import RuleDef, EvalContext, evaluate_all, EvalError
 from .calc_service import get_current_version, parse_version, static_values, field_index
 from typing import Optional
@@ -273,7 +273,12 @@ def build_tree() -> dict:
 
 
 def _known_cells() -> set[str]:
-    return set(_cell_semantic_map()) | set(static_values())
+    """已命名单元格 + 固定文本 + 新版加工单使用范围内的空白格（Excel 允许引用空格）。"""
+    known = set(_cell_semantic_map()) | set(static_values())
+    for col in range(2, 71):      # B:BR
+        for row in range(1, 50):  # 1..49
+            known.add(f"{_col_letters(col)}{row}")
+    return known
 
 
 def validate(db: Session, target_cell: str, expr: str) -> dict:

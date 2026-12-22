@@ -33,7 +33,7 @@ DB_PATH = DATA_DIR / "app.db"
 OUTPUT_TEMPLATE = TEMPLATE_DIR / "加工单输出模板.xlsx"      # 手工从新表删 AG:BI 制作
 
 # 源表：用于数据源导入、回归测试（用户本机路径，打包后此功能不可用时自动跳过）
-SOURCE_XLSX = Path(r"D:\xwechat_files\wxid_wzt28p636i4721_f42f\msg\file\2026-12\改进（计算）.xlsx")
+SOURCE_XLSX = Path(r"D:\文档\Desktop\加工计算单.xlsx")
 
 EXCEL_OUTPUT_DIR = DATA_DIR / "output"
 EXCEL_OUTPUT_DIR.mkdir(exist_ok=True)

@@ -52,6 +52,20 @@ def tokenize(formula: str) -> list[Token]:
     s = formula.strip()
     if s.startswith("="):
         s = s[1:]
+    # Excel 365 隐式交集运算符 @（如 @IFERROR(...)）：仅剥离字符串外的 @
+    if "@" in s:
+        buf, quote = [], None
+        for ch in s:
+            if quote:
+                buf.append(ch)
+                if ch == quote:
+                    quote = None
+            elif ch in ('"', "'"):
+                quote = ch
+                buf.append(ch)
+            elif ch != "@":
+                buf.append(ch)
+        s = "".join(buf)
     tokens: list[Token] = []
     i = 0
     n = len(s)
