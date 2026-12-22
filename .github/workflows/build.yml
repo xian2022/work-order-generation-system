@@ -21,6 +21,8 @@ jobs:
   build:
     name: 打包 (${{ matrix.os }})
     runs-on: ${{ matrix.os }}
+    timeout-minutes: 45
+    continue-on-error: ${{ matrix.os == 'macos-latest' }}   # macOS runner 常被取消，不阻断整体发布
     strategy:
       fail-fast: false
       matrix:
@@ -74,7 +76,8 @@ jobs:
   release:
     name: 发布 Release
     needs: build
-    if: startsWith(github.ref, 'refs/tags/v') || inputs.tag != ''
+    # 任一平台失败/被取消也照常发布已有平台产物
+    if: always() && (startsWith(github.ref, 'refs/tags/v') || inputs.tag != '')
     runs-on: ubuntu-latest
     steps:
       - name: 确定发布标签
@@ -103,24 +106,33 @@ jobs:
             fi
           done
           ls -lh release/
+          {
+            echo "三平台免安装可执行程序，下载对应平台 zip 解压即可运行。"
+            echo
+            echo "| 平台 | 文件 |"
+            echo "|---|---|"
+            for plat in windows linux macos; do
+              if [ -f "release/jiagongdan-${plat}.zip" ]; then
+                case $plat in
+                  windows) pname="Windows" ;;
+                  linux) pname="Linux" ;;
+                  macos) pname="macOS" ;;
+                esac
+                echo "| $pname | jiagongdan-${plat}.zip |"
+              fi
+            done
+            echo
+            echo "双击 exe 即弹出软件窗口（pywebview 内嵌页面），无需浏览器、无 cmd 窗口、无需安装 Python/Node。"
+            echo "首次运行会在 exe 同级生成 data/（数据库）与 templates/（模板）；启动异常见同级 error.log，日常日志见 run.log。"
+          } > release/release_notes.md
+          cat release/release_notes.md
 
       - name: 创建 Release 并上传
         uses: softprops/action-gh-release@v2
         with:
           tag_name: ${{ steps.tag.outputs.name }}
           name: 加工单生成系统 ${{ steps.tag.outputs.name }}
-          body: |
-            三平台免安装可执行程序，下载对应平台 zip 解压即可运行。
-
-            | 平台 | 文件 |
-            |---|---|
-            | Windows | jiagongdan-windows.zip |
-            | Linux | jiagongdan-linux.zip |
-            | macOS | jiagongdan-macos.zip |
-
-            双击 exe 即弹出软件窗口（pywebview 内嵌页面），无需浏览器、无 cmd 窗口、
-            无需安装 Python/Node。首次运行会在 exe 同级生成 `data/`（数据库）与
-            `templates/`（模板）；启动异常见同级 `error.log`，日常日志见 `run.log`。
+          body_path: release/release_notes.md
           files: release/jiagongdan-*.zip
           draft: false
           prerelease: false
