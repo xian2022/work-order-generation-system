@@ -98,6 +98,40 @@ def export_excel(values: dict, inputs: Optional[dict] = None, filename: str = ""
     return out
 
 
+def export_excel_to(values: dict, inputs: Optional[dict] = None, target_path: str = "") -> Path:
+    """直接保存到用户指定的绝对路径（桌面版「另存为」）。
+
+    与 export_excel 的区别：不落到服务端临时目录，而是写到用户自己挑的文件夹，
+    避免用户找不到下载到哪儿去了。
+    """
+    if not target_path:
+        raise ValueError("未指定保存路径")
+    target = Path(target_path).expanduser()
+    if not target.is_absolute():
+        raise ValueError("保存路径必须是绝对路径")
+    if target.suffix.lower() != ".xlsx":
+        target = target.with_suffix(".xlsx")
+    parent = target.parent
+    if not parent.exists():
+        raise ValueError(f"目标文件夹不存在：{parent}")
+    if not parent.is_dir():
+        raise ValueError(f"目标路径不是文件夹：{parent}")
+    if target.exists():
+        try:
+            with open(target, "ab"):
+                pass
+        except PermissionError:
+            raise ValueError(f"目标文件被占用，请先关闭它再导出：{target}")
+    wb, ws, written, direct = _fill_workbook(values, inputs)
+    try:
+        wb.save(target)
+    except PermissionError:
+        raise ValueError(f"没有写入权限：{target}")
+    except OSError as e:
+        raise ValueError(f"保存失败：{e}")
+    return target
+
+
 # ---------------- 在线预览 ----------------
 
 def _fmt_value(v, number_format: str = "General") -> str:

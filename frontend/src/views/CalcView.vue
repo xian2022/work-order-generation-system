@@ -10,9 +10,11 @@
       <el-button @click="doPreview" :disabled="!hasResult">
         <el-icon><View /></el-icon> 预览 Excel
       </el-button>
-      <el-button @click="doExport" :disabled="!hasResult">
-        <el-icon><Upload /></el-icon> 导出 Excel
-      </el-button>
+      <el-tooltip content="桌面版会弹出保存对话框，自己选保存目录；保存后会显示文件完整路径" placement="bottom">
+        <el-button @click="doExport" :disabled="!hasResult">
+          <el-icon><Upload /></el-icon> 导出 Excel
+        </el-button>
+      </el-tooltip>
       <el-button @click="saveDialog = true">
         <el-icon><Select /></el-icon> 保存单据
       </el-button>
@@ -22,7 +24,7 @@
           <el-button><el-icon><Download /></el-icon> 导入数据源</el-button>
         </el-upload>
       </el-tooltip>
-      <el-tooltip content="下载官方同版式空白录入模板（含 225 条公式），填写后可点「导入数据源」回填" placement="bottom">
+      <el-tooltip content="下载官方同版式空白录入模板（含 225 条公式），桌面版可自选保存目录" placement="bottom">
         <el-button @click="downloadInputTemplate">
           <el-icon><Document /></el-icon> 录入模板
         </el-button>
@@ -164,6 +166,8 @@ import { ref, reactive, computed, onMounted } from 'vue'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Cpu, Document, Download, Select, Upload, RefreshLeft, View } from '@element-plus/icons-vue'
 import api, { downloadBlob } from '../api'
+import { saveWithDialog } from '../utils/save'
+import { blobToBase64, stampedName } from '../utils/desktop'
 import DictSelect from '../components/DictSelect.vue'
 
 interface Field {
@@ -329,13 +333,21 @@ async function doCalculate() {
 }
 
 async function doExport() {
+  // 桌面版：弹「另存为」对话框，用户自己选保存目录，后端直接写到该路径
+  const { handled } = await saveWithDialog(stampedName('加工单'), async (path) => {
+    const res = await api.post('/export/save-as', { values: results.value, inputs: form, path })
+    return res.data
+  })
+  if (handled) return
+
+  // 浏览器版：走浏览器下载
   try {
     const res = await api.post('/export', { values: results.value, inputs: form, filename: '' }, { responseType: 'blob' })
     const cd = res.headers['content-disposition'] || ''
     const m = cd.match(/filename="?([^";]+)"?/)
     const name = m ? decodeURIComponent(m[1]) : '加工单.xlsx'
     downloadBlob(res.data, name)
-    ElMessage.success('已导出 Excel')
+    ElMessage.success('已导出 Excel，文件在浏览器的默认下载目录')
   } catch (e: any) {
     ElMessage.error(e.response?.data?.detail || e.message)
   }
@@ -356,6 +368,15 @@ async function doPreview() {
 }
 
 async function downloadInputTemplate() {
+  // 桌面版：另存为到用户指定目录
+  const { handled } = await saveWithDialog('加工单录入模板.xlsx', async (path) => {
+    const res = await api.get('/import/template', { responseType: 'blob' })
+    const b64 = await blobToBase64(res.data)
+    const out = await api.post('/files/save-as', { path, content_b64: b64 })
+    return out.data
+  })
+  if (handled) return
+
   try {
     const res = await api.get('/import/template', { responseType: 'blob' })
     const cd = res.headers['content-disposition'] || ''

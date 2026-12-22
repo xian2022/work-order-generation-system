@@ -3,7 +3,7 @@
     <el-aside width="200px" class="sidebar">
       <div class="brand">
         <div class="brand-title">加工单计算系统</div>
-        <div class="brand-ver">v0.7 · 自用版</div>
+        <div class="brand-ver">v1.0.0 · 自用版</div>
       </div>
       <el-menu
         :default-active="$route.path"
@@ -58,4 +58,6 @@ body { font-family: -apple-system, "Segoe UI", "Microsoft YaHei", sans-serif; }
 .page-title { font-size: 20px; font-weight: 600; color: #1f2733; margin: 0 0 4px; }
 .page-desc { color: #8a94a6; font-size: 13px; margin: 0 0 20px; }
 .card { background: #fff; border-radius: 10px; padding: 20px; box-shadow: 0 1px 4px rgba(20,30,50,.06); margin-bottom: 18px; }
+/* 保存成功提示里的完整路径需要换行显示 */
+.save-ok-box .el-message-box__message { white-space: pre-wrap; word-break: break-all; font-size: 13px; }
 </style>

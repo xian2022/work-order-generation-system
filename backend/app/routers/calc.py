@@ -49,6 +49,58 @@ def export_excel(req: ExportRequest):
     )
 
 
+@router.get("/export/default-dir")
+def export_default_dir():
+    """默认保存目录（程序同级 output 文件夹），用于保存对话框不可用时的兜底。"""
+    from ..config import EXCEL_OUTPUT_DIR
+    EXCEL_OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
+    return {"dir": str(EXCEL_OUTPUT_DIR)}
+
+
+class SaveAsRequest(BaseModel):
+    inputs: dict[str, Any] = {}
+    values: dict[str, Any]
+    path: str
+
+
+@router.post("/export/save-as")
+def export_save_as(req: SaveAsRequest):
+    """桌面版「另存为」：把加工单直接写入用户自己选择的路径。"""
+    try:
+        path = export_service.export_excel_to(req.values, req.inputs, req.path)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"ok": True, "path": str(path), "name": path.name, "folder": str(path.parent)}
+
+
+class SaveFileRequest(BaseModel):
+    path: str
+    content_b64: str = ""
+
+
+@router.post("/files/save-as")
+def save_file_as(req: SaveFileRequest):
+    """把已有文件内容（base64）写到用户选择的路径，用于模板等静态文件另存。"""
+    import base64
+    from pathlib import Path
+    try:
+        if not req.path:
+            raise ValueError("未指定保存路径")
+        target = Path(req.path).expanduser()
+        if not target.is_absolute():
+            raise ValueError("保存路径必须是绝对路径")
+        if not target.parent.exists():
+            raise ValueError(f"目标文件夹不存在：{target.parent}")
+        try:
+            data = base64.b64decode(req.content_b64 or "")
+        except Exception:
+            raise ValueError("文件内容编码错误")
+        target.write_bytes(data)
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return {"ok": True, "path": str(target), "name": target.name, "folder": str(target.parent)}
+
+
 class PreviewRequest(BaseModel):
     inputs: dict[str, Any] = {}
     values: dict[str, Any]

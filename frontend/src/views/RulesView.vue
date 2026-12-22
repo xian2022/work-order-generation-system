@@ -199,6 +199,8 @@ import { useRouter } from 'vue-router'
 import { ElMessage, ElMessageBox } from 'element-plus'
 import { Clock, Coin, Document, Plus, Upload } from '@element-plus/icons-vue'
 import api, { downloadBlob } from '../api'
+import { saveWithDialog } from '../utils/save'
+import { blobToBase64 } from '../utils/desktop'
 import FormulaTokenEditor from '../components/FormulaTokenEditor.vue'
 import IfVisualEditor from '../components/IfVisualEditor.vue'
 
@@ -315,6 +317,15 @@ async function saveNewVersion() {
 }
 
 async function downloadFormulaTemplate() {
+  // 桌面版：另存为到用户指定目录
+  const { handled } = await saveWithDialog('加工单公式模板.xlsx', async (path) => {
+    const res = await api.get('/rules/import/template', { responseType: 'blob' })
+    const b64 = await blobToBase64(res.data)
+    const out = await api.post('/files/save-as', { path, content_b64: b64 })
+    return out.data
+  })
+  if (handled) return
+
   try {
     const res = await api.get('/rules/import/template', { responseType: 'blob' })
     const cd = res.headers['content-disposition'] || ''
