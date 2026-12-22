@@ -5,11 +5,22 @@
 
     <div class="card">
       <el-row :gutter="10" align="middle">
-        <el-col :span="14">
+        <el-col :span="11">
           <el-tag type="primary" effect="dark">当前 v{{ version?.version_no }}</el-tag>
           <span class="tip">{{ version?.note }}</span>
         </el-col>
-        <el-col :span="10" style="text-align:right">
+        <el-col :span="13" style="text-align:right">
+          <el-tooltip content="下载官方公式模板（含 225 条公式与示例输入），改完公式后再导入" placement="bottom">
+            <el-button @click="downloadFormulaTemplate" style="margin-right:8px">
+              <el-icon><Document /></el-icon> 公式模板
+            </el-button>
+          </el-tooltip>
+          <el-tooltip content="上传基于官方模板修改过公式的 Excel，先校验版式再解析差异、校验并升级版本" placement="bottom">
+            <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onRuleImportFile"
+                       style="display:inline-block;margin-right:8px">
+              <el-button :loading="importParsing"><el-icon><Upload /></el-icon> 导入 Excel 公式</el-button>
+            </el-upload>
+          </el-tooltip>
           <el-button @click="goFormulaVersions"><el-icon><Clock /></el-icon> 公式版本</el-button>
           <el-button @click="goCoeffVersions"><el-icon><Coin /></el-icon> 系数版本</el-button>
           <el-button type="primary" @click="saveNewVersion"><el-icon><Plus /></el-icon> 保存为新版本</el-button>
@@ -91,15 +102,103 @@
         <el-button type="primary" @click="applyEdit">应用修改</el-button>
       </template>
     </el-dialog>
+
+    <!-- Excel 公式导入预览 -->
+    <el-dialog v-model="importDialog" title="导入 Excel 公式 · 差异预览" width="1060px" top="4vh">
+      <template v-if="importInfo">
+        <el-alert type="info" :closable="false" show-icon style="margin-bottom: 12px">
+          <template #title>解析自 {{ importInfo.filename }}（基于当前 v{{ importInfo.base_version }}）</template>
+          <template #default>
+            仅提取当前 225 条规则格中有变化的公式，校验语法、引用与循环依赖；确认后保存为<strong>新的全局版本</strong>，历史版本完整保留。
+            支持同步 Excel 中改动的系数格。
+          </template>
+        </el-alert>
+
+        <div class="import-stats">
+          <el-tag :type="importInfo.change_count ? 'warning' : 'info'">公式变更 {{ importInfo.change_count }} 条</el-tag>
+          <el-tag v-if="importInfo.error_count" type="danger">校验未通过 {{ importInfo.error_count }} 条</el-tag>
+          <el-tag v-else-if="importInfo.change_count" type="success">校验全部通过</el-tag>
+          <el-tag v-if="importInfo.coeff_changes?.length" type="warning">系数变更 {{ importInfo.coeff_changes.length }} 项</el-tag>
+        </div>
+
+        <el-alert v-if="importInfo.error_count" type="error" :closable="false" show-icon
+                  :title="`有 ${importInfo.error_count} 条公式未通过校验，请修正 Excel 后重新上传，暂不能升级版本`"
+                  style="margin-bottom: 12px" />
+
+        <el-table v-if="importInfo.change_count" :data="importInfo.changes" height="360" size="small" border>
+          <el-table-column label="输出属性" width="190" fixed>
+            <template #default="{ row }">
+              <div class="out-label">{{ row.label }}</div>
+              <div class="out-key">{{ row.cell }}</div>
+            </template>
+          </el-table-column>
+          <el-table-column label="原计算逻辑（语义）" min-width="260">
+            <template #default="{ row }"><div class="expr-muted">{{ row.old_semantic }}</div></template>
+          </el-table-column>
+          <el-table-column label="新计算逻辑（语义）" min-width="280">
+            <template #default="{ row }">
+              <el-tooltip :content="row.new_expr" placement="top">
+                <div class="expr-new">{{ row.new_semantic }}</div>
+              </el-tooltip>
+            </template>
+          </el-table-column>
+          <el-table-column label="校验" width="180" fixed="right">
+            <template #default="{ row }">
+              <el-tag v-if="row.ok" size="small" type="success">通过</el-tag>
+              <el-tooltip v-else :content="row.errors.join('；')" placement="top">
+                <el-tag size="small" type="danger">错误</el-tag>
+              </el-tooltip>
+            </template>
+          </el-table-column>
+        </el-table>
+        <el-empty v-else description="公式与当前版本一致，没有变化" :image-size="60" />
+
+        <div v-if="importInfo.coeff_changes?.length" class="import-extra">
+          <div class="extra-title">
+            系数变化
+            <el-checkbox v-model="syncCoeffs">一并同步到新版本</el-checkbox>
+          </div>
+          <el-table :data="importInfo.coeff_changes" size="small" border>
+            <el-table-column prop="cell" label="单元格" width="100" />
+            <el-table-column prop="label" label="系数" min-width="180" />
+            <el-table-column prop="old" label="原值" width="120" />
+            <el-table-column prop="new" label="新值" width="120" />
+          </el-table>
+        </div>
+
+        <div v-if="importInfo.warnings?.length" class="extra-tip">
+          {{ importInfo.warnings.join('；') }}
+        </div>
+
+        <div v-if="importInfo.removed?.length || importInfo.added?.length" class="extra-tip">
+          检测到 {{ importInfo.removed?.length || 0 }} 个规则格在 Excel 中不再是公式、
+          {{ importInfo.added?.length || 0 }} 个新增公式格；为安全起见本次不自动增删规则，仅处理已有 225 条规则格的内容变更。
+        </div>
+
+        <el-form label-width="90px" style="margin-top: 14px">
+          <el-form-item label="版本备注">
+            <el-input v-model="importNote" placeholder="留空则自动生成：导入 Excel 公式升级" />
+          </el-form-item>
+        </el-form>
+      </template>
+      <template #footer>
+        <el-button @click="importDialog = false">取消</el-button>
+        <el-button type="primary" :loading="importApplying"
+                   :disabled="!importInfo || (importInfo.error_count > 0) || (!importInfo.change_count && (!importInfo.coeff_changes?.length || !syncCoeffs))"
+                   @click="applyRuleImport">
+          确认升级为新版本
+        </el-button>
+      </template>
+    </el-dialog>
   </div>
 </template>
 
 <script setup lang="ts">
 import { ref, computed, onMounted } from 'vue'
 import { useRouter } from 'vue-router'
-import { ElMessage } from 'element-plus'
-import { Clock, Coin, Plus } from '@element-plus/icons-vue'
-import api from '../api'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Clock, Coin, Document, Plus, Upload } from '@element-plus/icons-vue'
+import api, { downloadBlob } from '../api'
 import FormulaTokenEditor from '../components/FormulaTokenEditor.vue'
 import IfVisualEditor from '../components/IfVisualEditor.vue'
 
@@ -115,6 +214,12 @@ const editExpr = ref('')
 const dirty = ref(false)
 const editMode = ref('token')
 const formulaTree = ref<any[]>([])
+const importDialog = ref(false)
+const importParsing = ref(false)
+const importApplying = ref(false)
+const importInfo = ref<any>(null)
+const importNote = ref('')
+const syncCoeffs = ref(true)
 
 const filteredRules = computed(() => {
   let list = editedRules.value
@@ -209,6 +314,66 @@ async function saveNewVersion() {
   }
 }
 
+async function downloadFormulaTemplate() {
+  try {
+    const res = await api.get('/rules/import/template', { responseType: 'blob' })
+    const cd = res.headers['content-disposition'] || ''
+    const m = cd.match(/filename\*=UTF-8''([^;]+)/)
+    const name = m ? decodeURIComponent(m[1]) : '加工单公式模板.xlsx'
+    downloadBlob(res.data, name)
+    ElMessage.success('已下载官方公式模板，改完公式后可点「导入 Excel 公式」')
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  }
+}
+
+async function onRuleImportFile(uploadFile: any) {
+  importParsing.value = true
+  try {
+    const fd = new FormData()
+    fd.append('file', uploadFile.raw)
+    const res = await api.post('/rules/import/parse', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
+    importInfo.value = res.data
+    importNote.value = ''
+    syncCoeffs.value = true
+    importDialog.value = true
+    if (!res.data.change_count && !res.data.coeff_changes?.length) {
+      ElMessage.info('公式与当前版本一致，无需升级')
+    }
+  } catch (e: any) {
+    const detail = e.response?.data?.detail || e.message
+    if (typeof detail === 'string' && detail.includes('\n')) {
+      ElMessageBox.alert(detail, 'Excel 格式校验未通过', {
+        confirmButtonText: '知道了',
+        customStyle: { whiteSpace: 'pre-wrap' },
+      })
+    } else {
+      ElMessage.error(detail)
+    }
+  } finally {
+    importParsing.value = false
+  }
+}
+
+async function applyRuleImport() {
+  if (!importInfo.value) return
+  importApplying.value = true
+  try {
+    const res = await api.post('/rules/import/apply', {
+      token: importInfo.value.token,
+      note: importNote.value,
+      sync_coeffs: syncCoeffs.value,
+    })
+    importDialog.value = false
+    ElMessage.success(`已升级为 v${res.data.version_no}，应用 ${res.data.change_count} 条公式变更`)
+    await load()
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  } finally {
+    importApplying.value = false
+  }
+}
+
 function goFormulaVersions() { router.push('/formula-versions') }
 function goCoeffVersions() { router.push('/coeff-versions') }
 </script>
@@ -235,4 +400,10 @@ function goCoeffVersions() { router.push('/coeff-versions') }
 .edit-tip { color:#e6a23c;font-size:12px;margin-top:10px; }
 .mono-inline { font-family: ui-monospace, Menlo, Consolas, monospace; color:#6b7688; }
 .edit-tabs :deep(.el-tabs__content) { overflow: visible; }
+.import-stats { display:flex; gap:8px; margin-bottom:12px; }
+.expr-muted { color:#9aa3b2; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12px; line-height:1.5; }
+.expr-new { color:#1f6feb; font-family: ui-monospace, Menlo, Consolas, monospace; font-size:12px; line-height:1.5; cursor:help; }
+.import-extra { margin-top:14px; }
+.extra-title { font-weight:600; color:#2b3446; font-size:13px; margin-bottom:8px; display:flex; align-items:center; gap:14px; }
+.extra-tip { margin-top:10px; font-size:12px; color:#e6a23c; }
 </style>

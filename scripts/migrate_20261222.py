@@ -197,7 +197,92 @@ def main():
         "density_table": density_table,
     }
 
-    # 4) 录入字段
+    # 4) 录入字段（subgroup 仅用于前端展示归类，不改变 key / group / cell）
+    # subgroup 仅用于前端展示归类，不改变 key / group / cell
+    _sub_orders = {
+        "基本信息": ["订单信息", "订货数量", "导体规格", "分盘1", "分盘2"],
+        "挤压工序": ["内控公差", "客户公差", "首轮", "次轮", "末轮", "性能指标", "盘具", "特殊性说明"],
+        "漆包工序": ["缩醛漆膜", "自粘漆膜", "外形尺寸", "性能指标", "合盘参数", "首轮", "次轮", "末轮", "盘具", "特殊性说明"],
+        "换位导线": ["最内层", "中间层", "中间层2", "最外层", "中间衬纸", "绕包方向", "成品尺寸",
+                     "尺寸偏差", "纸绝缘", "性能指标", "分盘1", "分盘2", "分盘3", "盘具", "特殊性说明"],
+    }
+    _perf = {"屈服强度符号", "屈服强度", "电阻率符号", "电阻率", "伸长率符号", "伸长率"}
+
+    def _subgroup(group: str, label: str) -> str:
+        if group == "基本信息":
+            if label.startswith("分盘1-"):
+                return "分盘1"
+            if label.startswith("分盘2-"):
+                return "分盘2"
+            if label in {"型号", "纸绝缘", "导体a", "导体b", "根数"}:
+                return "导体规格"
+            if label in {"订货重量", "订货长度"}:
+                return "订货数量"
+            return "订单信息"
+        if group == "挤压工序":
+            if label.startswith("内控-"):
+                return "内控公差"
+            if label.startswith("客户-"):
+                return "客户公差"
+            if "首轮" in label:
+                return "首轮"
+            if "次轮" in label:
+                return "次轮"
+            if "末轮" in label:
+                return "末轮"
+            if label in _perf:
+                return "性能指标"
+            if label == "挤压盘具":
+                return "盘具"
+            if label == "特殊性说明":
+                return "特殊性说明"
+        if group == "漆包工序":
+            if label.startswith("缩醛"):
+                return "缩醛漆膜"
+            if label.startswith("自粘"):
+                return "自粘漆膜"
+            if label.startswith("外形"):
+                return "外形尺寸"
+            if label in _perf:
+                return "性能指标"
+            if label in {"合盘次数", "首轮每盘+", "次轮每盘+"}:
+                return "合盘参数"
+            if "首轮" in label:
+                return "首轮"
+            if "次轮" in label:
+                return "次轮"
+            if "末轮" in label:
+                return "末轮"
+            if label == "漆包盘具":
+                return "盘具"
+            if label == "特殊性说明":
+                return "特殊性说明"
+        if group == "换位导线":
+            for layer in ("最内层", "中间层2", "中间层", "最外层", "中间衬纸"):
+                if label.startswith(layer + "-"):
+                    return layer
+            if label == "绕包方向":
+                return "绕包方向"
+            if label in {"成品高度H", "成品宽度W", "换位节距"}:
+                return "成品尺寸"
+            if label in {"高度偏差-", "高度偏差+", "宽度偏差-", "宽度偏差+"}:
+                return "尺寸偏差"
+            if label.startswith("纸绝缘"):
+                return "纸绝缘"
+            if label in {"屈服强度", "电阻率", "伸长率"}:
+                return "性能指标"
+            if label.startswith("分盘1"):
+                return "分盘1"
+            if label.startswith("分盘2"):
+                return "分盘2"
+            if label.startswith("分盘3"):
+                return "分盘3"
+            if label in {"内径", "外径", "换位导线盘具"}:
+                return "盘具"
+            if label == "特殊性说明":
+                return "特殊性说明"
+        raise ValueError(f"未归类录入字段: {group}.{label}")
+
     field_meta = []
     for cell, (group, label, dict_type, multiline) in INPUT_SPECS.items():
         c = sf[cell]
@@ -206,11 +291,18 @@ def main():
             "cell": cell,
             "label": label,
             "group": group,
+            "subgroup": _subgroup(group, label),
             "dictType": dict_type,
             "value": c.value,
             "numberFormat": c.number_format,
             "multiline": multiline,
         })
+    grouped = []
+    for group, sub_order in _sub_orders.items():
+        grp = [f for f in field_meta if f["group"] == group]
+        grp.sort(key=lambda f: sub_order.index(f["subgroup"]))
+        grouped.extend(grp)
+    field_meta = grouped
     keys = [f["key"] for f in field_meta]
     assert len(keys) == len(set(keys)), "输入 key 重复"
     assert not (set(f["cell"] for f in field_meta) & rule_cells), "输入与规则格冲突"

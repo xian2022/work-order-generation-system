@@ -17,9 +17,16 @@
         <el-icon><Select /></el-icon> 保存单据
       </el-button>
       <el-divider direction="vertical" />
-      <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onImportFile">
-        <el-button><el-icon><Download /></el-icon> 导入数据源</el-button>
-      </el-upload>
+      <el-tooltip content="回填历史数据：先校验是否官方模板版式，再读取右侧 AI:BI 的 129 个人工输入格，覆盖当前录入并自动重算" placement="bottom">
+        <el-upload :auto-upload="false" :show-file-list="false" accept=".xlsx" :on-change="onImportFile">
+          <el-button><el-icon><Download /></el-icon> 导入数据源</el-button>
+        </el-upload>
+      </el-tooltip>
+      <el-tooltip content="下载官方同版式空白录入模板（含 225 条公式），填写后可点「导入数据源」回填" placement="bottom">
+        <el-button @click="downloadInputTemplate">
+          <el-icon><Document /></el-icon> 录入模板
+        </el-button>
+      </el-tooltip>
       <el-button v-if="backup" @click="undoImport" type="warning" plain>
         <el-icon><RefreshLeft /></el-icon> 撤销导入
       </el-button>
@@ -35,35 +42,38 @@
       <el-collapse v-model="openGroups">
         <el-collapse-item v-for="g in groupedFields" :key="g.name" :name="g.name">
           <template #title>
-            <span class="group-title">{{ g.name }} <el-tag size="small" type="info">{{ g.fields.length }} 项</el-tag></span>
+            <span class="group-title">{{ g.name }} <el-tag size="small" type="info">{{ g.total }} 项</el-tag></span>
           </template>
-          <el-row :gutter="12" class="field-grid">
-            <el-col v-for="f in g.fields" :key="f.cell" :xs="24" :sm="12" :md="8"
-                    :lg="f.multiline ? 12 : 6" :xl="f.multiline ? 8 : 4">
-              <div class="field-item" :class="{ wide: f.multiline }">
-                <div class="field-label">{{ f.label }}</div>
-                <DictSelect
-                  v-if="f.dictType"
-                  :dict-type="f.dictType"
-                  v-model="form[f.group][f.label]"
-                  :placeholder="'请输入' + f.label"
-                />
-                <el-input
-                  v-else-if="f.multiline"
-                  v-model="form[f.group][f.label]"
-                  type="textarea"
-                  :rows="3"
-                  :placeholder="'请输入' + f.label"
-                />
-                <el-input
-                  v-else
-                  v-model="form[f.group][f.label]"
-                  :placeholder="'请输入' + f.label"
-                  clearable
-                />
-              </div>
-            </el-col>
-          </el-row>
+          <div v-for="sub in g.sections" :key="sub.name" class="sub-section">
+            <div v-if="sub.name" class="sub-title">{{ sub.name }} <span class="sub-count">{{ sub.fields.length }} 项</span></div>
+            <el-row :gutter="12" class="field-grid">
+              <el-col v-for="f in sub.fields" :key="f.cell" :xs="24" :sm="12" :md="8"
+                      :lg="f.multiline ? 12 : 6" :xl="f.multiline ? 8 : 4">
+                <div class="field-item" :class="{ wide: f.multiline }">
+                  <div class="field-label">{{ f.label }}</div>
+                  <DictSelect
+                    v-if="f.dictType"
+                    :dict-type="f.dictType"
+                    v-model="form[f.group][f.label]"
+                    :placeholder="'请输入' + f.label"
+                  />
+                  <el-input
+                    v-else-if="f.multiline"
+                    v-model="form[f.group][f.label]"
+                    type="textarea"
+                    :rows="3"
+                    :placeholder="'请输入' + f.label"
+                  />
+                  <el-input
+                    v-else
+                    v-model="form[f.group][f.label]"
+                    :placeholder="'请输入' + f.label"
+                    clearable
+                  />
+                </div>
+              </el-col>
+            </el-row>
+          </div>
         </el-collapse-item>
       </el-collapse>
     </div>
@@ -105,8 +115,21 @@
     </el-dialog>
 
     <!-- 导入预览 -->
-    <el-dialog v-model="importDialog" title="数据源导入预览" width="680px">
-      <p class="page-desc">仅导入人工输入字段（{{ importInputs.length }} 项），不读取任何计算结果。确认后将<strong>备份当前录入并覆盖</strong>。</p>
+    <el-dialog v-model="importDialog" title="数据源导入预览" width="760px">
+      <el-alert type="info" :closable="false" show-icon style="margin-bottom: 12px">
+        <template #title>这是「历史数据回填」，不是导入本系统导出的成品单</template>
+        <template #default>
+          上传前会先校验 Excel 是否符合官方模板版式（表头、公式格、输入格、系数格）。校验通过后，
+          只读取右侧 AI:BI 的 129 个人工输入格，按单元格位置匹配，不读取公式与计算结果。
+          确认后会<strong>备份当前录入并覆盖</strong>，然后自动重新计算，可随时点「撤销导入」恢复。
+          本系统导出的成品加工单不含输入区，不能用于导入。
+        </template>
+      </el-alert>
+      <div class="import-head">
+        <span>文件：{{ importFilename }}</span>
+        <span>识别到 {{ importInputs.length }} / {{ importTotal }} 项</span>
+        <el-button link type="primary" @click="downloadInputTemplate">下载空白录入模板</el-button>
+      </div>
       <el-table :data="importPreviewRows" height="320" size="small" border>
         <el-table-column prop="group" label="分组" width="110" />
         <el-table-column prop="label" label="字段" width="180" />
@@ -138,13 +161,13 @@
 
 <script setup lang="ts">
 import { ref, reactive, computed, onMounted } from 'vue'
-import { ElMessage } from 'element-plus'
-import { Cpu, Download, Select, Upload, RefreshLeft, View } from '@element-plus/icons-vue'
+import { ElMessage, ElMessageBox } from 'element-plus'
+import { Cpu, Document, Download, Select, Upload, RefreshLeft, View } from '@element-plus/icons-vue'
 import api, { downloadBlob } from '../api'
 import DictSelect from '../components/DictSelect.vue'
 
 interface Field {
-  key: string; cell: string; label: string; group: string
+  key: string; cell: string; label: string; group: string; subgroup?: string
   dictType: string | null; value: any; numberFormat: string; multiline?: boolean
 }
 interface OutputField {
@@ -170,7 +193,8 @@ const previewLoading = ref(false)
 const backup = ref<Record<string, Record<string, any>> | null>(null)
 const importDialog = ref(false)
 const importInputs = ref<Record<string, any>>({})
-const importFile = ref<File | null>(null)
+const importFilename = ref('')
+const importTotal = ref(129)
 
 const saveDialog = ref(false)
 const saveMeta = reactive({ customer: '', project: '', contract_no: '', product_model: '', transformer_model: '', note: '' })
@@ -191,7 +215,21 @@ const groupedFields = computed(() => {
     if (!map[f.group]) { map[f.group] = []; order.push(f.group) }
     map[f.group].push(f)
   }
-  return order.map(name => ({ name, fields: map[name] }))
+  return order.map(name => {
+    const fields = map[name]
+    const subOrder: string[] = []
+    const subMap: Record<string, Field[]> = {}
+    for (const f of fields) {
+      const sub = f.subgroup || ''
+      if (!subMap[sub]) { subMap[sub] = []; subOrder.push(sub) }
+      subMap[sub].push(f)
+    }
+    return {
+      name,
+      total: fields.length,
+      sections: subOrder.map(sub => ({ name: sub, fields: subMap[sub] })),
+    }
+  })
 })
 
 const importPreviewRows = computed(() =>
@@ -317,16 +355,42 @@ async function doPreview() {
   }
 }
 
+async function downloadInputTemplate() {
+  try {
+    const res = await api.get('/import/template', { responseType: 'blob' })
+    const cd = res.headers['content-disposition'] || ''
+    const m = cd.match(/filename\*=UTF-8''([^;]+)/)
+    const name = m ? decodeURIComponent(m[1]) : '加工单录入模板.xlsx'
+    downloadBlob(res.data, name)
+    ElMessage.success('已下载录入模板，填写后可点「导入数据源」回填')
+  } catch (e: any) {
+    ElMessage.error(e.response?.data?.detail || e.message)
+  }
+}
+
 async function onImportFile(uploadFile: any) {
-  importFile.value = uploadFile.raw
   try {
     const fd = new FormData()
     fd.append('file', uploadFile.raw)
     const res = await api.post('/import/parse', fd, { headers: { 'Content-Type': 'multipart/form-data' } })
+    importFilename.value = res.data.filename || ''
+    importTotal.value = res.data.total ?? 129
+    if (!res.data.count) {
+      ElMessage.warning(res.data.message || '未识别到录入项，请确认使用同版式的计算单文件')
+      return
+    }
     importInputs.value = res.data.inputs
     importDialog.value = true
   } catch (e: any) {
-    ElMessage.error(e.response?.data?.detail || e.message)
+    const detail = e.response?.data?.detail || e.message
+    if (typeof detail === 'string' && detail.includes('\n')) {
+      ElMessageBox.alert(detail, 'Excel 格式校验未通过', {
+        confirmButtonText: '知道了',
+        customStyle: { whiteSpace: 'pre-wrap' },
+      })
+    } else {
+      ElMessage.error(detail)
+    }
   }
 }
 
@@ -362,8 +426,14 @@ async function confirmSave() {
 .toolbar { margin-bottom: 16px; }
 .block { margin-bottom: 16px; }
 .ver-tip { color: #8a94a6; font-size: 13px; margin-left: 12px; }
+.import-head { display: flex; align-items: center; gap: 16px; font-size: 12px; color: #6b7280; margin-bottom: 8px; }
+.import-head .el-button { margin-left: auto; }
 .section-head { display: flex; justify-content: space-between; align-items: center; font-weight: 600; color: #2b3446; margin-bottom: 14px; }
 .group-title { font-weight: 600; }
+.sub-section { margin-bottom: 8px; }
+.sub-section:last-child { margin-bottom: 0; }
+.sub-title { font-size: 13px; font-weight: 600; color: #409eff; border-left: 3px solid #409eff; padding-left: 8px; margin: 8px 0 2px; }
+.sub-count { font-size: 11px; font-weight: 400; color: #9aa3b2; margin-left: 6px; }
 .field-grid { margin-top: 4px; }
 .field-item { padding: 6px 0; }
 .field-label { font-size: 12px; color: #6b7280; margin-bottom: 5px; line-height: 1.3; }

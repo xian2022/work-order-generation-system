@@ -8,7 +8,7 @@ from .database import init_db, SessionLocal
 from .routers import calc, data
 from .services.calc_service import init_database
 
-app = FastAPI(title="加工单计算系统", version="v0.7")
+app = FastAPI(title="加工单计算系统", version="1.0.0")
 
 app.add_middleware(
     CORSMiddleware,

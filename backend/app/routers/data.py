@@ -1,12 +1,14 @@
 """字典、单据、导入、规则 API。"""
 from __future__ import annotations
 from fastapi import APIRouter, Depends, HTTPException, UploadFile, File
+from fastapi.responses import FileResponse
+from urllib.parse import quote
 from pydantic import BaseModel
 from typing import Optional, Any
 from sqlalchemy.orm import Session
 from pathlib import Path
 from ..database import get_db
-from ..services import dict_service, order_service, import_service, rule_service, calc_service, formula_service
+from ..services import dict_service, order_service, import_service, rule_service, calc_service, formula_service, rule_import_service, excel_template_validator
 from ..config import DATA_DIR
 from ..models import RuleVersion, DictItem
 
@@ -131,18 +133,64 @@ class ImportPreview(BaseModel):
     inputs: dict[str, Any]
 
 
-@router.post("/import/parse")
-async def parse_import(file: UploadFile = File(...)):
-    """上传 xlsx，只解析 AG:BI 输入列。"""
+def _xlsx_download(path: Path, name: str) -> FileResponse:
+    return FileResponse(
+        path, media_type="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet",
+        headers={"Content-Disposition": f"attachment; filename*=UTF-8''{quote(name)}"},
+    )
+
+
+def _check_template(path: Path):
+    """统一版式校验：不符合官方模板直接拒绝导入。"""
+    res = excel_template_validator.validate_xlsx(path)
+    if not res["ok"]:
+        detail = "Excel 格式校验未通过，请下载官方模板修改后重试：\n" + "\n".join(
+            f"{i}. {e}" for i, e in enumerate(res["errors"], 1)
+        )
+        raise HTTPException(status_code=400, detail=detail)
+    return res
+
+
+@router.get("/import/template")
+def download_input_template():
+    """下载空白录入模板（与《加工计算单.xlsx》同版式，129 个输入格已清空）。"""
     try:
-        content = await file.read()
-        tmp = DATA_DIR / f"tmp_{file.filename}"
-        tmp.write_bytes(content)
-        inputs = import_service.parse_input_xlsx(tmp)
-        tmp.unlink(missing_ok=True)
+        tpl = import_service.input_template_path()
     except Exception as e:
         raise HTTPException(status_code=400, detail=str(e))
-    return {"filename": file.filename, "inputs": inputs, "count": len(inputs)}
+    return _xlsx_download(tpl, excel_template_validator.INPUT_TEMPLATE_NAME)
+
+
+@router.get("/rules/import/template")
+def download_formula_template():
+    """下载官方公式模板（含 225 条公式与示例输入），改完公式后导入升级版本。"""
+    try:
+        tpl = excel_template_validator.formula_template_path()
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    return _xlsx_download(tpl, excel_template_validator.FORMULA_TEMPLATE_NAME)
+
+
+@router.post("/import/parse")
+async def parse_import(file: UploadFile = File(...)):
+    """上传 xlsx，先做官方模板版式校验，再解析 AI:BI 人工输入格（共 129 项）。"""
+    import uuid
+    tmp = DATA_DIR / f"tmp_import_{uuid.uuid4().hex}.xlsx"
+    try:
+        content = await file.read()
+        tmp.write_bytes(content)
+        check = _check_template(tmp)
+        inputs = import_service.parse_input_xlsx(tmp)
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    finally:
+        tmp.unlink(missing_ok=True)
+    total = len(import_service.editable_cells() or {})
+    msg = "" if inputs else "模板校验通过，但人工输入区全为空，没有可导入的数据。"
+    return {"filename": file.filename, "inputs": inputs, "count": len(inputs),
+            "total": total, "message": msg, "warnings": check["warnings"]}
 
 
 @router.post("/import/calculate")
@@ -227,6 +275,40 @@ def save_version(req: VersionSave, db: Session = Depends(get_db)):
     except ValueError as e:
         raise HTTPException(status_code=400, detail=str(e))
     return {"id": v.id, "version_no": v.version_no}
+
+
+class RuleImportApply(BaseModel):
+    token: str
+    note: str = ""
+    sync_coeffs: bool = True
+
+
+@router.post("/rules/import/parse")
+async def parse_rules_import(file: UploadFile = File(...), db: Session = Depends(get_db)):
+    """上传修改过公式的 Excel，先做模板版式校验，再解析公式并与当前版本比对（不落库）。"""
+    import uuid
+    tmp = DATA_DIR / f"tmp_rules_{uuid.uuid4().hex}.xlsx"
+    try:
+        tmp.write_bytes(await file.read())
+        check = _check_template(tmp)
+        res = rule_import_service.parse_rules_xlsx(db, tmp, file.filename)
+        res["warnings"] = check["warnings"]
+        return res
+    except HTTPException:
+        raise
+    except Exception as e:
+        raise HTTPException(status_code=400, detail=str(e))
+    finally:
+        tmp.unlink(missing_ok=True)
+
+
+@router.post("/rules/import/apply")
+def apply_rules_import(req: RuleImportApply, db: Session = Depends(get_db)):
+    """确认把解析出的公式/系数升级保存为新全局版本。"""
+    try:
+        return rule_import_service.apply_import(db, req.token, req.note, req.sync_coeffs)
+    except ValueError as e:
+        raise HTTPException(status_code=400, detail=str(e))
 
 
 @router.post("/versions/{version_id}/rollback")

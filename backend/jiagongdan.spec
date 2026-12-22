@@ -14,9 +14,9 @@ datas = []
 # 随包资源：元数据 JSON + 输出模板 → 运行时释放到 _MEIPASS，首次运行复制到 exe 同级 data/
 for f in BACKEND.glob("data/*.json"):
     datas.append((str(f), "app_resources"))
-tpl = BACKEND / "templates" / "加工单输出模板.xlsx"
-if tpl.exists():
-    datas.append((str(tpl), "app_resources"))
+for tpl in (BACKEND / "templates").glob("*.xlsx"):
+    if not tpl.name.endswith(".bak.xlsx"):
+        datas.append((str(tpl), "app_resources"))
 # 前端构建产物 → _MEIPASS/frontend-dist
 fe_dist = ROOT / "frontend" / "dist"
 if not fe_dist.exists():
@@ -32,8 +32,9 @@ hiddenimports = [
     "uvicorn.lifespan", "uvicorn.lifespan.on",
     "app.routers.calc", "app.routers.data",
     "app.services.calc_service", "app.services.export_service",
-    "app.services.dict_service", "app.services.import_service",
-    "app.services.order_service", "app.services.rule_service",
+    "app.services.dict_service",
+    "app.services.order_service", "app.services.rule_service", "app.services.rule_import_service",
+    "app.services.excel_template_validator", "app.services.import_service",
     "app.services.semantic_service", "app.services.formula_service",
     "app.engine.lexer", "app.engine.parser", "app.engine.ast_nodes", "app.engine.evaluator",
     # pywebview 桌面窗口（Windows 走 WebView2）

@@ -118,8 +118,9 @@ jobs:
             | Linux | jiagongdan-linux.zip |
             | macOS | jiagongdan-macos.zip |
 
-            首次运行会在程序同级生成 data/（数据库）与 frontend-dist/（页面），
-            启动后自动打开浏览器访问 http://127.0.0.1:8000。
+            双击 exe 即弹出软件窗口（pywebview 内嵌页面），无需浏览器、无 cmd 窗口、
+            无需安装 Python/Node。首次运行会在 exe 同级生成 `data/`（数据库）与
+            `templates/`（模板）；启动异常见同级 `error.log`，日常日志见 `run.log`。
           files: release/jiagongdan-*.zip
           draft: false
           prerelease: false
